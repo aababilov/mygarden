@@ -84,6 +84,14 @@ html.phone .only-wide,html:not(.phone) .only-phone{display:none!important}
 .dayline svg{width:100%;height:auto;display:block}
 .dayline .cap{font-size:13px;color:var(--muted)}
 .loc-hint{background:var(--surface-2);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.loc-hint-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.loc-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:8px}
+.loc-summary{font:500 13px var(--mono);color:var(--ink)}
+details.adv-details{border-top:1px solid var(--line);padding-top:8px;display:grid;gap:10px}
+details.adv-details summary{cursor:pointer;font-size:12.5px;font-weight:500;color:var(--muted);list-style:none}
+details.adv-details summary::-webkit-details-marker{display:none}
+details.adv-details summary::before{content:"▸ ";font-size:11px}
+details.adv-details[open] summary::before{content:"▾ "}
 
 .wx,.cal-grid{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}

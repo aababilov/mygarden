@@ -74,8 +74,11 @@
     </div>
 
     <div class="loc-hint" id="locHint" hidden>
-      <span>Укажите координаты города в настройках, чтобы видеть точный солнечный график и прогноз погоды с поправкой полива.</span>
-      <button class="btn sm" id="locHintBtn" type="button">Настроить место</button>
+      <span>Определите местоположение устройства, чтобы видеть точный солнечный график и прогноз погоды с поправкой полива.</span>
+      <div class="loc-hint-actions">
+        <button class="btn sm primary" id="locHintDetectBtn" type="button">Определить местоположение</button>
+        <button class="btn sm" id="locHintBtn" type="button">Вручную</button>
+      </div>
     </div>
 
     <div class="facts" id="facts"></div>
@@ -204,14 +207,10 @@
 
     <div class="modal-section">
       <h4>Параметры сада и климата</h4>
-      <div class="form-row">
-        <label for="cfgTitle">Название</label>
-        <input id="cfgTitle" type="text" placeholder="Мой Сад">
-      </div>
       <div class="form-row two">
         <div class="form-row">
-          <label for="cfgLocation">Город / место</label>
-          <input id="cfgLocation" type="text" placeholder="Например: Sydney">
+          <label for="cfgTitle">Название</label>
+          <input id="cfgTitle" type="text" placeholder="Мой Сад">
         </div>
         <div class="form-row">
           <label for="cfgFacing">Ориентация балкона</label>
@@ -223,25 +222,34 @@
           </select>
         </div>
       </div>
-      <div class="form-row two">
-        <div class="form-row">
-          <label for="cfgLat">Широта (lat)</label>
-          <input id="cfgLat" class="mono" type="number" step="0.0001" placeholder="-33.85">
+      <div class="loc-box">
+        <div class="loc-summary" id="cfgLocSummary">Местоположение не задано</div>
+        <div class="modal-actions" style="justify-content:flex-start">
+          <button class="btn" id="detectLocBtn" type="button">Определить по устройству</button>
+          <button class="btn sm" id="clearLocBtn" type="button">Сбросить</button>
         </div>
-        <div class="form-row">
-          <label for="cfgLon">Долгота (lon)</label>
-          <input id="cfgLon" class="mono" type="number" step="0.0001" placeholder="151.07">
-        </div>
+        <div class="progress-txt" id="locStatus"></div>
       </div>
-      <div class="form-row two">
+      <details class="adv-details" id="manualLocDetails">
+        <summary>Указать координаты вручную</summary>
+        <div class="form-row two">
+          <div class="form-row">
+            <label for="cfgLat">Широта (lat)</label>
+            <input id="cfgLat" class="mono" type="number" step="0.0001" placeholder="-33.85">
+          </div>
+          <div class="form-row">
+            <label for="cfgLon">Долгота (lon)</label>
+            <input id="cfgLon" class="mono" type="number" step="0.0001" placeholder="151.07">
+          </div>
+        </div>
         <div class="form-row">
           <label for="cfgTimezone">Часовой пояс (IANA)</label>
           <input id="cfgTimezone" class="mono" type="text" placeholder="Australia/Sydney">
         </div>
-        <div class="form-row">
-          <label for="cfgFeedStart">Начало учёта подкормок (ГГГГ-ММ)</label>
-          <input id="cfgFeedStart" class="mono" type="text" placeholder="2026-09">
-        </div>
+      </details>
+      <div class="form-row">
+        <label for="cfgFeedStart">Начало учёта подкормок (ГГГГ-ММ)</label>
+        <input id="cfgFeedStart" class="mono" type="text" placeholder="2026-09">
       </div>
       <div class="modal-actions">
         <button class="btn primary" id="saveSettingsBtn" type="button">Сохранить настройки</button>

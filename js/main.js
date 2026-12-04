@@ -333,7 +333,7 @@ function renderToday() {
       [`${directHrs.toFixed(1).replace('.', ',')}ч`, win.label, null, null, 'only-wide'],
       [`${Math.round(s.maxAlt)}°`, 'высота солнца в полдень'],
       [`УФ ${uvCurve[m - 1]}`, 'типичный пик месяца'],
-      [`${tmaxCurve[m - 1].toFixed(0)} °C`, settings.locationName ? `средний максимум (${settings.locationName})` : 'средний максимум']
+      [`${tmaxCurve[m - 1].toFixed(0)} °C`, 'средний максимум']
     ];
     document.getElementById('facts').innerHTML = facts.map((f) =>
       f[2]
@@ -1237,14 +1237,65 @@ function openPlantModal(plantId = null) {
   document.getElementById('plantModal').showModal();
 }
 
+function formatLocSummary(lat, lon, tz) {
+  return lat != null && lon != null
+    ? `Текущее: ${lat}, ${lon} · ${tz || 'UTC'}`
+    : 'Местоположение не задано';
+}
+
+function requestDeviceCoords() {
+  if (!navigator.geolocation) {
+    return Promise.reject(new Error('Геолокация не поддерживается этим браузером'));
+  }
+  return new Promise((resolve, reject) => {
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = Math.round(pos.coords.latitude * 100) / 100;
+        const lon = Math.round(pos.coords.longitude * 100) / 100;
+        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+        resolve({ lat, lon, timezone });
+      },
+      (err) => {
+        if (err.code === 1) reject(new Error('Доступ к геолокации запрещён — разрешите доступ или укажите координаты вручную'));
+        else if (err.code === 2) reject(new Error('Не удалось определить местоположение устройства'));
+        else if (err.code === 3) reject(new Error('Превышено время ожидания геолокации'));
+        else reject(new Error(err.message || 'Ошибка геолокации'));
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }
+    );
+  });
+}
+
+function coordsMovedFar(prevSettings, lat, lon) {
+  if (lat == null || lon == null) return true;
+  if (prevSettings.lat == null || prevSettings.lon == null) return false;
+  return Math.abs(prevSettings.lat - lat) > 2 || Math.abs(prevSettings.lon - lon) > 2;
+}
+
+function applyCoordsToSettings(lat, lon, timezone) {
+  const moved = coordsMovedFar(state.settings, lat, lon);
+  state.settings = {
+    ...state.settings,
+    locationName: '',
+    lat,
+    lon,
+    timezone: timezone || state.settings.timezone || 'UTC',
+    tmax: moved ? null : state.settings.tmax,
+    uv: moved ? null : state.settings.uv,
+    updatedAt: new Date().toISOString()
+  };
+}
+
 function openSettingsModal() {
   const s = state.settings;
   document.getElementById('cfgTitle').value = s.title || 'Мой Сад';
-  document.getElementById('cfgLocation').value = s.locationName || '';
   document.getElementById('cfgFacing').value = s.facing || 'west';
   document.getElementById('cfgLat').value = s.lat != null ? String(s.lat) : '';
   document.getElementById('cfgLon').value = s.lon != null ? String(s.lon) : '';
   document.getElementById('cfgTimezone').value = s.timezone || 'UTC';
+  document.getElementById('cfgLocSummary').textContent = formatLocSummary(s.lat, s.lon, s.timezone);
+  document.getElementById('locStatus').textContent = '';
+  document.getElementById('manualLocDetails').open = false;
   document.getElementById('cfgFeedStart').value = s.feedStart || '';
   document.getElementById('zipReplaceCheck').checked = false;
   document.getElementById('backupProgress').textContent = '';
@@ -1484,6 +1535,31 @@ function bindEvents() {
   document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
   document.getElementById('emptyOpenImportBtn').addEventListener('click', openSettingsModal);
   document.getElementById('locHintBtn').addEventListener('click', openSettingsModal);
+  document.getElementById('locHintDetectBtn').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      const { lat, lon, timezone } = await requestDeviceCoords();
+      applyCoordsToSettings(lat, lon, timezone);
+      weatherHtml = null;
+      wxd = null;
+      renderAll();
+      loadWeather(state.settings, today.str, (html, nextWxd) => {
+        weatherHtml = html;
+        wxd = nextWxd;
+        renderToday();
+        renderDynamic();
+        refreshOpenHistory();
+        renderWH();
+      });
+      await persistState();
+      ioMsg('Местоположение определено', 'ok');
+    } catch (err) {
+      ioMsg(err.message, 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
 
   document.getElementById('backupQuickBtn').addEventListener('click', () => handleExportZip({ preferShare: true }));
 
@@ -1937,21 +2013,50 @@ function bindEvents() {
   });
 
   // Settings, ZIP Backup & Migration modal
+  document.getElementById('detectLocBtn').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const status = document.getElementById('locStatus');
+    btn.disabled = true;
+    status.textContent = 'Определяю местоположение…';
+    try {
+      const { lat, lon, timezone } = await requestDeviceCoords();
+      document.getElementById('cfgLat').value = String(lat);
+      document.getElementById('cfgLon').value = String(lon);
+      document.getElementById('cfgTimezone').value = timezone;
+      document.getElementById('cfgLocSummary').textContent = formatLocSummary(lat, lon, timezone);
+      status.textContent = 'Определено (нажмите «Сохранить настройки»)';
+    } catch (err) {
+      status.textContent = err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('clearLocBtn').addEventListener('click', () => {
+    document.getElementById('cfgLat').value = '';
+    document.getElementById('cfgLon').value = '';
+    document.getElementById('cfgLocSummary').textContent = formatLocSummary(null, null, '');
+    document.getElementById('locStatus').textContent = 'Координаты сброшены (нажмите «Сохранить настройки»)';
+  });
+
   document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
     const latRaw = document.getElementById('cfgLat').value.trim();
     const lonRaw = document.getElementById('cfgLon').value.trim();
     const lat = latRaw !== '' && Number.isFinite(Number(latRaw)) ? Number(latRaw) : null;
     const lon = lonRaw !== '' && Number.isFinite(Number(lonRaw)) ? Number(lonRaw) : null;
     const feedStart = document.getElementById('cfgFeedStart').value.trim();
+    const moved = coordsMovedFar(state.settings, lat, lon);
 
     state.settings = {
       ...state.settings,
       title: document.getElementById('cfgTitle').value.trim() || 'Мой Сад',
-      locationName: document.getElementById('cfgLocation').value.trim(),
+      locationName: '',
       facing: document.getElementById('cfgFacing').value || 'west',
       lat,
       lon,
       timezone: document.getElementById('cfgTimezone').value.trim() || 'UTC',
+      tmax: moved ? null : state.settings.tmax,
+      uv: moved ? null : state.settings.uv,
       feedStart: /^\d{4}-\d{2}$/.test(feedStart) ? feedStart : state.settings.feedStart,
       updatedAt: new Date().toISOString()
     };
