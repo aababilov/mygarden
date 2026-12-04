@@ -29,10 +29,13 @@ interface InsightsViewProps {
   photoVersion: number;
   theme: ThemeMode;
   aiConfig: AiConfig;
+  botanicalDbCount: number;
+  autoLinkableCount: number;
   ioProgress: string;
   ioBusy: boolean;
   onChangeSubTab: (tab: InsightsSubTab) => void;
   onChangeTheme: (theme: ThemeMode) => void;
+  onAutoLinkAllSpecies: () => Promise<number>;
   onSaveSettings: (next: GardenSettings) => Promise<void>;
   onSaveAiConfig: (next: AiConfig) => Promise<void>;
   onDetectLocation: () => void;
@@ -75,10 +78,13 @@ export function InsightsView({
   photoVersion,
   theme,
   aiConfig,
+  botanicalDbCount,
+  autoLinkableCount,
   ioProgress,
   ioBusy,
   onChangeSubTab,
   onChangeTheme,
+  onAutoLinkAllSpecies,
   onSaveSettings,
   onSaveAiConfig,
   onDetectLocation,
@@ -576,6 +582,33 @@ export function InsightsView({
               </div>
             </form>
             {savedMsg ? <div style={{ color: 'var(--leaf)', fontSize: '13px' }}>{savedMsg}</div> : null}
+          </section>
+
+          <section class="card stack">
+            <h3>Ботанический каталог (офлайн)</h3>
+            <div class="muted">
+              В каталоге: <strong style={{ color: 'var(--ink)' }}>{botanicalDbCount}</strong> видов (GBIF / Wikidata)
+              {' · '}
+              Связано в саду:{' '}
+              <strong style={{ color: 'var(--ink)' }}>
+                {plants.filter((p) => Boolean(p.speciesId)).length}
+              </strong>{' '}
+              из {plants.length}
+            </div>
+            {autoLinkableCount > 0 ? (
+              <div>
+                <button
+                  type="button"
+                  class="btn primary sm"
+                  onClick={async () => {
+                    const count = await onAutoLinkAllSpecies();
+                    setSavedMsg(`Связано растений со справочником: ${count}`);
+                  }}
+                >
+                  Автосвязать найденные ({autoLinkableCount})
+                </button>
+              </div>
+            ) : null}
           </section>
 
           <section class="card">

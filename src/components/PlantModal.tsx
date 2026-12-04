@@ -1,4 +1,11 @@
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
+import {
+  CATEGORY_LABELS_RU,
+  getSpeciesById,
+  searchSpecies,
+  speciesToPlantDefaults,
+  type BotanicalSpecies
+} from '../core/botany.js';
 import { compressImageFile, saveLocalPhoto } from '../core/photos.js';
 import { nextPlantIndex } from '../core/state.js';
 import { MON_SHORT, genId } from '../core/ui-helpers.js';
@@ -6,6 +13,7 @@ import type { GardenState, Plant, PlantPhotos } from '../core/types.js';
 
 interface PlantModalProps {
   garden: GardenState;
+  botanicalDb: readonly BotanicalSpecies[];
   editingPlant: Plant | null;
   onSave: (plant: Plant, photoIndexPatch: GardenState['photoIndex'], isNew: boolean) => Promise<void>;
   onDelete: (plantId: string) => Promise<void>;
@@ -14,24 +22,30 @@ interface PlantModalProps {
 
 export function PlantModal({
   garden,
+  botanicalDb,
   editingPlant,
   onSave,
   onDelete,
   onClose
 }: PlantModalProps) {
   const isNew = !editingPlant;
+  const [speciesId, setSpeciesId] = useState<string | null>(editingPlant?.speciesId ?? null);
+  const [speciesQuery, setSpeciesQuery] = useState('');
   const [ru, setRu] = useState(editingPlant?.ru ?? '');
   const [en, setEn] = useState(editingPlant?.en ?? '');
   const [lat, setLat] = useState(editingPlant?.lat ?? '');
   const [cont, setCont] = useState(editingPlant?.cont ?? '');
-  const [sun, setSun] = useState(editingPlant?.sun ?? 2);
-  const [water, setWater] = useState(editingPlant?.water ?? 2);
+  const [sun, setSun] = useState<number>(editingPlant?.sun ?? 2);
+  const [water, setWater] = useState<number>(editingPlant?.water ?? 2);
   const [ivSum, setIvSum] = useState(editingPlant?.iv[0] ?? 3);
   const [ivWin, setIvWin] = useState(editingPlant?.iv[1] ?? 7);
   const [mist, setMist] = useState(editingPlant?.mist ?? false);
   const [bloom, setBloom] = useState<number[]>(editingPlant?.bloom ?? []);
   const [feed, setFeed] = useState<number[]>(editingPlant?.feed ?? []);
   const [originT, setOriginT] = useState(editingPlant?.origin.t ?? '');
+  const [originCountries, setOriginCountries] = useState<unknown[] | undefined>(() =>
+    editingPlant?.origin.c ? [...editingPlant.origin.c] : undefined
+  );
   const [light, setLight] = useState(editingPlant?.light ?? '');
   const [wat, setWat] = useState(editingPlant?.wat ?? '');
   const [west, setWest] = useState(editingPlant?.west ?? '');
@@ -41,6 +55,39 @@ export function PlantModal({
   const [pendingFiles, setPendingFiles] = useState<Partial<Record<keyof PlantPhotos, File>>>({});
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+
+  const linkedSpecies = useMemo(
+    () => (speciesId ? getSpeciesById(botanicalDb, speciesId) : null),
+    [botanicalDb, speciesId]
+  );
+
+  const speciesMatches = useMemo(
+    () => (speciesQuery.trim() ? searchSpecies(botanicalDb, speciesQuery, 8) : []),
+    [botanicalDb, speciesQuery]
+  );
+
+  const applySpecies = (sp: BotanicalSpecies) => {
+    const defaults = speciesToPlantDefaults(sp, garden.settings.lat);
+    setSpeciesId(defaults.speciesId);
+    setRu(defaults.ru);
+    setEn(defaults.en);
+    setLat(defaults.lat);
+    setCont(defaults.cont);
+    setSun(defaults.sun);
+    setWater(defaults.water);
+    setMist(defaults.mist);
+    setIvSum(defaults.iv[0]);
+    setIvWin(defaults.iv[1]);
+    setBloom(defaults.bloom);
+    setFeed(defaults.feed);
+    setOriginT(defaults.origin.t ?? '');
+    setOriginCountries(defaults.origin.c ? [...defaults.origin.c] : undefined);
+    setLight(defaults.light);
+    setWat(defaults.wat);
+    setFert(defaults.fert);
+    setBlm(defaults.blm);
+    setSpeciesQuery('');
+  };
 
   const toggleMonth = (list: number[], setList: (next: number[]) => void, m: number) => {
     if (list.includes(m)) {
@@ -87,7 +134,7 @@ export function PlantModal({
         id,
         idx: editingPlant?.idx ?? nextPlantIndex(garden),
         order: editingPlant?.order ?? garden.plants.length,
-        ...(editingPlant?.speciesId ? { speciesId: editingPlant.speciesId } : {}),
+        ...(speciesId ? { speciesId } : {}),
         ru: ru.trim(),
         en: en.trim(),
         lat: lat.trim(),
@@ -108,7 +155,8 @@ export function PlantModal({
         indoor: indoor.trim(),
         origin: {
           ...(editingPlant?.origin ?? {}),
-          t: originT.trim()
+          t: originT.trim(),
+          ...(originCountries ? { c: originCountries } : {})
         },
         nativePath: editingPlant?.nativePath ?? '',
         cont,
@@ -158,6 +206,59 @@ export function PlantModal({
         </div>
 
         <form class="stack" onSubmit={handleSubmit}>
+          {botanicalDb.length > 0 ? (
+            <div class="subcard stack species-search-wrap">
+              <label class="field">
+                <span>Заполнить из ботанического каталога ({botanicalDb.length} видов)</span>
+                <input
+                  type="text"
+                  value={speciesQuery}
+                  placeholder="Поиск по каталогу (RU / EN / латынь), например: Монстера, Лимон, Dicksonia..."
+                  onInput={(e) => setSpeciesQuery((e.currentTarget as HTMLInputElement).value)}
+                />
+              </label>
+
+              {speciesMatches.length > 0 ? (
+                <div class="species-dropdown" role="listbox" aria-label="Совпадения в каталоге">
+                  {speciesMatches.map((sp) => (
+                    <button
+                      key={sp.id}
+                      type="button"
+                      class="species-option"
+                      role="option"
+                      onClick={() => applySpecies(sp)}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'center' }}>
+                        <strong>{sp.ru}</strong>
+                        <span class="pill">{CATEGORY_LABELS_RU[sp.category]}</span>
+                      </div>
+                      <div class="muted" style={{ fontSize: '12px' }}>
+                        <em>{sp.scientificName}</em>
+                        {sp.en ? ` · ${sp.en}` : ''}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+
+              {linkedSpecies ? (
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', fontSize: '12.5px' }}>
+                  <span class="muted">
+                    Справочник: <strong style={{ color: 'var(--ink)' }}>{linkedSpecies.scientificName}</strong> ·{' '}
+                    {linkedSpecies.family}
+                  </span>
+                  <button
+                    type="button"
+                    class="btn sm"
+                    onClick={() => setSpeciesId(null)}
+                  >
+                    Отвязать
+                  </button>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
           <div class="form-grid two">
             <label class="field">
               <span>Название (RU) *</span>
@@ -212,7 +313,7 @@ export function PlantModal({
               <span>Свет (0–3)</span>
               <select
                 value={sun}
-                onChange={(e) => setSun(Number((e.currentTarget as HTMLSelectElement).value))}
+                onChange={(e) => setSun(Number((e.currentTarget as HTMLSelectElement).value) as 0 | 1 | 2 | 3)}
               >
                 <option value={3}>3 — Прямое солнце</option>
                 <option value={2}>2 — Полутень / мягкое солнце</option>
@@ -224,7 +325,7 @@ export function PlantModal({
               <span>Полив (1–3)</span>
               <select
                 value={water}
-                onChange={(e) => setWater(Number((e.currentTarget as HTMLSelectElement).value))}
+                onChange={(e) => setWater(Number((e.currentTarget as HTMLSelectElement).value) as 1 | 2 | 3)}
               >
                 <option value={3}>3 — Обильно</option>
                 <option value={2}>2 — Умеренно</option>

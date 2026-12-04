@@ -12,7 +12,8 @@ export default defineConfig({
         'icons/icon.svg',
         'icons/icon-192.png',
         'icons/icon-512.png',
-        'data/world-map.json'
+        'data/world-map.json',
+        'data/botanical-db.json'
       ],
       manifest: {
         name: 'Мой Сад — Garden Care',

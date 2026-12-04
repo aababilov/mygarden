@@ -814,3 +814,44 @@ h1, h2, h3, h4 {
   color: var(--muted);
   font-size: 13px;
 }
+
+/* ---------- Botanical Catalog & Taxonomy ---------- */
+.species-search-wrap {
+  position: relative;
+}
+
+.species-dropdown {
+  max-height: 260px;
+  overflow-y: auto;
+  border-radius: 12px;
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.species-option {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 8px;
+  display: grid;
+  gap: 2px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.species-option:hover,
+.species-option:focus-visible {
+  background: var(--surface-2);
+}
+
+.taxonomy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}

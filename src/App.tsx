@@ -27,6 +27,11 @@ import {
   normalizeState
 } from './core/state.js';
 import { todayInTz } from './core/ui-helpers.js';
+import {
+  loadBotanicalDb,
+  matchPlantToSpecies,
+  type BotanicalSpecies
+} from './core/botany.js';
 import { loadWeather, type WeatherSummary } from './core/weather.js';
 import { loadWorldMap, type WorldMapData } from './core/world-map.js';
 import type {
@@ -92,6 +97,7 @@ export function App() {
   );
   const [weather, setWeather] = useState<WeatherSummary | null>(null);
   const [mapData, setMapData] = useState<WorldMapData | null>(null);
+  const [botanicalDb, setBotanicalDb] = useState<BotanicalSpecies[]>([]);
   const [photoVersion, setPhotoVersion] = useState(0);
   const [theme, setTheme] = useTheme();
 
@@ -126,12 +132,13 @@ export function App() {
   useEffect(() => {
     let active = true;
     requestPersistentStorage();
-    Promise.all([loadState(), loadMeta(), loadWorldMap()]).then(
-      ([loadedGarden, loadedMeta, loadedMap]) => {
+    Promise.all([loadState(), loadMeta(), loadWorldMap(), loadBotanicalDb()]).then(
+      ([loadedGarden, loadedMeta, loadedMap, loadedBotany]) => {
         if (!active) return;
         setGarden(loadedGarden);
         setMeta(loadedMeta);
         setMapData(loadedMap);
+        setBotanicalDb(loadedBotany);
         const firstId = getActivePlants(loadedGarden)[0]?.id ?? null;
         setSelectedPlantId((prev) => prev || firstId);
       }
@@ -204,6 +211,9 @@ export function App() {
   const plants = getActivePlants(garden);
   const fertilizers = getActiveFertilizers(garden);
   const observations = getActiveObservations(garden);
+  const autoLinkableCount = plants.filter(
+    (p) => !p.speciesId && matchPlantToSpecies(p, botanicalDb) !== null
+  ).length;
   const aiConfig: AiConfig = meta.aiConfig ?? {
     apiKey: '',
     model: 'gemini-2.5-flash'
@@ -298,6 +308,60 @@ export function App() {
     if (isNew) {
       navigate('garden', isDesktop ? null : plant.id);
     }
+  };
+
+  const handleLinkSpecies = async (plantId: string, species: BotanicalSpecies) => {
+    const nowIso = new Date().toISOString();
+    const nextPlants = garden.plants.map((p) =>
+      p.id === plantId
+        ? {
+            ...p,
+            speciesId: species.id,
+            lat: p.lat || species.scientificName,
+            en: p.en || species.en,
+            cont: p.cont || species.origin.continent,
+            origin: {
+              ...p.origin,
+              t: p.origin.t || species.origin.regionRu,
+              c:
+                p.origin.c && p.origin.c.length > 0
+                  ? p.origin.c
+                  : species.origin.countriesIso.slice()
+            },
+            updatedAt: nowIso
+          }
+        : p
+    );
+    await persistGarden({ ...garden, plants: nextPlants });
+  };
+
+  const handleAutoLinkAllSpecies = async (): Promise<number> => {
+    if (botanicalDb.length === 0) return 0;
+    const nowIso = new Date().toISOString();
+    let linkedCount = 0;
+    const nextPlants = garden.plants.map((p) => {
+      if (p.deleted || p.speciesId) return p;
+      const matched = matchPlantToSpecies(p, botanicalDb);
+      if (!matched) return p;
+      linkedCount++;
+      return {
+        ...p,
+        speciesId: matched.id,
+        cont: p.cont || matched.origin.continent,
+        origin: {
+          ...p.origin,
+          c:
+            p.origin.c && p.origin.c.length > 0
+              ? p.origin.c
+              : matched.origin.countriesIso.slice()
+        },
+        updatedAt: nowIso
+      };
+    });
+    if (linkedCount > 0) {
+      await persistGarden({ ...garden, plants: nextPlants });
+    }
+    return linkedCount;
   };
 
   const handleDeletePlant = async (plantId: string) => {
@@ -548,6 +612,7 @@ export function App() {
       today={today}
       weather={weather}
       mapData={mapData}
+      botanicalDb={botanicalDb}
       photoVersion={photoVersion}
       subTab={detailSubTab}
       showBackButton={showBackButton}
@@ -556,6 +621,7 @@ export function App() {
       onWater={(pid) => markWateredIds([pid])}
       onFeed={markFedId}
       onToggleHome={handleToggleHome}
+      onLinkSpecies={handleLinkSpecies}
       onEdit={(pl) => {
         setEditingPlant(pl);
         setPlantModalOpen(true);
@@ -723,10 +789,13 @@ export function App() {
             photoVersion={photoVersion}
             theme={theme}
             aiConfig={aiConfig}
+            botanicalDbCount={botanicalDb.length}
+            autoLinkableCount={autoLinkableCount}
             ioProgress={ioProgress}
             ioBusy={ioBusy}
             onChangeSubTab={setInsightsSubTab}
             onChangeTheme={setTheme}
+            onAutoLinkAllSpecies={handleAutoLinkAllSpecies}
             onSaveSettings={async (nextSettings: GardenSettings) => {
               await persistGarden({ ...garden, settings: nextSettings });
             }}
@@ -786,6 +855,7 @@ export function App() {
       {plantModalOpen ? (
         <PlantModal
           garden={garden}
+          botanicalDb={botanicalDb}
           editingPlant={editingPlant}
           onSave={handleSavePlant}
           onDelete={handleDeletePlant}

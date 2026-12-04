@@ -1,6 +1,13 @@
 import { useState } from 'preact/hooks';
 import { PlantThumb } from '../components/PlantThumb.js';
 import { WorldMapSvg } from '../components/WorldMapSvg.js';
+import {
+  CATEGORY_LABELS_RU,
+  TOXICITY_LABELS_RU,
+  getSpeciesById,
+  matchPlantToSpecies,
+  type BotanicalSpecies
+} from '../core/botany.js';
 import { formatDueLabel, getPlantCareStatus, nextFeedText } from '../core/care.js';
 import { compressImageFile, saveLocalPhoto } from '../core/photos.js';
 import { MON_SHORT, formatDateRu, type YmdParts } from '../core/ui-helpers.js';
@@ -18,6 +25,7 @@ interface PlantDetailViewProps {
   today: YmdParts;
   weather: WeatherSummary | null;
   mapData: WorldMapData | null;
+  botanicalDb: readonly BotanicalSpecies[];
   photoVersion: number;
   subTab: DetailSubTab;
   showBackButton: boolean;
@@ -26,6 +34,7 @@ interface PlantDetailViewProps {
   onWater: (plantId: string) => void;
   onFeed: (plantId: string) => void;
   onToggleHome: (plantId: string) => void;
+  onLinkSpecies: (plantId: string, species: BotanicalSpecies) => Promise<void>;
   onEdit: (plant: Plant) => void;
   onAddObservation: (plantId: string) => void;
   onDeleteObservation: (obsId: string) => void;
@@ -63,6 +72,7 @@ export function PlantDetailView({
   today,
   weather,
   mapData,
+  botanicalDb,
   photoVersion,
   subTab,
   showBackButton,
@@ -71,6 +81,7 @@ export function PlantDetailView({
   onWater,
   onFeed,
   onToggleHome,
+  onLinkSpecies,
   onEdit,
   onAddObservation,
   onDeleteObservation,
@@ -96,6 +107,8 @@ export function PlantDetailView({
   const status = getPlantCareStatus(plant, garden, today, weather?.wxd ?? null);
   const waterDates = (garden.watering[plant.id] ?? []).slice().reverse().slice(0, 10);
   const feedDates = (garden.feeding[plant.id] ?? []).slice().reverse().slice(0, 6);
+  const linkedSpecies = plant.speciesId ? getSpeciesById(botanicalDb, plant.speciesId) : null;
+  const suggestedSpecies = !linkedSpecies ? matchPlantToSpecies(plant, botanicalDb) : null;
 
   const handleUpload = async (ev: Event) => {
     const input = ev.currentTarget as HTMLInputElement;
@@ -415,68 +428,200 @@ export function PlantDetailView({
       ) : null}
 
       {subTab === 'botany' ? (
-        <section class="card">
-          <div class="today-head">
-            <h3>Ботаника и параметры</h3>
-            <button type="button" class="btn sm" onClick={() => onEdit(plant)}>
-              Редактировать
-            </button>
-          </div>
-          <div class="kv-grid">
-            <div class="kv-box">
-              <span>Латинское название</span>
-              <b>{plant.lat || '—'}</b>
+        <div class="stack">
+          <section class="card">
+            <div class="today-head">
+              <h3>Ботаника и параметры</h3>
+              <button type="button" class="btn sm" onClick={() => onEdit(plant)}>
+                Редактировать
+              </button>
             </div>
-            <div class="kv-box">
-              <span>English</span>
-              <b>{plant.en || '—'}</b>
+            <div class="kv-grid">
+              <div class="kv-box">
+                <span>Латинское название</span>
+                <b>{plant.lat || '—'}</b>
+              </div>
+              <div class="kv-box">
+                <span>English</span>
+                <b>{plant.en || '—'}</b>
+              </div>
+              <div class="kv-box">
+                <span>Свет / Полив</span>
+                <b>
+                  {plant.sun}/3 · {plant.water}/3
+                </b>
+              </div>
+              <div class="kv-box">
+                <span>Интервал (лето / зима)</span>
+                <b>
+                  {plant.iv[0]} / {plant.iv[1]} дн.
+                </b>
+              </div>
             </div>
-            <div class="kv-box">
-              <span>Свет / Полив</span>
-              <b>
-                {plant.sun}/3 · {plant.water}/3
-              </b>
-            </div>
-            <div class="kv-box">
-              <span>Интервал (лето / зима)</span>
-              <b>
-                {plant.iv[0]} / {plant.iv[1]} дн.
-              </b>
-            </div>
-          </div>
 
-          <div>
-            <div class="muted" style={{ marginBottom: '6px' }}>
-              Цветение по месяцам:
+            <div>
+              <div class="muted" style={{ marginBottom: '6px' }}>
+                Цветение по месяцам:
+              </div>
+              <div class="month-grid">
+                {MON_SHORT.map((lbl, idx) => (
+                  <span
+                    key={lbl}
+                    class={`pill ${plant.bloom.includes(idx + 1) ? 'bloom' : ''}`}
+                  >
+                    {lbl}
+                  </span>
+                ))}
+              </div>
             </div>
-            <div class="month-grid">
-              {MON_SHORT.map((lbl, idx) => (
-                <span
-                  key={lbl}
-                  class={`pill ${plant.bloom.includes(idx + 1) ? 'bloom' : ''}`}
-                >
-                  {lbl}
-                </span>
-              ))}
-            </div>
-          </div>
 
-          <div>
-            <div class="muted" style={{ marginBottom: '6px' }}>
-              Подкормка по месяцам:
+            <div>
+              <div class="muted" style={{ marginBottom: '6px' }}>
+                Подкормка по месяцам:
+              </div>
+              <div class="month-grid">
+                {MON_SHORT.map((lbl, idx) => (
+                  <span
+                    key={lbl}
+                    class={`pill ${plant.feed.includes(idx + 1) ? 'leaf' : ''}`}
+                  >
+                    {lbl}
+                  </span>
+                ))}
+              </div>
             </div>
-            <div class="month-grid">
-              {MON_SHORT.map((lbl, idx) => (
-                <span
-                  key={lbl}
-                  class={`pill ${plant.feed.includes(idx + 1) ? 'leaf' : ''}`}
-                >
-                  {lbl}
+          </section>
+
+          {linkedSpecies ? (
+            <section class="card stack">
+              <div class="today-head">
+                <h3>Справочник вида</h3>
+                <span class="pill">{CATEGORY_LABELS_RU[linkedSpecies.category]}</span>
+              </div>
+
+              <div class="badges">
+                {linkedSpecies.toxicity ? (
+                  <span class={`pill ${linkedSpecies.toxicity === 'non-toxic' ? 'leaf' : ''}`}>
+                    {TOXICITY_LABELS_RU[linkedSpecies.toxicity]}
+                  </span>
+                ) : null}
+                <span class="pill">Мин. температура: {linkedSpecies.minTempC}°C</span>
+                <span class="pill">
+                  {linkedSpecies.indoorSuitable ? 'Подходит для дома' : 'Лучше на балконе / улице'}
                 </span>
-              ))}
-            </div>
-          </div>
-        </section>
+              </div>
+
+              <div>
+                <div class="muted" style={{ marginBottom: '6px' }}>
+                  Научная классификация:
+                </div>
+                <div class="taxonomy-grid">
+                  {(
+                    [
+                      ['Царство (Kingdom)', linkedSpecies.classification.kingdom],
+                      ['Отдел (Phylum)', linkedSpecies.classification.phylum],
+                      ['Класс (Class)', linkedSpecies.classification.class],
+                      ['Порядок (Order)', linkedSpecies.classification.order],
+                      ['Семейство (Family)', linkedSpecies.classification.family],
+                      ['Род (Genus)', linkedSpecies.classification.genus],
+                      ['Вид (Species)', linkedSpecies.classification.species]
+                    ] as const
+                  )
+                    .filter(([, val]) => Boolean(val))
+                    .map(([label, val]) => (
+                      <div key={label} class="kv-box">
+                        <span>{label}</span>
+                        <b>{val}</b>
+                      </div>
+                    ))}
+                </div>
+              </div>
+
+              <div class="subcard stack">
+                <div>
+                  <strong>Происхождение:</strong>{' '}
+                  <span>{linkedSpecies.origin.regionRu}</span>{' '}
+                  <span class="muted">({linkedSpecies.origin.regionEn})</span>
+                </div>
+                {linkedSpecies.origin.countriesIso.length > 0 ? (
+                  <div class="badges">
+                    {linkedSpecies.origin.countriesIso.map((code) => (
+                      <span key={code} class="pill mono">
+                        {code}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+                {linkedSpecies.synonyms && linkedSpecies.synonyms.length > 0 ? (
+                  <div class="muted" style={{ fontSize: '12.5px' }}>
+                    <strong>Синонимы:</strong> <em>{linkedSpecies.synonyms.join(', ')}</em>
+                  </div>
+                ) : null}
+              </div>
+
+              {linkedSpecies.commonPests.length > 0 ? (
+                <div>
+                  <div class="muted" style={{ marginBottom: '6px' }}>
+                    Частые вредители и проблемы:
+                  </div>
+                  <div class="badges">
+                    {linkedSpecies.commonPests.map((pest) => (
+                      <span key={pest} class="pill obs">
+                        {pest}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
+              <div
+                class="muted"
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '10px',
+                  alignItems: 'center',
+                  fontSize: '12px'
+                }}
+              >
+                <a
+                  href={`https://www.gbif.org/species/${linkedSpecies.provenance.gbifKey}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GBIF #{linkedSpecies.provenance.gbifKey}
+                </a>
+                {linkedSpecies.provenance.wikiRuUrl ? (
+                  <a
+                    href={linkedSpecies.provenance.wikiRuUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Википедия
+                  </a>
+                ) : null}
+                <span class="mono">Проверено: {linkedSpecies.provenance.verifiedAt}</span>
+              </div>
+            </section>
+          ) : suggestedSpecies ? (
+            <section class="card stack">
+              <h3>Найдено совпадение в ботаническом каталоге</h3>
+              <div class="muted">
+                <strong style={{ color: 'var(--ink)' }}>{suggestedSpecies.ru}</strong> (
+                <em>{suggestedSpecies.scientificName}</em> · {suggestedSpecies.family})
+              </div>
+              <div>
+                <button
+                  type="button"
+                  class="btn primary sm"
+                  onClick={() => onLinkSpecies(plant.id, suggestedSpecies)}
+                >
+                  Связать с каталогом
+                </button>
+              </div>
+            </section>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

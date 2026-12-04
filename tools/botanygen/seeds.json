@@ -1,0 +1,7135 @@
+[
+  {
+    "query": "Dicksonia antarctica",
+    "category": "fern-palm",
+    "ruFallback": "Диксония антарктическая",
+    "enFallback": "Soft Tree Fern",
+    "aliases": [
+      "Диксония антарктическая",
+      "Древовидный папоротник"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": -2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Австралия и Тасмания",
+    "regionEnFallback": "Eastern Australia and Tasmania",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "AU"
+    ]
+  },
+  {
+    "query": "Dicksonia squarrosa",
+    "category": "fern-palm",
+    "ruFallback": "Диксония оттопыренная",
+    "enFallback": "Wheki Tree Fern",
+    "aliases": [
+      "Новозеландский древовидный папоротник"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": -1,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Новая Зеландия",
+    "regionEnFallback": "New Zealand",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "NZ"
+    ]
+  },
+  {
+    "query": "Cyathea australis",
+    "category": "fern-palm",
+    "ruFallback": "Циатея южная",
+    "enFallback": "Rough Tree Fern",
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Австралия",
+    "regionEnFallback": "Eastern Australia",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "AU"
+    ]
+  },
+  {
+    "query": "Nephrolepis exaltata",
+    "category": "fern-palm",
+    "ruFallback": "Нефролепис возвышенный",
+    "enFallback": "Boston Fern",
+    "aliases": [
+      "Папоротник Бостон"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Тропики Америки",
+    "regionEnFallback": "Tropical Americas",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "US",
+      "MX",
+      "CU"
+    ]
+  },
+  {
+    "query": "Adiantum capillus-veneris",
+    "category": "fern-palm",
+    "ruFallback": "Адиантум венерин волос",
+    "enFallback": "Maidenhair Fern",
+    "aliases": [
+      "Венерин волос"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье и субтропики",
+    "regionEnFallback": "Mediterranean and subtropics",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "IT",
+      "ES",
+      "GR",
+      "FR"
+    ]
+  },
+  {
+    "query": "Asplenium nidus",
+    "category": "fern-palm",
+    "ruFallback": "Асплениум гнездовой",
+    "enFallback": "Bird's Nest Fern",
+    "aliases": [
+      "Костенец гнездовой"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      7
+    ],
+    "minTempC": 12,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Тропическая Азия и Австралия",
+    "regionEnFallback": "Tropical Asia and Australia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "ID",
+      "MY",
+      "TH",
+      "AU"
+    ]
+  },
+  {
+    "query": "Asplenium bulbiferum",
+    "category": "fern-palm",
+    "ruFallback": "Асплениум луковиценосный",
+    "enFallback": "Hen and Chickens Fern",
+    "aliases": [
+      "Живородящий папоротник"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Новая Зеландия и Австралия",
+    "regionEnFallback": "New Zealand and Australia",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "NZ",
+      "AU"
+    ]
+  },
+  {
+    "query": "Platycerium bifurcatum",
+    "category": "fern-palm",
+    "ruFallback": "Платицериум олений рог",
+    "enFallback": "Staghorn Fern",
+    "aliases": [
+      "Олений рог"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 7,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Австралия",
+    "regionEnFallback": "Eastern Australia",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "AU"
+    ]
+  },
+  {
+    "query": "Davallia canariensis",
+    "category": "fern-palm",
+    "ruFallback": "Даваллия канарская",
+    "enFallback": "Hare's Foot Fern",
+    "aliases": [
+      "Заячья лапка"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 6,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Иберия и Макаронезия",
+    "regionEnFallback": "Iberia and Macaronesia",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "ES",
+      "PT",
+      "MA"
+    ]
+  },
+  {
+    "query": "Pteris cretica",
+    "category": "fern-palm",
+    "ruFallback": "Птерис критский",
+    "enFallback": "Cretan Brake Fern",
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 6,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье и Азия",
+    "regionEnFallback": "Mediterranean and Asia",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "GR",
+      "IT",
+      "TR"
+    ]
+  },
+  {
+    "query": "Pteris ensiformis",
+    "category": "fern-palm",
+    "ruFallback": "Птерис мечевидный",
+    "enFallback": "Silver Lace Fern",
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Тропическая Азия и Австралия",
+    "regionEnFallback": "Tropical Asia and Australia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "CN",
+      "ID",
+      "AU"
+    ]
+  },
+  {
+    "query": "Cyrtomium falcatum",
+    "category": "fern-palm",
+    "ruFallback": "Циртомиум серповидный",
+    "enFallback": "Holly Fern",
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Азия",
+    "regionEnFallback": "East Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "JP",
+      "CN",
+      "KR"
+    ]
+  },
+  {
+    "query": "Phlebodium aureum",
+    "category": "fern-palm",
+    "ruFallback": "Флебодиум золотистый",
+    "enFallback": "Blue Star Fern",
+    "aliases": [
+      "Полиподиум"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Тропическая Америка",
+    "regionEnFallback": "Tropical America",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "MX",
+      "CR"
+    ]
+  },
+  {
+    "query": "Microsorum diversifolium",
+    "category": "fern-palm",
+    "ruFallback": "Микросорум разнолистный",
+    "enFallback": "Kangaroo Fern",
+    "aliases": [
+      "Кенгуровый папоротник"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Австралия и Новая Зеландия",
+    "regionEnFallback": "Australia and New Zealand",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "AU",
+      "NZ"
+    ]
+  },
+  {
+    "query": "Blechnum gibbum",
+    "category": "fern-palm",
+    "ruFallback": "Блехнум горбатый",
+    "enFallback": "Silver Lady Fern",
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      2,
+      6
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Новая Каледония и Фиджи",
+    "regionEnFallback": "New Caledonia and Fiji",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "NC",
+      "FJ"
+    ]
+  },
+  {
+    "query": "Chrysalidocarpus lutescens",
+    "category": "fern-palm",
+    "ruFallback": "Хризалидокарпус желтоватый",
+    "enFallback": "Areca Palm",
+    "aliases": [
+      "Пальма арека",
+      "Дипсис",
+      "Арека"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": false,
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 12,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мадагаскар",
+    "regionEnFallback": "Madagascar",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "MG"
+    ]
+  },
+  {
+    "query": "Chamaedorea elegans",
+    "category": "fern-palm",
+    "ruFallback": "Хамедорея изящная",
+    "enFallback": "Parlor Palm",
+    "aliases": [
+      "Бамбуковая пальма"
+    ],
+    "bloomMonthsNorth": [
+      3,
+      4
+    ],
+    "isNonFlowering": false,
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мексика и Гватемала",
+    "regionEnFallback": "Mexico and Guatemala",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "GT"
+    ]
+  },
+  {
+    "query": "Howea forsteriana",
+    "category": "fern-palm",
+    "ruFallback": "Ховея Форстера",
+    "enFallback": "Kentia Palm",
+    "aliases": [
+      "Кентия"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": false,
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Остров Лорд-Хау (Австралия)",
+    "regionEnFallback": "Lord Howe Island (Australia)",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "AU"
+    ]
+  },
+  {
+    "query": "Archontophoenix cunninghamiana",
+    "category": "fern-palm",
+    "ruFallback": "Архонтофеникс Каннингема",
+    "enFallback": "Bangalow Palm",
+    "bloomMonthsNorth": [],
+    "isNonFlowering": false,
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      3,
+      7
+    ],
+    "indoorSuitable": false,
+    "minTempC": 4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Австралия",
+    "regionEnFallback": "Eastern Australia",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "AU"
+    ]
+  },
+  {
+    "query": "Rhapis excelsa",
+    "category": "fern-palm",
+    "ruFallback": "Рапис высокий",
+    "enFallback": "Lady Palm",
+    "aliases": [
+      "Веерная пальма"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": false,
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южный Китай и Вьетнам",
+    "regionEnFallback": "Southern China and Vietnam",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "VN"
+    ]
+  },
+  {
+    "query": "Cycas revoluta",
+    "category": "fern-palm",
+    "ruFallback": "Саговник поникающий",
+    "enFallback": "Sago Palm",
+    "aliases": [
+      "Цикас"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      6,
+      14
+    ],
+    "indoorSuitable": false,
+    "minTempC": -2,
+    "toxicity": "toxic-all",
+    "regionRuFallback": "Южная Япония",
+    "regionEnFallback": "Southern Japan",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "JP"
+    ]
+  },
+  {
+    "query": "Trachycarpus fortunei",
+    "category": "fern-palm",
+    "ruFallback": "Трахикарпус Форчуна",
+    "enFallback": "Windmill Palm",
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "isNonFlowering": false,
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      4,
+      10
+    ],
+    "indoorSuitable": false,
+    "minTempC": -10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Китай",
+    "regionEnFallback": "China",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN"
+    ]
+  },
+  {
+    "query": "Phoenix roebelenii",
+    "category": "fern-palm",
+    "ruFallback": "Финик Робелена",
+    "enFallback": "Pygmy Date Palm",
+    "bloomMonthsNorth": [],
+    "isNonFlowering": false,
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Юго-Восточная Азия",
+    "regionEnFallback": "Southeast Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "LA",
+      "VN",
+      "CN"
+    ]
+  },
+  {
+    "query": "Arenga engleri",
+    "category": "fern-palm",
+    "ruFallback": "Аренга Энглера",
+    "enFallback": "Formosa Palm",
+    "bloomMonthsNorth": [],
+    "isNonFlowering": false,
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      9
+    ],
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Тайвань и Окинава",
+    "regionEnFallback": "Taiwan and Okinawa",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "TW",
+      "JP"
+    ]
+  },
+  {
+    "query": "Zamia furfuracea",
+    "category": "fern-palm",
+    "ruFallback": "Замия припудренная",
+    "enFallback": "Cardboard Palm",
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      6,
+      14
+    ],
+    "indoorSuitable": false,
+    "minTempC": 4,
+    "toxicity": "toxic-all",
+    "regionRuFallback": "Мексика",
+    "regionEnFallback": "Mexico",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX"
+    ]
+  },
+  {
+    "query": "Citrus × sinensis",
+    "category": "citrus-fruit",
+    "ruFallback": "Апельсин сладкий",
+    "enFallback": "Sweet Orange",
+    "aliases": [
+      "Апельсин",
+      "Апельсин Кара-Кара",
+      "Cara Cara"
+    ],
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Юго-Восточная Азия (культиген)",
+    "regionEnFallback": "Southeast Asia (cultigen)",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "VN",
+      "IN"
+    ]
+  },
+  {
+    "query": "Citrus × limon",
+    "category": "citrus-fruit",
+    "ruFallback": "Лимон",
+    "enFallback": "Lemon",
+    "aliases": [
+      "Лимон Мейера",
+      "Лимон комнатный"
+    ],
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Северо-Восточная Индия и Китай",
+    "regionEnFallback": "Northeastern India and China",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "CN",
+      "MM"
+    ]
+  },
+  {
+    "query": "Citrus reticulata",
+    "category": "citrus-fruit",
+    "ruFallback": "Мандарин",
+    "enFallback": "Mandarin Orange",
+    "aliases": [
+      "Клементин",
+      "Танжерин"
+    ],
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 1,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южный Китай и Вьетнам",
+    "regionEnFallback": "Southern China and Vietnam",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "VN"
+    ]
+  },
+  {
+    "query": "Citrus × aurantiifolia",
+    "category": "citrus-fruit",
+    "ruFallback": "Лайм",
+    "enFallback": "Key Lime",
+    "bloomMonthsNorth": [
+      4,
+      5,
+      6
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Юго-Восточная Азия",
+    "regionEnFallback": "Southeast Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "ID",
+      "MY"
+    ]
+  },
+  {
+    "query": "Citrus japonica",
+    "category": "citrus-fruit",
+    "ruFallback": "Кумкват",
+    "enFallback": "Kumquat",
+    "aliases": [
+      "Кинкан",
+      "Фортунелла"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южный Китай",
+    "regionEnFallback": "Southern China",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN"
+    ]
+  },
+  {
+    "query": "Citrus × microcarpa",
+    "category": "citrus-fruit",
+    "ruFallback": "Каламондин",
+    "enFallback": "Calamondin",
+    "aliases": [
+      "Цитрофортунелла"
+    ],
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5,
+      8
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 3,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Филиппины и Южный Китай",
+    "regionEnFallback": "Philippines and Southern China",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "PH",
+      "CN"
+    ]
+  },
+  {
+    "query": "Citrus × latifolia",
+    "category": "citrus-fruit",
+    "ruFallback": "Таитянский лайм",
+    "enFallback": "Persian Lime",
+    "bloomMonthsNorth": [
+      4,
+      5,
+      6
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Тропическая Азия (гибрид)",
+    "regionEnFallback": "Tropical Asia (hybrid)",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "IR"
+    ]
+  },
+  {
+    "query": "Citrus hystrix",
+    "category": "citrus-fruit",
+    "ruFallback": "Каффир-лайм",
+    "enFallback": "Kaffir Lime",
+    "bloomMonthsNorth": [
+      4,
+      5
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 6,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Юго-Восточная Азия",
+    "regionEnFallback": "Southeast Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "TH",
+      "ID",
+      "MY"
+    ]
+  },
+  {
+    "query": "Citrus australasica",
+    "category": "citrus-fruit",
+    "ruFallback": "Пальчиковый лайм",
+    "enFallback": "Finger Lime",
+    "aliases": [
+      "Австралийский пальчиковый лайм"
+    ],
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Австралия",
+    "regionEnFallback": "Eastern Australia",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "AU"
+    ]
+  },
+  {
+    "query": "Citrus × paradisi",
+    "category": "citrus-fruit",
+    "ruFallback": "Грейпфрут",
+    "enFallback": "Grapefruit",
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 3,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Карибы",
+    "regionEnFallback": "Caribbean",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "CU",
+      "JM"
+    ]
+  },
+  {
+    "query": "Citrus × aurantium",
+    "category": "citrus-fruit",
+    "ruFallback": "Померанец",
+    "enFallback": "Bitter Orange",
+    "aliases": [
+      "Бигарадия",
+      "Горький апельсин"
+    ],
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Юго-Восточная Азия",
+    "regionEnFallback": "Southeast Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "VN"
+    ]
+  },
+  {
+    "query": "Ananas comosus",
+    "category": "citrus-fruit",
+    "ruFallback": "Ананас крупнохохолковый",
+    "enFallback": "Pineapple",
+    "aliases": [
+      "Ананас хохлатый",
+      "Ананас"
+    ],
+    "bloomMonthsNorth": [],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      4,
+      10
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Америка: Бразилия и Парагвай",
+    "regionEnFallback": "South America: Brazil and Paraguay",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "PY"
+    ]
+  },
+  {
+    "query": "Ficus carica",
+    "category": "citrus-fruit",
+    "ruFallback": "Инжир обыкновенный",
+    "enFallback": "Common Fig",
+    "aliases": [
+      "Фига",
+      "Смоковница"
+    ],
+    "bloomMonthsNorth": [],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      8
+    ],
+    "minTempC": -5,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Средиземноморье и Ближний Восток",
+    "regionEnFallback": "Mediterranean and Middle East",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "TR",
+      "IR",
+      "GR",
+      "IT"
+    ]
+  },
+  {
+    "query": "Punica granatum",
+    "category": "citrus-fruit",
+    "ruFallback": "Гранат комнатный",
+    "enFallback": "Pomegranate",
+    "aliases": [
+      "Гранат Нана"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      8
+    ],
+    "minTempC": -5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Иран и Ближний Восток",
+    "regionEnFallback": "Iran and Middle East",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IR",
+      "AF",
+      "TR"
+    ]
+  },
+  {
+    "query": "Olea europaea",
+    "category": "citrus-fruit",
+    "ruFallback": "Олива европейская",
+    "enFallback": "Olive Tree",
+    "aliases": [
+      "Маслина"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      5,
+      12
+    ],
+    "minTempC": -5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье",
+    "regionEnFallback": "Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "GR",
+      "IT",
+      "ES"
+    ]
+  },
+  {
+    "query": "Fragaria × ananassa",
+    "category": "citrus-fruit",
+    "ruFallback": "Клубника",
+    "enFallback": "Garden Strawberry",
+    "bloomMonthsNorth": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 3,
+    "iv": [
+      2,
+      5
+    ],
+    "indoorSuitable": false,
+    "minTempC": -10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Культиген (Европа / Америка)",
+    "regionEnFallback": "Cultigen (Europe / Americas)",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "FR",
+      "US"
+    ],
+    "aliases": [
+      "Земляника садовая"
+    ]
+  },
+  {
+    "query": "Vaccinium corymbosum",
+    "category": "citrus-fruit",
+    "ruFallback": "Голубика высокорослая",
+    "enFallback": "Highbush Blueberry",
+    "bloomMonthsNorth": [
+      4,
+      5
+    ],
+    "sun": 3,
+    "water": 3,
+    "iv": [
+      2,
+      6
+    ],
+    "indoorSuitable": false,
+    "minTempC": -15,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восток Северной Америки",
+    "regionEnFallback": "Eastern North America",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "US",
+      "CA"
+    ]
+  },
+  {
+    "query": "Persea americana",
+    "category": "citrus-fruit",
+    "ruFallback": "Авокадо",
+    "enFallback": "Avocado",
+    "bloomMonthsNorth": [
+      3,
+      4
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 4,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Мексика и Центральная Америка",
+    "regionEnFallback": "Mexico and Central America",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "GT"
+    ]
+  },
+  {
+    "query": "Mangifera indica",
+    "category": "citrus-fruit",
+    "ruFallback": "Манго индийское",
+    "enFallback": "Mango",
+    "bloomMonthsNorth": [
+      2,
+      3
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      4,
+      9
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Индия и Мьянма",
+    "regionEnFallback": "India and Myanmar",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "MM"
+    ]
+  },
+  {
+    "query": "Psidium guajava",
+    "category": "citrus-fruit",
+    "ruFallback": "Гуава",
+    "enFallback": "Common Guava",
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Тропическая Америка",
+    "regionEnFallback": "Tropical America",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "MX",
+      "BR",
+      "CO"
+    ]
+  },
+  {
+    "query": "Acca sellowiana",
+    "category": "citrus-fruit",
+    "ruFallback": "Фейхоа",
+    "enFallback": "Feijoa",
+    "aliases": [
+      "Фейхоа Селлова"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": -4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Бразилия, Уругвай, Аргентина",
+    "regionEnFallback": "Southern Brazil, Uruguay, Argentina",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "UY",
+      "AR"
+    ]
+  },
+  {
+    "query": "Eriobotrya japonica",
+    "category": "citrus-fruit",
+    "ruFallback": "Мушмула японская",
+    "enFallback": "Loquat",
+    "bloomMonthsNorth": [
+      10,
+      11
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": -4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Китай",
+    "regionEnFallback": "China",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN"
+    ]
+  },
+  {
+    "query": "Coffea arabica",
+    "category": "citrus-fruit",
+    "ruFallback": "Кофе арабика",
+    "enFallback": "Arabica Coffee",
+    "aliases": [
+      "Кофейное дерево"
+    ],
+    "bloomMonthsNorth": [
+      4,
+      5
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 10,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Эфиопия и Южный Судан",
+    "regionEnFallback": "Ethiopia and South Sudan",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ET",
+      "SS"
+    ]
+  },
+  {
+    "query": "Carica papaya",
+    "category": "citrus-fruit",
+    "ruFallback": "Папайя",
+    "enFallback": "Papaya",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мексика и Центральная Америка",
+    "regionEnFallback": "Mexico and Central America",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "CR"
+    ]
+  },
+  {
+    "query": "Petroselinum crispum",
+    "category": "herb-edible",
+    "ruFallback": "Петрушка листовая",
+    "enFallback": "Parsley",
+    "aliases": [
+      "Петрушка кудрявая"
+    ],
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": -5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье",
+    "regionEnFallback": "Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "GR",
+      "IT",
+      "TR"
+    ]
+  },
+  {
+    "query": "Coriandrum sativum",
+    "category": "herb-edible",
+    "ruFallback": "Кинза",
+    "enFallback": "Cilantro / Coriander",
+    "aliases": [
+      "Кориандр"
+    ],
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      2,
+      4
+    ],
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Европа и Западная Азия",
+    "regionEnFallback": "Southern Europe and Western Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "TR",
+      "IR",
+      "GR"
+    ]
+  },
+  {
+    "query": "Mentha spicata",
+    "category": "herb-edible",
+    "ruFallback": "Мята колосистая",
+    "enFallback": "Spearmint",
+    "aliases": [
+      "Мята"
+    ],
+    "bloomMonthsNorth": [
+      7,
+      8
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      1.5,
+      4
+    ],
+    "minTempC": -10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Европа и Юго-Западная Азия",
+    "regionEnFallback": "Europe and Southwestern Asia",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "FR",
+      "IT",
+      "GR",
+      "TR"
+    ]
+  },
+  {
+    "query": "Mentha × piperita",
+    "category": "herb-edible",
+    "ruFallback": "Мята перечная",
+    "enFallback": "Peppermint",
+    "bloomMonthsNorth": [
+      7,
+      8
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      1.5,
+      4
+    ],
+    "minTempC": -10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Европа",
+    "regionEnFallback": "Europe",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "GB",
+      "FR",
+      "DE"
+    ]
+  },
+  {
+    "query": "Allium schoenoprasum",
+    "category": "herb-edible",
+    "ruFallback": "Шнитт-лук",
+    "enFallback": "Chives",
+    "aliases": [
+      "Зелёный лук",
+      "Лук-резанец"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": -15,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Евразия и Северная Америка",
+    "regionEnFallback": "Eurasia and North America",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "FR",
+      "DE",
+      "UA",
+      "US"
+    ]
+  },
+  {
+    "query": "Allium fistulosum",
+    "category": "herb-edible",
+    "ruFallback": "Лук-батун",
+    "enFallback": "Welsh Onion",
+    "aliases": [
+      "Зелёный лук"
+    ],
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": -15,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Восточная Азия",
+    "regionEnFallback": "East Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN"
+    ]
+  },
+  {
+    "query": "Allium tuberosum",
+    "category": "herb-edible",
+    "ruFallback": "Лук душистый",
+    "enFallback": "Garlic Chives",
+    "bloomMonthsNorth": [
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": -15,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Китай и Гималаи",
+    "regionEnFallback": "China and Himalayas",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "IN"
+    ],
+    "aliases": [
+      "Джусай"
+    ]
+  },
+  {
+    "query": "Ocimum basilicum",
+    "category": "herb-edible",
+    "ruFallback": "Базилик душистый",
+    "enFallback": "Sweet Basil",
+    "bloomMonthsNorth": [
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 3,
+    "iv": [
+      1.5,
+      4
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Тропическая Азия",
+    "regionEnFallback": "Tropical Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "TH"
+    ]
+  },
+  {
+    "query": "Salvia rosmarinus",
+    "category": "herb-edible",
+    "ruFallback": "Розмарин лекарственный",
+    "enFallback": "Rosemary",
+    "aliases": [
+      "Розмарин"
+    ],
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      4,
+      10
+    ],
+    "minTempC": -5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье",
+    "regionEnFallback": "Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "ES",
+      "FR",
+      "IT",
+      "GR"
+    ]
+  },
+  {
+    "query": "Thymus vulgaris",
+    "category": "herb-edible",
+    "ruFallback": "Тимьян",
+    "enFallback": "Common Thyme",
+    "aliases": [
+      "Чабрец"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      4,
+      10
+    ],
+    "minTempC": -10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Западное Средиземноморье",
+    "regionEnFallback": "Western Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "ES",
+      "FR",
+      "IT"
+    ]
+  },
+  {
+    "query": "Thymus citriodorus",
+    "category": "herb-edible",
+    "ruFallback": "Тимьян лимонный",
+    "enFallback": "Lemon Thyme",
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      4,
+      10
+    ],
+    "minTempC": -10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье (гибрид)",
+    "regionEnFallback": "Mediterranean (hybrid)",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "FR",
+      "ES"
+    ]
+  },
+  {
+    "query": "Origanum vulgare",
+    "category": "herb-edible",
+    "ruFallback": "Орегано",
+    "enFallback": "Oregano",
+    "aliases": [
+      "Душица"
+    ],
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      4,
+      9
+    ],
+    "minTempC": -12,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье и Евразия",
+    "regionEnFallback": "Mediterranean and Eurasia",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "GR",
+      "IT",
+      "TR"
+    ]
+  },
+  {
+    "query": "Origanum majorana",
+    "category": "herb-edible",
+    "ruFallback": "Майоран садовый",
+    "enFallback": "Sweet Marjoram",
+    "bloomMonthsNorth": [
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточное Средиземноморье",
+    "regionEnFallback": "Eastern Mediterranean",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CY",
+      "TR"
+    ]
+  },
+  {
+    "query": "Salvia officinalis",
+    "category": "herb-edible",
+    "ruFallback": "Шалфей лекарственный",
+    "enFallback": "Common Sage",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      4,
+      9
+    ],
+    "minTempC": -8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Балканы и Средиземноморье",
+    "regionEnFallback": "Balkans and Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "HR",
+      "GR",
+      "IT"
+    ]
+  },
+  {
+    "query": "Melissa officinalis",
+    "category": "herb-edible",
+    "ruFallback": "Мелисса лекарственная",
+    "enFallback": "Lemon Balm",
+    "aliases": [
+      "Лимонная мята"
+    ],
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      2,
+      6
+    ],
+    "minTempC": -10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Европа и Западная Азия",
+    "regionEnFallback": "Southern Europe and Western Asia",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "IT",
+      "GR",
+      "TR"
+    ]
+  },
+  {
+    "query": "Anethum graveolens",
+    "category": "herb-edible",
+    "ruFallback": "Укроп огородный",
+    "enFallback": "Dill",
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточное Средиземноморье и Западная Азия",
+    "regionEnFallback": "Eastern Mediterranean and Western Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IR",
+      "TR"
+    ]
+  },
+  {
+    "query": "Foeniculum vulgare",
+    "category": "herb-edible",
+    "ruFallback": "Фенхель обыкновенный",
+    "enFallback": "Fennel",
+    "bloomMonthsNorth": [
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": -2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье",
+    "regionEnFallback": "Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "IT",
+      "ES",
+      "GR"
+    ]
+  },
+  {
+    "query": "Laurus nobilis",
+    "category": "herb-edible",
+    "ruFallback": "Лавр благородный",
+    "enFallback": "Bay Laurel",
+    "aliases": [
+      "Лавровый лист"
+    ],
+    "bloomMonthsNorth": [
+      4,
+      5
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      10
+    ],
+    "minTempC": -3,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Средиземноморье",
+    "regionEnFallback": "Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "GR",
+      "IT",
+      "TR"
+    ]
+  },
+  {
+    "query": "Cymbopogon citratus",
+    "category": "herb-edible",
+    "ruFallback": "Лемонграсс",
+    "enFallback": "Lemongrass",
+    "aliases": [
+      "Лимонное сорго"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 3,
+    "water": 3,
+    "iv": [
+      2,
+      6
+    ],
+    "minTempC": 6,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Тропическая Азия",
+    "regionEnFallback": "Tropical Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "LK",
+      "TH"
+    ]
+  },
+  {
+    "query": "Bergera koenigii",
+    "category": "herb-edible",
+    "ruFallback": "Бергера Кёнига",
+    "enFallback": "Curry Leaf Tree",
+    "aliases": [
+      "Муррайя Кёнига",
+      "Дерево карри"
+    ],
+    "bloomMonthsNorth": [
+      4,
+      5
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 6,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Индия и Шри-Ланка",
+    "regionEnFallback": "India and Sri Lanka",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "LK"
+    ]
+  },
+  {
+    "query": "Stevia rebaudiana",
+    "category": "herb-edible",
+    "ruFallback": "Стевия медовая",
+    "enFallback": "Stevia",
+    "bloomMonthsNorth": [
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      6
+    ],
+    "minTempC": 4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Парагвай и Бразилия",
+    "regionEnFallback": "Paraguay and Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "PY",
+      "BR"
+    ]
+  },
+  {
+    "query": "Eruca vesicaria",
+    "category": "herb-edible",
+    "ruFallback": "Руккола",
+    "enFallback": "Arugula / Rocket",
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      2,
+      4
+    ],
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье",
+    "regionEnFallback": "Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "IT",
+      "ES",
+      "GR"
+    ]
+  },
+  {
+    "query": "Lactuca sativa",
+    "category": "herb-edible",
+    "ruFallback": "Салат листовой",
+    "enFallback": "Garden Lettuce",
+    "bloomMonthsNorth": [
+      7,
+      8
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      1.5,
+      4
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье",
+    "regionEnFallback": "Mediterranean",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "EG",
+      "GR"
+    ]
+  },
+  {
+    "query": "Capsicum annuum",
+    "category": "herb-edible",
+    "ruFallback": "Перец острый / чили",
+    "enFallback": "Chili Pepper",
+    "aliases": [
+      "Сладкий перец",
+      "Перец декоративный"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 3,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Мексика и Центральная Америка",
+    "regionEnFallback": "Mexico and Central America",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "GT"
+    ]
+  },
+  {
+    "query": "Solanum lycopersicum",
+    "category": "herb-edible",
+    "ruFallback": "Томат черри балконный",
+    "enFallback": "Cherry Tomato",
+    "aliases": [
+      "Помидор"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 3,
+    "iv": [
+      1.5,
+      4
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Анды (Перу, Эквадор)",
+    "regionEnFallback": "Andes (Peru, Ecuador)",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "PE",
+      "EC"
+    ]
+  },
+  {
+    "query": "Aloysia citrodora",
+    "category": "herb-edible",
+    "ruFallback": "Вербена лимонная",
+    "enFallback": "Lemon Verbena",
+    "bloomMonthsNorth": [
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      6
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Аргентина и Чили",
+    "regionEnFallback": "Argentina and Chile",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "AR",
+      "CL"
+    ]
+  },
+  {
+    "query": "Artemisia dracunculus",
+    "category": "herb-edible",
+    "ruFallback": "Эстрагон",
+    "enFallback": "Tarragon",
+    "aliases": [
+      "Тархун"
+    ],
+    "bloomMonthsNorth": [
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": -10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Евразия и Северная Америка",
+    "regionEnFallback": "Eurasia and North America",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "KZ",
+      "MN",
+      "US"
+    ]
+  },
+  {
+    "query": "Coleus amboinicus",
+    "category": "herb-edible",
+    "ruFallback": "Кубинский орегано",
+    "enFallback": "Cuban Oregano",
+    "aliases": [
+      "Мексиканская мята",
+      "Плектрантус"
+    ],
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 2,
+    "water": 1,
+    "iv": [
+      4,
+      9
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная и Восточная Африка",
+    "regionEnFallback": "Southern and Eastern Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA",
+      "KE",
+      "TZ"
+    ]
+  },
+  {
+    "query": "Apium graveolens",
+    "category": "herb-edible",
+    "ruFallback": "Сельдерей листовой",
+    "enFallback": "Celery",
+    "bloomMonthsNorth": [
+      7,
+      8
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      1.5,
+      4
+    ],
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье",
+    "regionEnFallback": "Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "IT",
+      "GR",
+      "ES"
+    ]
+  },
+  {
+    "query": "Spinacia oleracea",
+    "category": "herb-edible",
+    "ruFallback": "Шпинат",
+    "enFallback": "Spinach",
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      2,
+      4
+    ],
+    "minTempC": -4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Персия (Иран)",
+    "regionEnFallback": "Persia (Iran)",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IR"
+    ]
+  },
+  {
+    "query": "Zingiber officinale",
+    "category": "herb-edible",
+    "ruFallback": "Имбирь аптечный",
+    "enFallback": "Ginger",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      8
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Тропическая Азия",
+    "regionEnFallback": "Tropical Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "CN"
+    ]
+  },
+  {
+    "query": "Mentha pulegium",
+    "category": "herb-edible",
+    "ruFallback": "Мята болотная",
+    "enFallback": "Pennyroyal",
+    "bloomMonthsNorth": [
+      7,
+      8
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": -5,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Европа и Средиземноморье",
+    "regionEnFallback": "Europe and Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "ES",
+      "FR",
+      "IT"
+    ]
+  },
+  {
+    "query": "Satureja hortensis",
+    "category": "herb-edible",
+    "ruFallback": "Чабер садовый",
+    "enFallback": "Summer Savory",
+    "bloomMonthsNorth": [
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточное Средиземноморье",
+    "regionEnFallback": "Eastern Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "GR",
+      "TR"
+    ]
+  },
+  {
+    "query": "Lavandula dentata",
+    "category": "herb-edible",
+    "ruFallback": "Лаванда зубчатая",
+    "enFallback": "French Lavender (Toothed)",
+    "bloomMonthsNorth": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      4,
+      10
+    ],
+    "minTempC": -2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Западное Средиземноморье",
+    "regionEnFallback": "Western Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "ES",
+      "MA"
+    ]
+  },
+  {
+    "query": "Gerbera jamesonii",
+    "category": "balcony-flower",
+    "ruFallback": "Гербера Джемсона",
+    "enFallback": "Transvaal Daisy",
+    "aliases": [
+      "Гербера"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Pelargonium × hortorum",
+    "category": "balcony-flower",
+    "ruFallback": "Пеларгония садовая",
+    "enFallback": "Zonal Geranium",
+    "aliases": [
+      "Герань",
+      "Пеларгония зональная"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      8
+    ],
+    "minTempC": 3,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Pelargonium peltatum",
+    "category": "balcony-flower",
+    "ruFallback": "Пеларгония плющелистная",
+    "enFallback": "Ivy-leaf Geranium",
+    "aliases": [
+      "Ампельная герань"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      8
+    ],
+    "minTempC": 3,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Pelargonium graveolens",
+    "category": "balcony-flower",
+    "ruFallback": "Пеларгония душистая",
+    "enFallback": "Rose Geranium",
+    "aliases": [
+      "Душистая герань"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      8
+    ],
+    "minTempC": 3,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Petunia × atkinsiana",
+    "category": "balcony-flower",
+    "ruFallback": "Петуния гибридная",
+    "enFallback": "Petunia",
+    "aliases": [
+      "Сурфиния"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 3,
+    "iv": [
+      1.5,
+      4
+    ],
+    "minTempC": 5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Америка",
+    "regionEnFallback": "South America",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "AR",
+      "BR"
+    ]
+  },
+  {
+    "query": "Calibrachoa parviflora",
+    "category": "balcony-flower",
+    "ruFallback": "Калибрахоа",
+    "enFallback": "Million Bells",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 3,
+    "iv": [
+      1.5,
+      4
+    ],
+    "minTempC": 5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Америка",
+    "regionEnFallback": "South America",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "AR"
+    ]
+  },
+  {
+    "query": "Lobelia erinus",
+    "category": "balcony-flower",
+    "ruFallback": "Лобелия эринус",
+    "enFallback": "Edging Lobelia",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      1.5,
+      4
+    ],
+    "minTempC": 5,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA",
+      "NA"
+    ]
+  },
+  {
+    "query": "Sutera cordata",
+    "category": "balcony-flower",
+    "ruFallback": "Бакопа",
+    "enFallback": "Bacopa",
+    "aliases": [
+      "Бакопа ампельная",
+      "Сутера"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      1.5,
+      4
+    ],
+    "minTempC": 4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Begonia × tuberhybrida",
+    "category": "balcony-flower",
+    "ruFallback": "Бегония клубневая",
+    "enFallback": "Tuberous Begonia",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Анды (Южная Америка)",
+    "regionEnFallback": "Andes (South America)",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "PE",
+      "BO"
+    ]
+  },
+  {
+    "query": "Begonia cucullata",
+    "category": "balcony-flower",
+    "ruFallback": "Бегония вечноцветущая",
+    "enFallback": "Wax Begonia",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Бразилия и Аргентина",
+    "regionEnFallback": "Brazil and Argentina",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "AR"
+    ]
+  },
+  {
+    "query": "Begonia rex",
+    "category": "balcony-flower",
+    "ruFallback": "Бегония королевская",
+    "enFallback": "Rex Begonia",
+    "bloomMonthsNorth": [],
+    "isNonFlowering": false,
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "indoorSuitable": true,
+    "minTempC": 12,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Северо-Восточная Индия",
+    "regionEnFallback": "Northeastern India",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN"
+    ],
+    "aliases": [
+      "Рекс"
+    ]
+  },
+  {
+    "query": "Begonia maculata",
+    "category": "balcony-flower",
+    "ruFallback": "Бегония пятнистая",
+    "enFallback": "Polka Dot Begonia",
+    "bloomMonthsNorth": [
+      4,
+      5,
+      6
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "indoorSuitable": true,
+    "minTempC": 12,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Юго-Восточная Бразилия",
+    "regionEnFallback": "Southeastern Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ],
+    "aliases": [
+      "Макулата"
+    ]
+  },
+  {
+    "query": "Impatiens walleriana",
+    "category": "balcony-flower",
+    "ruFallback": "Бальзамин Уоллера",
+    "enFallback": "Busy Lizzie",
+    "aliases": [
+      "Недотрога",
+      "Ванька мокрый"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      1.5,
+      4
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Африка",
+    "regionEnFallback": "East Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "KE",
+      "TZ"
+    ]
+  },
+  {
+    "query": "Impatiens hawkeri",
+    "category": "balcony-flower",
+    "ruFallback": "Бальзамин новогвинейский",
+    "enFallback": "New Guinea Impatiens",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      1.5,
+      4
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Папуа — Новая Гвинея",
+    "regionEnFallback": "Papua New Guinea",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "PG"
+    ]
+  },
+  {
+    "query": "Fuchsia magellanica",
+    "category": "balcony-flower",
+    "ruFallback": "Фуксия магелланская",
+    "enFallback": "Hardy Fuchsia",
+    "aliases": [
+      "Фуксия"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": -5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южные Анды (Чили и Аргентина)",
+    "regionEnFallback": "Southern Andes (Chile and Argentina)",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "CL",
+      "AR"
+    ]
+  },
+  {
+    "query": "Viola × wittrockiana",
+    "category": "balcony-flower",
+    "ruFallback": "Виола",
+    "enFallback": "Pansy",
+    "aliases": [
+      "Анютины глазки"
+    ],
+    "bloomMonthsNorth": [
+      4,
+      5,
+      6,
+      9,
+      10
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": -5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Европа",
+    "regionEnFallback": "Europe",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "FR",
+      "DE",
+      "GB"
+    ]
+  },
+  {
+    "query": "Tropaeolum majus",
+    "category": "balcony-flower",
+    "ruFallback": "Настурция большая",
+    "enFallback": "Nasturtium",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Анды (Перу, Колумбия)",
+    "regionEnFallback": "Andes (Peru, Colombia)",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "PE",
+      "CO"
+    ]
+  },
+  {
+    "query": "Tagetes patula",
+    "category": "balcony-flower",
+    "ruFallback": "Бархатцы отклонённые",
+    "enFallback": "French Marigold",
+    "aliases": [
+      "Тагетес"
+    ],
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мексика и Гватемала",
+    "regionEnFallback": "Mexico and Guatemala",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "GT"
+    ]
+  },
+  {
+    "query": "Calendula officinalis",
+    "category": "balcony-flower",
+    "ruFallback": "Календула лекарственная",
+    "enFallback": "Pot Marigold",
+    "aliases": [
+      "Ноготки"
+    ],
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      6
+    ],
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Европа",
+    "regionEnFallback": "Southern Europe",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "IT",
+      "ES",
+      "FR"
+    ]
+  },
+  {
+    "query": "Glandularia × hybrida",
+    "category": "balcony-flower",
+    "ruFallback": "Вербена гибридная",
+    "enFallback": "Garden Verbena",
+    "aliases": [
+      "Вербена"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Америка",
+    "regionEnFallback": "South America",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "AR",
+      "UY"
+    ]
+  },
+  {
+    "query": "Bidens ferulifolia",
+    "category": "balcony-flower",
+    "ruFallback": "Биденс",
+    "enFallback": "Apache Beggarticks",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мексика и юго-запад США",
+    "regionEnFallback": "Mexico and Southwestern USA",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "US"
+    ],
+    "aliases": [
+      "Череда ферулелистная"
+    ]
+  },
+  {
+    "query": "Osteospermum ecklonis",
+    "category": "balcony-flower",
+    "ruFallback": "Остеоспермум Эклона",
+    "enFallback": "African Daisy",
+    "aliases": [
+      "Капская маргаритка"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Dimorphotheca sinuata",
+    "category": "balcony-flower",
+    "ruFallback": "Диморфотека выемчатая",
+    "enFallback": "Namaqualand Daisy",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Африка и Намибия",
+    "regionEnFallback": "South Africa and Namibia",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA",
+      "NA"
+    ]
+  },
+  {
+    "query": "Gazania rigens",
+    "category": "balcony-flower",
+    "ruFallback": "Газания жёсткая",
+    "enFallback": "Treasure Flower",
+    "aliases": [
+      "Гацания"
+    ],
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      3,
+      8
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Африка и Мозамбик",
+    "regionEnFallback": "South Africa and Mozambique",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA",
+      "MZ"
+    ]
+  },
+  {
+    "query": "Lavandula angustifolia",
+    "category": "balcony-flower",
+    "ruFallback": "Лаванда узколистная",
+    "enFallback": "English Lavender",
+    "aliases": [
+      "Лаванда"
+    ],
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      4,
+      12
+    ],
+    "minTempC": -15,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Западное Средиземноморье",
+    "regionEnFallback": "Western Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "FR",
+      "ES",
+      "IT"
+    ]
+  },
+  {
+    "query": "Lavandula stoechas",
+    "category": "balcony-flower",
+    "ruFallback": "Лаванда стэхадская",
+    "enFallback": "French Lavender",
+    "bloomMonthsNorth": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      4,
+      10
+    ],
+    "minTempC": -4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье",
+    "regionEnFallback": "Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "ES",
+      "PT",
+      "FR",
+      "GR"
+    ],
+    "aliases": [
+      "французская"
+    ]
+  },
+  {
+    "query": "Dianthus caryophyllus",
+    "category": "balcony-flower",
+    "ruFallback": "Гвоздика садовая",
+    "enFallback": "Carnation",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": -5,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Средиземноморье",
+    "regionEnFallback": "Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "GR",
+      "IT",
+      "ES"
+    ]
+  },
+  {
+    "query": "Rosa chinensis",
+    "category": "balcony-flower",
+    "ruFallback": "Роза китайская / миниатюрная",
+    "enFallback": "China Rose",
+    "aliases": [
+      "Роза патио"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      6
+    ],
+    "minTempC": -5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Юго-Западный Китай",
+    "regionEnFallback": "Southwestern China",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN"
+    ]
+  },
+  {
+    "query": "Hydrangea macrophylla",
+    "category": "balcony-flower",
+    "ruFallback": "Гортензия крупнолистная",
+    "enFallback": "Bigleaf Hydrangea",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      1.5,
+      5
+    ],
+    "minTempC": -8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Япония",
+    "regionEnFallback": "Japan",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "JP"
+    ]
+  },
+  {
+    "query": "Cyclamen persicum",
+    "category": "balcony-flower",
+    "ruFallback": "Цикламен персидский",
+    "enFallback": "Persian Cyclamen",
+    "bloomMonthsNorth": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      5
+    ],
+    "indoorSuitable": true,
+    "minTempC": 5,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Восточное Средиземноморье",
+    "regionEnFallback": "Eastern Mediterranean",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "TR",
+      "IL",
+      "LB"
+    ]
+  },
+  {
+    "query": "Streptocarpus ionanthus",
+    "category": "balcony-flower",
+    "ruFallback": "Сенполия фиалкоцветковая",
+    "enFallback": "African Violet",
+    "aliases": [
+      "Узамбарская фиалка",
+      "Сенполия"
+    ],
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5,
+      9,
+      10
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      6
+    ],
+    "indoorSuitable": true,
+    "minTempC": 14,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Танзания и Кения",
+    "regionEnFallback": "Tanzania and Kenya",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "TZ",
+      "KE"
+    ]
+  },
+  {
+    "query": "Chrysanthemum × morifolium",
+    "category": "balcony-flower",
+    "ruFallback": "Хризантема садовая",
+    "enFallback": "Florist's Chrysanthemum",
+    "bloomMonthsNorth": [
+      9,
+      10,
+      11
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      6
+    ],
+    "minTempC": -2,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Восточная Азия",
+    "regionEnFallback": "East Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "JP"
+    ]
+  },
+  {
+    "query": "Antirrhinum majus",
+    "category": "balcony-flower",
+    "ruFallback": "Львиный зев",
+    "enFallback": "Snapdragon",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье",
+    "regionEnFallback": "Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "ES",
+      "FR",
+      "IT"
+    ]
+  },
+  {
+    "query": "Salvia splendens",
+    "category": "balcony-flower",
+    "ruFallback": "Сальвия сверкающая",
+    "enFallback": "Scarlet Sage",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Бразилия",
+    "regionEnFallback": "Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ]
+  },
+  {
+    "query": "Dahlia pinnata",
+    "category": "balcony-flower",
+    "ruFallback": "Георгина перистая",
+    "enFallback": "Garden Dahlia",
+    "bloomMonthsNorth": [
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      6
+    ],
+    "minTempC": 4,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Мексика",
+    "regionEnFallback": "Mexico",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX"
+    ]
+  },
+  {
+    "query": "Pentas lanceolata",
+    "category": "balcony-flower",
+    "ruFallback": "Пентас ланцетный",
+    "enFallback": "Egyptian Starcluster",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Африка",
+    "regionEnFallback": "East Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "KE",
+      "TZ",
+      "ET"
+    ]
+  },
+  {
+    "query": "Catharanthus roseus",
+    "category": "balcony-flower",
+    "ruFallback": "Катарантус розовый",
+    "enFallback": "Madagascar Periwinkle",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      6
+    ],
+    "minTempC": 10,
+    "toxicity": "toxic-all",
+    "regionRuFallback": "Мадагаскар",
+    "regionEnFallback": "Madagascar",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "MG"
+    ]
+  },
+  {
+    "query": "Agapanthus praecox",
+    "category": "balcony-flower",
+    "ruFallback": "Агапантус африканский",
+    "enFallback": "African Lily",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      8
+    ],
+    "minTempC": 0,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Strelitzia reginae",
+    "category": "balcony-flower",
+    "ruFallback": "Стрелиция королевская",
+    "enFallback": "Bird of Paradise",
+    "aliases": [
+      "Райская птица"
+    ],
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5,
+      10
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      4,
+      10
+    ],
+    "indoorSuitable": true,
+    "minTempC": 5,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Anigozanthos flavidus",
+    "category": "balcony-flower",
+    "ruFallback": "Анигозантос",
+    "enFallback": "Kangaroo Paw",
+    "bloomMonthsNorth": [
+      4,
+      5,
+      6
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      4,
+      10
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Западная Австралия",
+    "regionEnFallback": "Western Australia",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "AU"
+    ],
+    "aliases": [
+      "Лапка кенгуру"
+    ]
+  },
+  {
+    "query": "Grevillea rosmarinifolia",
+    "category": "balcony-flower",
+    "ruFallback": "Гревиллея розмаринолистная",
+    "enFallback": "Rosemary Grevillea",
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5,
+      9
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      4,
+      10
+    ],
+    "minTempC": -2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Юго-Восточная Австралия",
+    "regionEnFallback": "Southeastern Australia",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "AU"
+    ]
+  },
+  {
+    "query": "Melaleuca citrina",
+    "category": "balcony-flower",
+    "ruFallback": "Каллистемон лимонный",
+    "enFallback": "Crimson Bottlebrush",
+    "aliases": [
+      "Красивотычиночник"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      8
+    ],
+    "minTempC": -2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Австралия",
+    "regionEnFallback": "Eastern Australia",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "AU"
+    ]
+  },
+  {
+    "query": "Kalanchoe blossfeldiana",
+    "category": "balcony-flower",
+    "ruFallback": "Каланхоэ Блоссфельда",
+    "enFallback": "Flaming Katy",
+    "bloomMonthsNorth": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      5,
+      12
+    ],
+    "indoorSuitable": true,
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Мадагаскар",
+    "regionEnFallback": "Madagascar",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "MG"
+    ]
+  },
+  {
+    "query": "Zantedeschia aethiopica",
+    "category": "balcony-flower",
+    "ruFallback": "Калла эфиопская",
+    "enFallback": "Calla Lily",
+    "bloomMonthsNorth": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      2,
+      6
+    ],
+    "minTempC": 2,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA",
+      "LS"
+    ]
+  },
+  {
+    "query": "Clivia miniata",
+    "category": "balcony-flower",
+    "ruFallback": "Кливия киноварная",
+    "enFallback": "Bush Lily",
+    "bloomMonthsNorth": [
+      2,
+      3,
+      4
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      5,
+      12
+    ],
+    "indoorSuitable": true,
+    "minTempC": 5,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Африка и Эсватини",
+    "regionEnFallback": "South Africa and Eswatini",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA",
+      "SZ"
+    ]
+  },
+  {
+    "query": "Hippeastrum puniceum",
+    "category": "balcony-flower",
+    "ruFallback": "Гиппеаструм",
+    "enFallback": "Barbados Lily",
+    "aliases": [
+      "Амариллис"
+    ],
+    "bloomMonthsNorth": [
+      2,
+      3,
+      4
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      10
+    ],
+    "indoorSuitable": true,
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Тропическая Америка",
+    "regionEnFallback": "Tropical America",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "PE",
+      "CO"
+    ]
+  },
+  {
+    "query": "Lobularia maritima",
+    "category": "balcony-flower",
+    "ruFallback": "Алиссум морской",
+    "enFallback": "Sweet Alyssum",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье",
+    "regionEnFallback": "Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "ES",
+      "FR",
+      "IT"
+    ],
+    "aliases": [
+      "Лобулярия"
+    ]
+  },
+  {
+    "query": "Zinnia elegans",
+    "category": "balcony-flower",
+    "ruFallback": "Цинния изящная",
+    "enFallback": "Zinnia",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мексика",
+    "regionEnFallback": "Mexico",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX"
+    ]
+  },
+  {
+    "query": "Heliotropium arborescens",
+    "category": "balcony-flower",
+    "ruFallback": "Гелиотроп древовидный",
+    "enFallback": "Cherry Pie Plant",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 5,
+    "toxicity": "toxic-all",
+    "regionRuFallback": "Перу",
+    "regionEnFallback": "Peru",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "PE"
+    ]
+  },
+  {
+    "query": "Passiflora edulis",
+    "category": "climber-shrub",
+    "ruFallback": "Страстоцвет съедобный",
+    "enFallback": "Purple Passionfruit",
+    "aliases": [
+      "Пассифлора",
+      "Маракуйя"
+    ],
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 3,
+    "iv": [
+      2,
+      6
+    ],
+    "minTempC": 4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Бразилия, Парагвай, Аргентина",
+    "regionEnFallback": "Southern Brazil, Paraguay, Argentina",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "PY",
+      "AR"
+    ]
+  },
+  {
+    "query": "Passiflora caerulea",
+    "category": "climber-shrub",
+    "ruFallback": "Пассифлора голубая",
+    "enFallback": "Blue Passionflower",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      6
+    ],
+    "minTempC": -5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Бразилия и Аргентина",
+    "regionEnFallback": "Brazil and Argentina",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "AR",
+      "PY"
+    ]
+  },
+  {
+    "query": "Bougainvillea glabra",
+    "category": "climber-shrub",
+    "ruFallback": "Бугенвиллея голая",
+    "enFallback": "Paperflower",
+    "aliases": [
+      "Бугенвиллия"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      8
+    ],
+    "minTempC": 4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Бразилия",
+    "regionEnFallback": "Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ]
+  },
+  {
+    "query": "Jasminum polyanthum",
+    "category": "climber-shrub",
+    "ruFallback": "Жасмин многоцветковый",
+    "enFallback": "Pink Jasmine",
+    "bloomMonthsNorth": [
+      2,
+      3,
+      4
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      2.5,
+      6
+    ],
+    "indoorSuitable": true,
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южный Китай и Мьянма",
+    "regionEnFallback": "Southern China and Myanmar",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "MM"
+    ]
+  },
+  {
+    "query": "Jasminum sambac",
+    "category": "climber-shrub",
+    "ruFallback": "Жасмин самбак",
+    "enFallback": "Arabian Jasmine",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2.5,
+      6
+    ],
+    "indoorSuitable": true,
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Азия",
+    "regionEnFallback": "South Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "MM",
+      "LK"
+    ]
+  },
+  {
+    "query": "Trachelospermum jasminoides",
+    "category": "climber-shrub",
+    "ruFallback": "Трахелоспермум жасминовидный",
+    "enFallback": "Star Jasmine",
+    "aliases": [
+      "Звёздный жасмин"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": -5,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Восточная Азия",
+    "regionEnFallback": "East Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "JP",
+      "KR"
+    ]
+  },
+  {
+    "query": "Mandevilla sanderi",
+    "category": "climber-shrub",
+    "ruFallback": "Мандевилла",
+    "enFallback": "Brazilian Jasmine",
+    "aliases": [
+      "Дипладения"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Юго-Восточная Бразилия",
+    "regionEnFallback": "Southeastern Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ]
+  },
+  {
+    "query": "Plumbago auriculata",
+    "category": "climber-shrub",
+    "ruFallback": "Свинчатка ушковидная",
+    "enFallback": "Cape Leadwort",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2.5,
+      7
+    ],
+    "minTempC": 2,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ],
+    "aliases": [
+      "Плюмбаго"
+    ]
+  },
+  {
+    "query": "Hibiscus rosa-sinensis",
+    "category": "climber-shrub",
+    "ruFallback": "Гибискус китайский",
+    "enFallback": "Chinese Hibiscus",
+    "aliases": [
+      "Китайская роза"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2.5,
+      6
+    ],
+    "indoorSuitable": true,
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Тропическая Азия",
+    "regionEnFallback": "Tropical Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "IN",
+      "MY"
+    ]
+  },
+  {
+    "query": "Nerium oleander",
+    "category": "climber-shrub",
+    "ruFallback": "Олеандр обыкновенный",
+    "enFallback": "Oleander",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      8
+    ],
+    "minTempC": -2,
+    "toxicity": "toxic-all",
+    "regionRuFallback": "Средиземноморье",
+    "regionEnFallback": "Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "GR",
+      "IT",
+      "ES",
+      "MA"
+    ]
+  },
+  {
+    "query": "Gardenia jasminoides",
+    "category": "climber-shrub",
+    "ruFallback": "Гардения жасминовидная",
+    "enFallback": "Cape Jasmine",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      3,
+      6
+    ],
+    "indoorSuitable": true,
+    "minTempC": 5,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Восточная Азия",
+    "regionEnFallback": "East Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "JP",
+      "VN"
+    ]
+  },
+  {
+    "query": "Camellia japonica",
+    "category": "climber-shrub",
+    "ruFallback": "Камелия японская",
+    "enFallback": "Japanese Camellia",
+    "bloomMonthsNorth": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": -5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Япония, Корея, Китай",
+    "regionEnFallback": "Japan, Korea, China",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "JP",
+      "KR",
+      "CN"
+    ]
+  },
+  {
+    "query": "Rhododendron simsii",
+    "category": "climber-shrub",
+    "ruFallback": "Азалия индийская",
+    "enFallback": "Indian Azalea",
+    "bloomMonthsNorth": [
+      1,
+      2,
+      3,
+      12
+    ],
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      2,
+      5
+    ],
+    "indoorSuitable": true,
+    "minTempC": 4,
+    "toxicity": "toxic-all",
+    "regionRuFallback": "Китай и Тайвань",
+    "regionEnFallback": "China and Taiwan",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "TW",
+      "MM"
+    ]
+  },
+  {
+    "query": "Hedera helix",
+    "category": "climber-shrub",
+    "ruFallback": "Плющ обыкновенный",
+    "enFallback": "English Ivy",
+    "aliases": [
+      "Хедера"
+    ],
+    "bloomMonthsNorth": [],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "indoorSuitable": true,
+    "minTempC": -10,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Европа и Западная Азия",
+    "regionEnFallback": "Europe and Western Asia",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "GB",
+      "FR",
+      "DE",
+      "UA"
+    ]
+  },
+  {
+    "query": "Ipomoea purpurea",
+    "category": "climber-shrub",
+    "ruFallback": "Ипомея пурпурная",
+    "enFallback": "Morning Glory",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Мексика и Центральная Америка",
+    "regionEnFallback": "Mexico and Central America",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "GT"
+    ]
+  },
+  {
+    "query": "Thunbergia alata",
+    "category": "climber-shrub",
+    "ruFallback": "Тунбергия крылатая",
+    "enFallback": "Black-eyed Susan Vine",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Африка",
+    "regionEnFallback": "East Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "KE",
+      "TZ"
+    ]
+  },
+  {
+    "query": "Pandorea jasminoides",
+    "category": "climber-shrub",
+    "ruFallback": "Пандорея жасминовидная",
+    "enFallback": "Bower Vine",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Австралия",
+    "regionEnFallback": "Eastern Australia",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "AU"
+    ]
+  },
+  {
+    "query": "Hardenbergia violacea",
+    "category": "climber-shrub",
+    "ruFallback": "Харденбергия фиолетовая",
+    "enFallback": "Purple Coral Pea",
+    "bloomMonthsNorth": [
+      2,
+      3,
+      4
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      4,
+      10
+    ],
+    "minTempC": -2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная и Южная Австралия",
+    "regionEnFallback": "Eastern and Southern Australia",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "AU"
+    ]
+  },
+  {
+    "query": "Solanum laxum",
+    "category": "climber-shrub",
+    "ruFallback": "Паслён жасминовидный",
+    "enFallback": "Potato Vine",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      2.5,
+      6
+    ],
+    "minTempC": 2,
+    "toxicity": "toxic-all",
+    "regionRuFallback": "Бразилия и Аргентина",
+    "regionEnFallback": "Brazil and Argentina",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "AR"
+    ]
+  },
+  {
+    "query": "Myrtus communis",
+    "category": "climber-shrub",
+    "ruFallback": "Мирт обыкновенный",
+    "enFallback": "Common Myrtle",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "indoorSuitable": true,
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Средиземноморье",
+    "regionEnFallback": "Mediterranean",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "GR",
+      "IT",
+      "ES"
+    ]
+  },
+  {
+    "query": "Westringia fruticosa",
+    "category": "climber-shrub",
+    "ruFallback": "Вестрингия кустарниковая",
+    "enFallback": "Coastal Rosemary",
+    "bloomMonthsNorth": [
+      4,
+      5,
+      9,
+      10
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      4,
+      10
+    ],
+    "minTempC": -2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Австралия",
+    "regionEnFallback": "Eastern Australia",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "AU"
+    ]
+  },
+  {
+    "query": "Lonicera japonica",
+    "category": "climber-shrub",
+    "ruFallback": "Жимолость японская",
+    "enFallback": "Japanese Honeysuckle",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": -10,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Восточная Азия",
+    "regionEnFallback": "East Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "JP",
+      "KR",
+      "CN"
+    ]
+  },
+  {
+    "query": "Clianthus puniceus",
+    "category": "climber-shrub",
+    "ruFallback": "Клиантус пурпурный",
+    "enFallback": "Kakabeak",
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": -1,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Новая Зеландия",
+    "regionEnFallback": "New Zealand",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "NZ"
+    ]
+  },
+  {
+    "query": "Lantana camara",
+    "category": "climber-shrub",
+    "ruFallback": "Лантана сводчатая",
+    "enFallback": "Common Lantana",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      8
+    ],
+    "minTempC": 2,
+    "toxicity": "toxic-all",
+    "regionRuFallback": "Американские тропики",
+    "regionEnFallback": "American tropics",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "MX",
+      "BR",
+      "CO"
+    ]
+  },
+  {
+    "query": "Stephanotis floribunda",
+    "category": "climber-shrub",
+    "ruFallback": "Стефанотис обильноцветущий",
+    "enFallback": "Madagascar Jasmine",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "indoorSuitable": true,
+    "minTempC": 12,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мадагаскар",
+    "regionEnFallback": "Madagascar",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "MG"
+    ],
+    "aliases": [
+      "Мадагаскарский жасмин"
+    ]
+  },
+  {
+    "query": "Monstera deliciosa",
+    "category": "indoor-foliage",
+    "ruFallback": "Монстера деликатесная",
+    "enFallback": "Swiss Cheese Plant",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 10,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Мексика и Панама",
+    "regionEnFallback": "Southern Mexico and Panama",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "PA",
+      "CR"
+    ]
+  },
+  {
+    "query": "Monstera adansonii",
+    "category": "indoor-foliage",
+    "ruFallback": "Монстера Адансона",
+    "enFallback": "Swiss Cheese Vine",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 12,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Центральная и Южная Америка",
+    "regionEnFallback": "Central and South America",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "CO",
+      "PE",
+      "CR"
+    ]
+  },
+  {
+    "query": "Epipremnum aureum",
+    "category": "indoor-foliage",
+    "ruFallback": "Эпипремнум золотистый",
+    "enFallback": "Golden Pothos",
+    "aliases": [
+      "Сциндапсус золотистый",
+      "Потос"
+    ],
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 10,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Полинезия",
+    "regionEnFallback": "Polynesia",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "FJ"
+    ]
+  },
+  {
+    "query": "Scindapsus pictus",
+    "category": "indoor-foliage",
+    "ruFallback": "Сциндапсус расписной",
+    "enFallback": "Satin Pothos",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 12,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Юго-Восточная Азия",
+    "regionEnFallback": "Southeast Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "ID",
+      "MY",
+      "TH",
+      "PH"
+    ]
+  },
+  {
+    "query": "Philodendron hederaceum",
+    "category": "indoor-foliage",
+    "ruFallback": "Филодендрон лазящий",
+    "enFallback": "Heartleaf Philodendron",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 12,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Центральная Америка и Карибы",
+    "regionEnFallback": "Central America and Caribbean",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "CR",
+      "CU"
+    ]
+  },
+  {
+    "query": "Philodendron erubescens",
+    "category": "indoor-foliage",
+    "ruFallback": "Филодендрон краснеющий",
+    "enFallback": "Blushing Philodendron",
+    "aliases": [
+      "Розовая принцесса"
+    ],
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      5,
+      9
+    ],
+    "minTempC": 12,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Колумбия",
+    "regionEnFallback": "Colombia",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "CO"
+    ]
+  },
+  {
+    "query": "Philodendron gloriosum",
+    "category": "indoor-foliage",
+    "ruFallback": "Филодендрон великолепный",
+    "enFallback": "Glorious Philodendron",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      5,
+      9
+    ],
+    "minTempC": 14,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Колумбия",
+    "regionEnFallback": "Colombia",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "CO"
+    ],
+    "aliases": [
+      "Глориозум"
+    ]
+  },
+  {
+    "query": "Philodendron xanadu",
+    "category": "indoor-foliage",
+    "ruFallback": "Филодендрон Ксанаду",
+    "enFallback": "Winterbourn Philodendron",
+    "bloomMonthsNorth": [],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      9
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Бразилия",
+    "regionEnFallback": "Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ]
+  },
+  {
+    "query": "Zamioculcas zamiifolia",
+    "category": "indoor-foliage",
+    "ruFallback": "Замиокулькас замиелистный",
+    "enFallback": "ZZ Plant",
+    "aliases": [
+      "Долларовое дерево"
+    ],
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 1,
+    "iv": [
+      10,
+      21
+    ],
+    "minTempC": 10,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Восточная Африка",
+    "regionEnFallback": "East Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "KE",
+      "TZ",
+      "MZ"
+    ]
+  },
+  {
+    "query": "Ficus elastica",
+    "category": "indoor-foliage",
+    "ruFallback": "Фикус каучуконосный",
+    "enFallback": "Rubber Plant",
+    "bloomMonthsNorth": [],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 10,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Индия и Индонезия",
+    "regionEnFallback": "India and Indonesia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "ID",
+      "MY"
+    ]
+  },
+  {
+    "query": "Ficus lyrata",
+    "category": "indoor-foliage",
+    "ruFallback": "Фикус лировидный",
+    "enFallback": "Fiddle-leaf Fig",
+    "bloomMonthsNorth": [],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 12,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Западная Африка",
+    "regionEnFallback": "West Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "CM",
+      "GH",
+      "CI",
+      "NG"
+    ]
+  },
+  {
+    "query": "Ficus benjamina",
+    "category": "indoor-foliage",
+    "ruFallback": "Фикус Бенджамина",
+    "enFallback": "Weeping Fig",
+    "bloomMonthsNorth": [],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      9
+    ],
+    "minTempC": 10,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная и Юго-Восточная Азия",
+    "regionEnFallback": "South and Southeast Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "TH",
+      "ID",
+      "AU"
+    ]
+  },
+  {
+    "query": "Ficus microcarpa",
+    "category": "indoor-foliage",
+    "ruFallback": "Фикус микрокарпа",
+    "enFallback": "Chinese Banyan",
+    "bloomMonthsNorth": [],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Китай, Тайвань, ЮВА",
+    "regionEnFallback": "China, Taiwan, Southeast Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "TW",
+      "VN"
+    ],
+    "aliases": [
+      "бонсай"
+    ]
+  },
+  {
+    "query": "Ficus pumila",
+    "category": "indoor-foliage",
+    "ruFallback": "Фикус карликовый",
+    "enFallback": "Creeping Fig",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 6,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Восточная Азия",
+    "regionEnFallback": "East Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "JP",
+      "VN"
+    ],
+    "aliases": [
+      "пумила"
+    ]
+  },
+  {
+    "query": "Spathiphyllum wallisii",
+    "category": "indoor-foliage",
+    "ruFallback": "Спатифиллум Уоллиса",
+    "enFallback": "Peace Lily",
+    "bloomMonthsNorth": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 12,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Колумбия и Венесуэла",
+    "regionEnFallback": "Colombia and Venezuela",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "CO",
+      "VE"
+    ],
+    "aliases": [
+      "Женское счастье"
+    ]
+  },
+  {
+    "query": "Anthurium andraeanum",
+    "category": "indoor-foliage",
+    "ruFallback": "Антуриум Андре",
+    "enFallback": "Flamingo Flower",
+    "aliases": [
+      "Мужское счастье"
+    ],
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      7
+    ],
+    "minTempC": 14,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Колумбия и Эквадор",
+    "regionEnFallback": "Colombia and Ecuador",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "CO",
+      "EC"
+    ]
+  },
+  {
+    "query": "Anthurium clarinervium",
+    "category": "indoor-foliage",
+    "ruFallback": "Антуриум хрустальный",
+    "enFallback": "Velvet Cardboard Anthurium",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 14,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Мексика (Чьяпас)",
+    "regionEnFallback": "Mexico (Chiapas)",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX"
+    ],
+    "aliases": [
+      "кларинервиум"
+    ]
+  },
+  {
+    "query": "Alocasia zebrina",
+    "category": "indoor-foliage",
+    "ruFallback": "Алоказия зебрина",
+    "enFallback": "Zebra Plant",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 15,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Филиппины",
+    "regionEnFallback": "Philippines",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "PH"
+    ]
+  },
+  {
+    "query": "Alocasia macrorrhizos",
+    "category": "indoor-foliage",
+    "ruFallback": "Алоказия крупнокорневая",
+    "enFallback": "Giant Taro",
+    "bloomMonthsNorth": [],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 10,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Тропическая Азия и Океания",
+    "regionEnFallback": "Tropical Asia and Oceania",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "ID",
+      "MY",
+      "AU"
+    ]
+  },
+  {
+    "query": "Alocasia sanderiana",
+    "category": "indoor-foliage",
+    "ruFallback": "Алоказия Сандера",
+    "enFallback": "Kris Plant",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 15,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Филиппины",
+    "regionEnFallback": "Philippines",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "PH"
+    ]
+  },
+  {
+    "query": "Goeppertia orbifolia",
+    "category": "indoor-foliage",
+    "ruFallback": "Калатея орбифолия",
+    "enFallback": "Prayer Plant Orbifolia",
+    "aliases": [
+      "Калатея"
+    ],
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 15,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Боливия",
+    "regionEnFallback": "Bolivia",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BO"
+    ]
+  },
+  {
+    "query": "Goeppertia makoyana",
+    "category": "indoor-foliage",
+    "ruFallback": "Калатея Макоя",
+    "enFallback": "Peacock Plant",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 15,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Бразилия",
+    "regionEnFallback": "Eastern Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ]
+  },
+  {
+    "query": "Goeppertia insignis",
+    "category": "indoor-foliage",
+    "ruFallback": "Калатея ланцетолистная",
+    "enFallback": "Rattlesnake Plant",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 15,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Бразилия",
+    "regionEnFallback": "Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ]
+  },
+  {
+    "query": "Maranta leuconeura",
+    "category": "indoor-foliage",
+    "ruFallback": "Маранта беложилковая",
+    "enFallback": "Prayer Plant",
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 14,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Бразилия",
+    "regionEnFallback": "Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ]
+  },
+  {
+    "query": "Ctenanthe burle-marxii",
+    "category": "indoor-foliage",
+    "ruFallback": "Ктенанта Бурле-Маркса",
+    "enFallback": "Fishbone Prayer Plant",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 14,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Бразилия",
+    "regionEnFallback": "Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ]
+  },
+  {
+    "query": "Stromanthe thalia",
+    "category": "indoor-foliage",
+    "ruFallback": "Строманта",
+    "enFallback": "Triostar Stromanthe",
+    "aliases": [
+      "Строманта кроваво-красная",
+      "Талия"
+    ],
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 14,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Бразилия",
+    "regionEnFallback": "Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ]
+  },
+  {
+    "query": "Dracaena reflexa",
+    "category": "indoor-foliage",
+    "ruFallback": "Драцена отогнутая",
+    "enFallback": "Song of India",
+    "aliases": [
+      "Драцена маргината",
+      "Окаймлённая"
+    ],
+    "bloomMonthsNorth": [],
+    "sun": 2,
+    "water": 1,
+    "iv": [
+      6,
+      12
+    ],
+    "minTempC": 10,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Мадагаскар",
+    "regionEnFallback": "Madagascar",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "MG"
+    ]
+  },
+  {
+    "query": "Dracaena fragrans",
+    "category": "indoor-foliage",
+    "ruFallback": "Драцена душистая",
+    "enFallback": "Corn Plant",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 1,
+    "iv": [
+      6,
+      12
+    ],
+    "minTempC": 12,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Тропическая Африка",
+    "regionEnFallback": "Tropical Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "KE",
+      "TZ",
+      "CD"
+    ]
+  },
+  {
+    "query": "Dracaena sanderiana",
+    "category": "indoor-foliage",
+    "ruFallback": "Драцена Сандера",
+    "enFallback": "Lucky Bamboo",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 12,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Центральная Африка",
+    "regionEnFallback": "Central Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "CM",
+      "CG"
+    ],
+    "aliases": [
+      "Счастливый бамбук"
+    ]
+  },
+  {
+    "query": "Chlorophytum comosum",
+    "category": "indoor-foliage",
+    "ruFallback": "Хлорофитум хохлатый",
+    "enFallback": "Spider Plant",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 6,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Heptapleurum arboricola",
+    "category": "indoor-foliage",
+    "ruFallback": "Шеффлера древовидная",
+    "enFallback": "Dwarf Umbrella Tree",
+    "aliases": [
+      "Шеффлера"
+    ],
+    "bloomMonthsNorth": [],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Тайвань и Китай",
+    "regionEnFallback": "Taiwan and China",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "TW",
+      "CN"
+    ]
+  },
+  {
+    "query": "Pachira aquatica",
+    "category": "indoor-foliage",
+    "ruFallback": "Пахира водная",
+    "enFallback": "Money Tree",
+    "bloomMonthsNorth": [],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 12,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Центральная и Южная Америка",
+    "regionEnFallback": "Central and South America",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "MX",
+      "CR",
+      "BR"
+    ]
+  },
+  {
+    "query": "Beaucarnea recurvata",
+    "category": "indoor-foliage",
+    "ruFallback": "Бокарнея отогнутая",
+    "enFallback": "Ponytail Palm",
+    "aliases": [
+      "Нолина"
+    ],
+    "bloomMonthsNorth": [],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      8,
+      20
+    ],
+    "minTempC": 6,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Мексика",
+    "regionEnFallback": "Eastern Mexico",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX"
+    ]
+  },
+  {
+    "query": "Yucca gigantea",
+    "category": "indoor-foliage",
+    "ruFallback": "Юкка слоновая",
+    "enFallback": "Spineless Yucca",
+    "bloomMonthsNorth": [],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      7,
+      16
+    ],
+    "minTempC": 4,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Мексика и Центральная Америка",
+    "regionEnFallback": "Mexico and Central America",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "GT"
+    ]
+  },
+  {
+    "query": "Pilea peperomioides",
+    "category": "indoor-foliage",
+    "ruFallback": "Пилея пеперомиевидная",
+    "enFallback": "Chinese Money Plant",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Китай (Юньнань)",
+    "regionEnFallback": "China (Yunnan)",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN"
+    ]
+  },
+  {
+    "query": "Peperomia obtusifolia",
+    "category": "indoor-foliage",
+    "ruFallback": "Пеперомия туполистная",
+    "enFallback": "Baby Rubber Plant",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 1,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 12,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Флорида, Мексика, Карибы",
+    "regionEnFallback": "Florida, Mexico, Caribbean",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "US",
+      "MX",
+      "CU"
+    ]
+  },
+  {
+    "query": "Peperomia caperata",
+    "category": "indoor-foliage",
+    "ruFallback": "Пеперомия сморщенная",
+    "enFallback": "Emerald Ripple Peperomia",
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 12,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Бразилия",
+    "regionEnFallback": "Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ]
+  },
+  {
+    "query": "Peperomia argyreia",
+    "category": "indoor-foliage",
+    "ruFallback": "Пеперомия арбузная",
+    "enFallback": "Watermelon Peperomia",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 12,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Север Южной Америки",
+    "regionEnFallback": "Northern South America",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "VE"
+    ]
+  },
+  {
+    "query": "Aglaonema commutatum",
+    "category": "indoor-foliage",
+    "ruFallback": "Аглаонема переменчивая",
+    "enFallback": "Chinese Evergreen",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 14,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Филиппины и Индонезия",
+    "regionEnFallback": "Philippines and Indonesia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "PH",
+      "ID"
+    ]
+  },
+  {
+    "query": "Dieffenbachia seguine",
+    "category": "indoor-foliage",
+    "ruFallback": "Диффенбахия пятнистая",
+    "enFallback": "Dumb Cane",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      9
+    ],
+    "minTempC": 12,
+    "toxicity": "toxic-all",
+    "regionRuFallback": "Бразилия и Карибы",
+    "regionEnFallback": "Brazil and Caribbean",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "CO",
+      "CU"
+    ]
+  },
+  {
+    "query": "Syngonium podophyllum",
+    "category": "indoor-foliage",
+    "ruFallback": "Сингониум ножколистный",
+    "enFallback": "Arrowhead Plant",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 12,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Мексика и Центральная Америка",
+    "regionEnFallback": "Mexico and Central America",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "CR",
+      "PA"
+    ]
+  },
+  {
+    "query": "Caladium bicolor",
+    "category": "indoor-foliage",
+    "ruFallback": "Каладиум двухцветный",
+    "enFallback": "Angel Wings",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      14
+    ],
+    "minTempC": 15,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Амазония",
+    "regionEnFallback": "Amazon Basin",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "CO",
+      "PE"
+    ]
+  },
+  {
+    "query": "Tradescantia zebrina",
+    "category": "indoor-foliage",
+    "ruFallback": "Традесканция зебрина",
+    "enFallback": "Inch Plant",
+    "aliases": [
+      "Зебрина"
+    ],
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Мексика и Центральная Америка",
+    "regionEnFallback": "Mexico and Central America",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "GT"
+    ]
+  },
+  {
+    "query": "Tradescantia fluminensis",
+    "category": "indoor-foliage",
+    "ruFallback": "Традесканция приречная",
+    "enFallback": "Small-leaf Spiderwort",
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 6,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Бразилия и Аргентина",
+    "regionEnFallback": "Brazil and Argentina",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "AR"
+    ]
+  },
+  {
+    "query": "Tradescantia spathacea",
+    "category": "indoor-foliage",
+    "ruFallback": "Рео",
+    "enFallback": "Moses-in-the-Cradle",
+    "aliases": [
+      "Рео",
+      "Традесканция покрывальчатая"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 10,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Мексика и Белиз",
+    "regionEnFallback": "Southern Mexico and Belize",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "BZ"
+    ]
+  },
+  {
+    "query": "Codiaeum variegatum",
+    "category": "indoor-foliage",
+    "ruFallback": "Кротон",
+    "enFallback": "Croton",
+    "bloomMonthsNorth": [],
+    "sun": 3,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 14,
+    "toxicity": "toxic-all",
+    "regionRuFallback": "Индонезия, Малайзия и Австралия",
+    "regionEnFallback": "Indonesia, Malaysia and Australia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "ID",
+      "MY",
+      "AU"
+    ],
+    "aliases": [
+      "Кодиеум пёстрый"
+    ]
+  },
+  {
+    "query": "Cordyline fruticosa",
+    "category": "indoor-foliage",
+    "ruFallback": "Кордилина кустарниковая",
+    "enFallback": "Ti Plant",
+    "bloomMonthsNorth": [],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 10,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "ЮВА и Тихоокеанские острова",
+    "regionEnFallback": "Southeast Asia and Pacific Islands",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "PG",
+      "ID",
+      "AU"
+    ]
+  },
+  {
+    "query": "Aspidistra elatior",
+    "category": "indoor-foliage",
+    "ruFallback": "Аспидистра высокая",
+    "enFallback": "Cast Iron Plant",
+    "aliases": [
+      "Дружная семейка"
+    ],
+    "bloomMonthsNorth": [],
+    "sun": 0,
+    "water": 1,
+    "iv": [
+      6,
+      14
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Япония и Тайвань",
+    "regionEnFallback": "Japan and Taiwan",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "JP",
+      "TW"
+    ]
+  },
+  {
+    "query": "Asparagus densiflorus",
+    "category": "indoor-foliage",
+    "ruFallback": "Аспарагус густоцветковый",
+    "enFallback": "Asparagus Fern",
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 5,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Asparagus setaceus",
+    "category": "indoor-foliage",
+    "ruFallback": "Аспарагус перистый",
+    "enFallback": "Plumosa Fern",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 6,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная и Восточная Африка",
+    "regionEnFallback": "Southern and Eastern Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA",
+      "KE",
+      "TZ"
+    ]
+  },
+  {
+    "query": "Coleus scutellarioides",
+    "category": "indoor-foliage",
+    "ruFallback": "Колеус Блюме",
+    "enFallback": "Coleus",
+    "bloomMonthsNorth": [
+      7,
+      8
+    ],
+    "sun": 2,
+    "water": 3,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 10,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Юго-Восточная Азия",
+    "regionEnFallback": "Southeast Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "ID",
+      "MY",
+      "TH"
+    ],
+    "aliases": [
+      "Крапивка"
+    ]
+  },
+  {
+    "query": "Oxalis triangularis",
+    "category": "indoor-foliage",
+    "ruFallback": "Кислица треугольная",
+    "enFallback": "False Shamrock",
+    "aliases": [
+      "Оксалис"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      3,
+      8
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Бразилия и Боливия",
+    "regionEnFallback": "Brazil and Bolivia",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "BO"
+    ]
+  },
+  {
+    "query": "Fittonia albivenis",
+    "category": "indoor-foliage",
+    "ruFallback": "Фиттония беложилковая",
+    "enFallback": "Nerve Plant",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 3,
+    "iv": [
+      2.5,
+      5
+    ],
+    "minTempC": 15,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Перу, Эквадор, Колумбия",
+    "regionEnFallback": "Peru, Ecuador, Colombia",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "PE",
+      "EC",
+      "CO"
+    ]
+  },
+  {
+    "query": "Hypoestes phyllostachya",
+    "category": "indoor-foliage",
+    "ruFallback": "Гипоэстес листоколосый",
+    "enFallback": "Polka Dot Plant",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      6
+    ],
+    "minTempC": 12,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мадагаскар",
+    "regionEnFallback": "Madagascar",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "MG"
+    ]
+  },
+  {
+    "query": "Polyscias fruticosa",
+    "category": "indoor-foliage",
+    "ruFallback": "Полисциас кустарниковый",
+    "enFallback": "Ming Aralia",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      9
+    ],
+    "minTempC": 14,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Тропическая Азия и Меланезия",
+    "regionEnFallback": "Tropical Asia and Melanesia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "VN",
+      "PG"
+    ]
+  },
+  {
+    "query": "Dracaena trifasciata",
+    "category": "succulent-cactus",
+    "ruFallback": "Драцена трёхполосная",
+    "enFallback": "Snake Plant",
+    "aliases": [
+      "Тёщин язык",
+      "Сансевиерия",
+      "Сансевиерия трёхполосная",
+      "Щучий хвост"
+    ],
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 1,
+    "iv": [
+      10,
+      25
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Западная Африка",
+    "regionEnFallback": "West Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "NG",
+      "CD"
+    ]
+  },
+  {
+    "query": "Dracaena angolensis",
+    "category": "succulent-cactus",
+    "ruFallback": "Сансевиерия цилиндрическая",
+    "enFallback": "African Spear",
+    "bloomMonthsNorth": [],
+    "sun": 2,
+    "water": 1,
+    "iv": [
+      10,
+      25
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Ангола",
+    "regionEnFallback": "Angola",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "AO"
+    ]
+  },
+  {
+    "query": "Aloe vera",
+    "category": "succulent-cactus",
+    "ruFallback": "Алоэ вера",
+    "enFallback": "Aloe Vera",
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      7,
+      18
+    ],
+    "minTempC": 5,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Аравийский полуостров",
+    "regionEnFallback": "Arabian Peninsula",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "OM",
+      "YE"
+    ]
+  },
+  {
+    "query": "Aristaloe aristata",
+    "category": "succulent-cactus",
+    "ruFallback": "Алоэ остистое",
+    "enFallback": "Lace Aloe",
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "sun": 2,
+    "water": 1,
+    "iv": [
+      7,
+      18
+    ],
+    "minTempC": 0,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Африка и Лесото",
+    "regionEnFallback": "South Africa and Lesotho",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA",
+      "LS"
+    ]
+  },
+  {
+    "query": "Haworthiopsis attenuata",
+    "category": "succulent-cactus",
+    "ruFallback": "Хавортия полосатая",
+    "enFallback": "Zebra Haworthia",
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "sun": 2,
+    "water": 1,
+    "iv": [
+      7,
+      18
+    ],
+    "minTempC": 5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Haworthia cooperi",
+    "category": "succulent-cactus",
+    "ruFallback": "Хавортия Купера",
+    "enFallback": "Window Haworthia",
+    "bloomMonthsNorth": [
+      4,
+      5
+    ],
+    "sun": 2,
+    "water": 1,
+    "iv": [
+      7,
+      18
+    ],
+    "minTempC": 5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Crassula ovata",
+    "category": "succulent-cactus",
+    "ruFallback": "Толстянка яйцевидная",
+    "enFallback": "Jade Plant",
+    "aliases": [
+      "Денежное дерево",
+      "Крассула"
+    ],
+    "bloomMonthsNorth": [
+      12,
+      1,
+      2
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      7,
+      18
+    ],
+    "minTempC": 4,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Африка и Мозамбик",
+    "regionEnFallback": "South Africa and Mozambique",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA",
+      "MZ"
+    ]
+  },
+  {
+    "query": "Crassula perforata",
+    "category": "succulent-cactus",
+    "ruFallback": "Крассула продырявленная",
+    "enFallback": "String of Buttons",
+    "bloomMonthsNorth": [
+      3,
+      4
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      7,
+      18
+    ],
+    "minTempC": 4,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Echeveria elegans",
+    "category": "succulent-cactus",
+    "ruFallback": "Эхеверия изящная",
+    "enFallback": "Mexican Snowball",
+    "aliases": [
+      "Эчеверия",
+      "Каменная роза"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      6,
+      16
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Центральная Мексика",
+    "regionEnFallback": "Central Mexico",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX"
+    ]
+  },
+  {
+    "query": "Echeveria pulidonis",
+    "category": "succulent-cactus",
+    "ruFallback": "Эхеверия Пулидонис",
+    "enFallback": "Pulido's Echeveria",
+    "bloomMonthsNorth": [
+      4,
+      5
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      6,
+      16
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мексика",
+    "regionEnFallback": "Mexico",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX"
+    ]
+  },
+  {
+    "query": "Graptopetalum paraguayense",
+    "category": "succulent-cactus",
+    "ruFallback": "Граптопеталум парагвайский",
+    "enFallback": "Ghost Plant",
+    "bloomMonthsNorth": [
+      4,
+      5
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      7,
+      18
+    ],
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мексика",
+    "regionEnFallback": "Mexico",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX"
+    ]
+  },
+  {
+    "query": "Sedum morganianum",
+    "category": "succulent-cactus",
+    "ruFallback": "Очиток Моргана",
+    "enFallback": "Burro's Tail",
+    "aliases": [
+      "Седум Моргана",
+      "Ослиный хвост"
+    ],
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      6,
+      16
+    ],
+    "minTempC": 5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Мексика",
+    "regionEnFallback": "Southern Mexico",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX"
+    ]
+  },
+  {
+    "query": "Sedum rubrotinctum",
+    "category": "succulent-cactus",
+    "ruFallback": "Очиток красноокрашенный",
+    "enFallback": "Jelly Bean Plant",
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      6,
+      16
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мексика",
+    "regionEnFallback": "Mexico",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX"
+    ]
+  },
+  {
+    "query": "Sempervivum tectorum",
+    "category": "succulent-cactus",
+    "ruFallback": "Молодило кровельное",
+    "enFallback": "Hens and Chicks",
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      7,
+      21
+    ],
+    "indoorSuitable": false,
+    "minTempC": -20,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Горы Европы",
+    "regionEnFallback": "European mountains",
+    "continentFallback": "EU",
+    "countriesIsoFallback": [
+      "FR",
+      "IT",
+      "CH",
+      "AT"
+    ]
+  },
+  {
+    "query": "Aeonium arboreum",
+    "category": "succulent-cactus",
+    "ruFallback": "Эониум древовидный",
+    "enFallback": "Tree Houseleek",
+    "bloomMonthsNorth": [
+      3,
+      4
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      6,
+      14
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Марокко и Канарские острова",
+    "regionEnFallback": "Morocco and Canary Islands",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "MA"
+    ]
+  },
+  {
+    "query": "Kalanchoe tomentosa",
+    "category": "succulent-cactus",
+    "ruFallback": "Каланхоэ войлочное",
+    "enFallback": "Panda Plant",
+    "bloomMonthsNorth": [],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      7,
+      16
+    ],
+    "minTempC": 6,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Мадагаскар",
+    "regionEnFallback": "Madagascar",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "MG"
+    ]
+  },
+  {
+    "query": "Kalanchoe daigremontiana",
+    "category": "succulent-cactus",
+    "ruFallback": "Каланхоэ Дегремона",
+    "enFallback": "Mother of Thousands",
+    "bloomMonthsNorth": [
+      1,
+      2
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      7,
+      16
+    ],
+    "minTempC": 6,
+    "toxicity": "toxic-all",
+    "regionRuFallback": "Мадагаскар",
+    "regionEnFallback": "Madagascar",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "MG"
+    ]
+  },
+  {
+    "query": "Curio rowleyanus",
+    "category": "succulent-cactus",
+    "ruFallback": "Крестовник Роули",
+    "enFallback": "String of Pearls",
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "sun": 2,
+    "water": 1,
+    "iv": [
+      6,
+      14
+    ],
+    "minTempC": 6,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Юго-Западная Африка",
+    "regionEnFallback": "Southwestern Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "NA",
+      "ZA"
+    ],
+    "aliases": [
+      "Нить жемчуга"
+    ]
+  },
+  {
+    "query": "Curio herreanus",
+    "category": "succulent-cactus",
+    "ruFallback": "Крестовник Херре",
+    "enFallback": "String of Watermelons",
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "sun": 2,
+    "water": 1,
+    "iv": [
+      6,
+      14
+    ],
+    "minTempC": 6,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Намибия",
+    "regionEnFallback": "Namibia",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "NA"
+    ]
+  },
+  {
+    "query": "Curio repens",
+    "category": "succulent-cactus",
+    "ruFallback": "Крестовник ползучий",
+    "enFallback": "Blue Chalksticks",
+    "bloomMonthsNorth": [],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      7,
+      18
+    ],
+    "minTempC": 2,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Ceropegia woodii",
+    "category": "succulent-cactus",
+    "ruFallback": "Церопегия Вуда",
+    "enFallback": "String of Hearts",
+    "bloomMonthsNorth": [
+      7,
+      8,
+      9
+    ],
+    "sun": 2,
+    "water": 1,
+    "iv": [
+      6,
+      14
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Африка и Зимбабве",
+    "regionEnFallback": "South Africa and Zimbabwe",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA",
+      "ZW"
+    ],
+    "aliases": [
+      "Нить сердец"
+    ]
+  },
+  {
+    "query": "Portulacaria afra",
+    "category": "succulent-cactus",
+    "ruFallback": "Портулакария африканская",
+    "enFallback": "Elephant Bush",
+    "bloomMonthsNorth": [],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      6,
+      16
+    ],
+    "minTempC": 4,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA",
+      "SZ"
+    ]
+  },
+  {
+    "query": "Portulaca grandiflora",
+    "category": "succulent-cactus",
+    "ruFallback": "Портулак крупноцветковый",
+    "enFallback": "Moss Rose",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      4,
+      12
+    ],
+    "minTempC": 6,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Аргентина, Бразилия, Уругвай",
+    "regionEnFallback": "Argentina, Brazil, Uruguay",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "AR",
+      "BR",
+      "UY"
+    ]
+  },
+  {
+    "query": "Delosperma cooperi",
+    "category": "succulent-cactus",
+    "ruFallback": "Делосперма Купера",
+    "enFallback": "Ice Plant",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      6,
+      16
+    ],
+    "minTempC": -5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Африка и Лесото",
+    "regionEnFallback": "South Africa and Lesotho",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA",
+      "LS"
+    ]
+  },
+  {
+    "query": "Carpobrotus edulis",
+    "category": "succulent-cactus",
+    "ruFallback": "Карпобротус съедобный",
+    "enFallback": "Hottentot Fig",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      7,
+      18
+    ],
+    "indoorSuitable": false,
+    "minTempC": 0,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Lithops aucampiae",
+    "category": "succulent-cactus",
+    "ruFallback": "Литопс Аукамп",
+    "enFallback": "Living Stones",
+    "bloomMonthsNorth": [
+      9,
+      10
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      14,
+      45
+    ],
+    "minTempC": 5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Африка и Намибия",
+    "regionEnFallback": "South Africa and Namibia",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA",
+      "NA"
+    ],
+    "aliases": [
+      "Живые камни"
+    ]
+  },
+  {
+    "query": "Gasteria bicolor",
+    "category": "succulent-cactus",
+    "ruFallback": "Гастерия двухцветная",
+    "enFallback": "Ox Tongue",
+    "bloomMonthsNorth": [
+      4,
+      5
+    ],
+    "sun": 1,
+    "water": 1,
+    "iv": [
+      8,
+      20
+    ],
+    "minTempC": 5,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Африка",
+    "regionEnFallback": "South Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "ZA"
+    ]
+  },
+  {
+    "query": "Agave attenuata",
+    "category": "succulent-cactus",
+    "ruFallback": "Агава оттянутая",
+    "enFallback": "Fox Tail Agave",
+    "bloomMonthsNorth": [],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      8,
+      21
+    ],
+    "minTempC": 2,
+    "toxicity": "toxic-pets",
+    "regionRuFallback": "Мексика",
+    "regionEnFallback": "Mexico",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX"
+    ],
+    "aliases": [
+      "Лисий хвост"
+    ]
+  },
+  {
+    "query": "Euphorbia milii",
+    "category": "succulent-cactus",
+    "ruFallback": "Молочай Миля",
+    "enFallback": "Crown of Thorns",
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      6,
+      14
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-all",
+    "regionRuFallback": "Мадагаскар",
+    "regionEnFallback": "Madagascar",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "MG"
+    ],
+    "aliases": [
+      "Терновый венец"
+    ]
+  },
+  {
+    "query": "Euphorbia trigona",
+    "category": "succulent-cactus",
+    "ruFallback": "Молочай треугольный",
+    "enFallback": "African Milk Tree",
+    "bloomMonthsNorth": [],
+    "sun": 2,
+    "water": 1,
+    "iv": [
+      8,
+      20
+    ],
+    "minTempC": 8,
+    "toxicity": "toxic-all",
+    "regionRuFallback": "Центральная Африка",
+    "regionEnFallback": "Central Africa",
+    "continentFallback": "AF",
+    "countriesIsoFallback": [
+      "CD",
+      "CM"
+    ]
+  },
+  {
+    "query": "Schlumbergera truncata",
+    "category": "succulent-cactus",
+    "ruFallback": "Шлюмбергера усечённая",
+    "enFallback": "Thanksgiving Cactus",
+    "aliases": [
+      "Декабрист",
+      "Зигокактус"
+    ],
+    "bloomMonthsNorth": [
+      11,
+      12,
+      1
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Юго-Восточная Бразилия",
+    "regionEnFallback": "Southeastern Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ]
+  },
+  {
+    "query": "Epiphyllum oxypetalum",
+    "category": "succulent-cactus",
+    "ruFallback": "Эпифиллум остролепестной",
+    "enFallback": "Queen of the Night",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мексика и Центральная Америка",
+    "regionEnFallback": "Mexico and Central America",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "GT"
+    ],
+    "aliases": [
+      "Царица ночи"
+    ]
+  },
+  {
+    "query": "Opuntia microdasys",
+    "category": "succulent-cactus",
+    "ruFallback": "Опунция мелковолосистая",
+    "enFallback": "Bunny Ears Cactus",
+    "bloomMonthsNorth": [
+      5,
+      6
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      10,
+      28
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мексика",
+    "regionEnFallback": "Mexico",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX"
+    ]
+  },
+  {
+    "query": "Kroenleinia grusonii",
+    "category": "succulent-cactus",
+    "ruFallback": "Эхинокактус Грузони",
+    "enFallback": "Golden Barrel Cactus",
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      10,
+      30
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Центральная Мексика",
+    "regionEnFallback": "Central Mexico",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX"
+    ]
+  },
+  {
+    "query": "Mammillaria elongata",
+    "category": "succulent-cactus",
+    "ruFallback": "Маммиллярия удлинённая",
+    "enFallback": "Ladyfinger Cactus",
+    "bloomMonthsNorth": [
+      4,
+      5,
+      6
+    ],
+    "sun": 3,
+    "water": 1,
+    "iv": [
+      10,
+      28
+    ],
+    "minTempC": 3,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Центральная Мексика",
+    "regionEnFallback": "Central Mexico",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX"
+    ]
+  },
+  {
+    "query": "Phalaenopsis amabilis",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Фаленопсис приятный",
+    "enFallback": "Moth Orchid",
+    "aliases": [
+      "Орхидея фаленопсис"
+    ],
+    "bloomMonthsNorth": [
+      2,
+      3,
+      4,
+      10,
+      11
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      6,
+      10
+    ],
+    "minTempC": 14,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Юго-Восточная Азия и Австралия",
+    "regionEnFallback": "Southeast Asia and Australia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "ID",
+      "PH",
+      "MY",
+      "AU"
+    ]
+  },
+  {
+    "query": "Dendrobium nobile",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Дендробиум благородный",
+    "enFallback": "Noble Dendrobium",
+    "bloomMonthsNorth": [
+      2,
+      3,
+      4
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      5,
+      14
+    ],
+    "minTempC": 6,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Гималаи и Юго-Восточная Азия",
+    "regionEnFallback": "Himalayas and Southeast Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "CN",
+      "TH",
+      "VN"
+    ]
+  },
+  {
+    "query": "Dendrobium kingianum",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Дендробиум Кинга",
+    "enFallback": "Pink Rock Orchid",
+    "bloomMonthsNorth": [
+      2,
+      3,
+      4
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      12
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Австралия",
+    "regionEnFallback": "Eastern Australia",
+    "continentFallback": "OC",
+    "countriesIsoFallback": [
+      "AU"
+    ]
+  },
+  {
+    "query": "Cymbidium × hybridum",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Цимбидиум гибридный",
+    "enFallback": "Boat Orchid",
+    "bloomMonthsNorth": [
+      12,
+      1,
+      2,
+      3
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      10
+    ],
+    "minTempC": 2,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Азия и Австралия (гибрид)",
+    "regionEnFallback": "Asia and Australia (hybrid)",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "IN",
+      "AU"
+    ]
+  },
+  {
+    "query": "Oncidium sphacelatum",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Онцидиум сфацелатум",
+    "enFallback": "Dancing Lady Orchid",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      9,
+      10
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мексика и Центральная Америка",
+    "regionEnFallback": "Mexico and Central America",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "GT",
+      "CR"
+    ],
+    "aliases": [
+      "Онцидиум"
+    ]
+  },
+  {
+    "query": "Cattleya labiata",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Каттлея губастая",
+    "enFallback": "Corsage Orchid",
+    "bloomMonthsNorth": [
+      8,
+      9,
+      10
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Северо-Восточная Бразилия",
+    "regionEnFallback": "Northeastern Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ]
+  },
+  {
+    "query": "Paphiopedilum insigne",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Пафиопедилум замечательный",
+    "enFallback": "Slipper Orchid",
+    "bloomMonthsNorth": [
+      11,
+      12,
+      1
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      7
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Северо-Восточная Индия",
+    "regionEnFallback": "Northeastern India",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN"
+    ],
+    "aliases": [
+      "Венерин башмачок"
+    ]
+  },
+  {
+    "query": "Vanda coerulea",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Ванда голубая",
+    "enFallback": "Blue Orchid",
+    "bloomMonthsNorth": [
+      7,
+      8,
+      9
+    ],
+    "sun": 2,
+    "water": 3,
+    "mist": true,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 14,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Индия, Мьянма, Таиланд",
+    "regionEnFallback": "India, Myanmar, Thailand",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "MM",
+      "TH"
+    ]
+  },
+  {
+    "query": "Tillandsia ionantha",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Тилландсия ионанта",
+    "enFallback": "Sky Plant",
+    "bloomMonthsNorth": [
+      4,
+      5
+    ],
+    "sun": 2,
+    "water": 2,
+    "mist": true,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Мексика и Центральная Америка",
+    "regionEnFallback": "Mexico and Central America",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "GT",
+      "CR"
+    ],
+    "aliases": [
+      "Воздушное растение"
+    ]
+  },
+  {
+    "query": "Tillandsia usneoides",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Тилландсия уснеевидная",
+    "enFallback": "Spanish Moss",
+    "bloomMonthsNorth": [],
+    "isNonFlowering": false,
+    "sun": 2,
+    "water": 2,
+    "mist": true,
+    "iv": [
+      2,
+      5
+    ],
+    "minTempC": 6,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Америка",
+    "regionEnFallback": "Americas",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "US",
+      "MX",
+      "BR",
+      "AR"
+    ],
+    "aliases": [
+      "Испанский мох"
+    ]
+  },
+  {
+    "query": "Tillandsia xerographica",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Тилландсия ксерографика",
+    "enFallback": "King of Air Plants",
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 3,
+    "water": 1,
+    "mist": true,
+    "iv": [
+      5,
+      10
+    ],
+    "minTempC": 8,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Южная Мексика и Гватемала",
+    "regionEnFallback": "Southern Mexico and Guatemala",
+    "continentFallback": "NA",
+    "countriesIsoFallback": [
+      "MX",
+      "GT"
+    ]
+  },
+  {
+    "query": "Guzmania lingulata",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Гусмания язычковая",
+    "enFallback": "Scarlet Star",
+    "bloomMonthsNorth": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 14,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Центральная и Южная Америка",
+    "regionEnFallback": "Central and South America",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "CO",
+      "EC",
+      "BR",
+      "CR"
+    ]
+  },
+  {
+    "query": "Vriesea splendens",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Вриезия блестящая",
+    "enFallback": "Flaming Sword",
+    "bloomMonthsNorth": [
+      4,
+      5,
+      6
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 14,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Венесуэла, Гайана, Суринам",
+    "regionEnFallback": "Venezuela, Guyana, Suriname",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "VE",
+      "GY",
+      "SR"
+    ]
+  },
+  {
+    "query": "Aechmea fasciata",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Эхмея полосатая",
+    "enFallback": "Silver Vase Plant",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      5,
+      9
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Бразилия",
+    "regionEnFallback": "Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ]
+  },
+  {
+    "query": "Neoregelia carolinae",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Неорегелия Каролины",
+    "enFallback": "Blushing Bromeliad",
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7
+    ],
+    "sun": 2,
+    "water": 2,
+    "iv": [
+      4,
+      8
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Бразилия",
+    "regionEnFallback": "Brazil",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR"
+    ]
+  },
+  {
+    "query": "Hoya carnosa",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Хойя мясистая",
+    "enFallback": "Wax Plant",
+    "aliases": [
+      "Восковой плющ"
+    ],
+    "bloomMonthsNorth": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "sun": 2,
+    "water": 1,
+    "iv": [
+      6,
+      12
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Восточная Азия и Австралия",
+    "regionEnFallback": "East Asia and Australia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "CN",
+      "JP",
+      "VN",
+      "AU"
+    ]
+  },
+  {
+    "query": "Hoya kerrii",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Хойя Керри",
+    "enFallback": "Sweetheart Hoya",
+    "bloomMonthsNorth": [
+      6,
+      7
+    ],
+    "sun": 2,
+    "water": 1,
+    "iv": [
+      7,
+      14
+    ],
+    "minTempC": 12,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Юго-Восточная Азия",
+    "regionEnFallback": "Southeast Asia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "TH",
+      "VN",
+      "LA"
+    ],
+    "aliases": [
+      "Хойя сердце"
+    ]
+  },
+  {
+    "query": "Rhipsalis baccifera",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Рипсалис ягодный",
+    "enFallback": "Mistletoe Cactus",
+    "bloomMonthsNorth": [
+      3,
+      4
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      9
+    ],
+    "minTempC": 10,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Тропическая Америка и Африка",
+    "regionEnFallback": "Tropical America and Africa",
+    "continentFallback": "SA",
+    "countriesIsoFallback": [
+      "BR",
+      "MX",
+      "MG"
+    ]
+  },
+  {
+    "query": "Dischidia nummularia",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Дисхидия монетная",
+    "enFallback": "String of Nickels",
+    "bloomMonthsNorth": [],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      4,
+      9
+    ],
+    "minTempC": 12,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "ЮВА и Австралия",
+    "regionEnFallback": "Southeast Asia and Australia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "IN",
+      "TH",
+      "ID",
+      "AU"
+    ]
+  },
+  {
+    "query": "Aeschynanthus radicans",
+    "category": "orchid-epiphyte",
+    "ruFallback": "Эсхинантус прекрасный",
+    "enFallback": "Lipstick Plant",
+    "bloomMonthsNorth": [
+      6,
+      7,
+      8
+    ],
+    "sun": 1,
+    "water": 2,
+    "iv": [
+      3,
+      7
+    ],
+    "minTempC": 13,
+    "toxicity": "non-toxic",
+    "regionRuFallback": "Малайзия и Индонезия",
+    "regionEnFallback": "Malaysia and Indonesia",
+    "continentFallback": "AS",
+    "countriesIsoFallback": [
+      "MY",
+      "ID"
+    ]
+  }
+]
