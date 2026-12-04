@@ -1,4 +1,5 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
+import { PhotoCompare } from '../components/PhotoCompare.js';
 import { PlantThumb } from '../components/PlantThumb.js';
 import { WorldMapSvg } from '../components/WorldMapSvg.js';
 import {
@@ -9,6 +10,13 @@ import {
   type BotanicalSpecies
 } from '../core/botany.js';
 import { formatDueLabel, getPlantCareStatus, nextFeedText } from '../core/care.js';
+import {
+  HEALTH_STATUS_LABELS_RU,
+  HEALTH_STATUS_PILL_CLASS,
+  OBSERVATION_TAGS,
+  buildPlantDevelopmentSummary,
+  type IssueArcStatus
+} from '../core/development.js';
 import { compressImageFile, saveLocalPhoto } from '../core/photos.js';
 import { MON_SHORT, formatDateRu, type YmdParts } from '../core/ui-helpers.js';
 import type { WorldMapData } from '../core/world-map.js';
@@ -17,6 +25,18 @@ import type { GardenState, Observation, Plant, PlantPhotos } from '../core/types
 import { usePhotoUrl } from '../hooks/usePhotoUrl.js';
 
 export type DetailSubTab = 'overview' | 'history' | 'botany';
+
+const ARC_STATUS_LABEL: Record<IssueArcStatus, string> = {
+  open: 'Открыта',
+  recovering: 'Восстановление',
+  resolved: 'Решена'
+};
+
+const ARC_STATUS_PILL: Record<IssueArcStatus, string> = {
+  open: 'alert',
+  recovering: 'water',
+  resolved: 'leaf'
+};
 
 interface PlantDetailViewProps {
   plant: Plant | null;
@@ -37,6 +57,8 @@ interface PlantDetailViewProps {
   onLinkSpecies: (plantId: string, species: BotanicalSpecies) => Promise<void>;
   onEdit: (plant: Plant) => void;
   onAddObservation: (plantId: string) => void;
+  onAddFollowUpObservation: (plantId: string, linkedObsId: string) => void;
+  onEditObservation: (obs: Observation) => void;
   onDeleteObservation: (obsId: string) => void;
   onUploadSlotPhoto: (
     plantId: string,
@@ -84,12 +106,19 @@ export function PlantDetailView({
   onLinkSpecies,
   onEdit,
   onAddObservation,
+  onAddFollowUpObservation,
+  onEditObservation,
   onDeleteObservation,
   onUploadSlotPhoto,
   onZoomPhoto
 }: PlantDetailViewProps) {
   const [photoKind, setPhotoKind] = useState<keyof PlantPhotos | 'obs'>('own');
   const [uploading, setUploading] = useState(false);
+  const [historyTagFilter, setHistoryTagFilter] = useState<string>('all');
+
+  useEffect(() => {
+    setHistoryTagFilter('all');
+  }, [plant?.id]);
 
   if (!plant) {
     return (
@@ -109,6 +138,23 @@ export function PlantDetailView({
   const feedDates = (garden.feeding[plant.id] ?? []).slice().reverse().slice(0, 6);
   const linkedSpecies = plant.speciesId ? getSpeciesById(botanicalDb, plant.speciesId) : null;
   const suggestedSpecies = !linkedSpecies ? matchPlantToSpecies(plant, botanicalDb) : null;
+  const dev =
+    subTab === 'history'
+      ? buildPlantDevelopmentSummary(
+          plant,
+          garden,
+          plantObs,
+          today,
+          weather,
+          linkedSpecies ?? suggestedSpecies
+        )
+      : null;
+  const filteredTimeline =
+    dev === null
+      ? []
+      : historyTagFilter === 'all'
+        ? dev.timeline
+        : dev.timeline.filter((o) => o.tags.includes(historyTagFilter));
 
   const handleUpload = async (ev: Event) => {
     const input = ev.currentTarget as HTMLInputElement;
@@ -317,22 +363,250 @@ export function PlantDetailView({
         </section>
       ) : null}
 
-      {subTab === 'history' ? (
+      {subTab === 'history' && dev ? (
         <div class="stack">
+          {dev.alerts.map((alert) => {
+            const isAlert = alert.severity === 'alert';
+            return (
+              <div key={alert.id} class={isAlert ? 'alert-banner' : 'warn-banner'}>
+                <div style={{ minWidth: 0 }}>
+                  <div
+                    style={{
+                      fontSize: '13px',
+                      fontWeight: 700,
+                      color: isAlert ? 'var(--alert)' : 'var(--sun)'
+                    }}
+                  >
+                    {alert.title}
+                  </div>
+                  <div class="muted" style={{ color: 'var(--ink)' }}>
+                    {alert.reason}
+                  </div>
+                </div>
+                <span class={`pill ${isAlert ? 'alert' : 'sun'}`}>
+                  {isAlert ? 'Важно' : 'Внимание'}
+                </span>
+              </div>
+            );
+          })}
+
           <section class="card">
             <div class="today-head">
-              <h3>Наблюдения</h3>
+              <h3>Развитие и динамика</h3>
+              <span class="pill">{dev.rollup.adherenceLabel}</span>
+            </div>
+            <div class="kv-grid">
+              <div class="kv-box">
+                <span>В коллекции</span>
+                <b>
+                  {dev.rollup.daysInCollection === null
+                    ? 'Нет записей'
+                    : dev.rollup.daysInCollection === 0
+                      ? 'С сегодняшнего дня'
+                      : `${dev.rollup.daysInCollection} дн.`}
+                </b>
+              </div>
+              <div class="kv-box">
+                <span>Поливов / подкормок</span>
+                <b>
+                  {dev.rollup.totalWaterings} / {dev.rollup.totalFeedings}
+                </b>
+              </div>
+              <div class="kv-box">
+                <span>Интервал (цель / факт 90д)</span>
+                <b>
+                  ~{dev.rollup.targetIntervalDays} дн.
+                  {dev.rollup.recentActualIntervalDays !== null
+                    ? ` / ${dev.rollup.recentActualIntervalDays} дн.`
+                    : dev.rollup.avgActualIntervalDays !== null
+                      ? ` / ${dev.rollup.avgActualIntervalDays} дн.`
+                      : ''}
+                </b>
+              </div>
+              <div class="kv-box">
+                <span>Водный стресс</span>
+                <b
+                  style={{
+                    color:
+                      dev.rollup.waterStress.level === 'high'
+                        ? 'var(--alert)'
+                        : dev.rollup.waterStress.level === 'mild'
+                          ? 'var(--sun)'
+                          : 'inherit'
+                  }}
+                >
+                  {dev.rollup.waterStress.level === 'none'
+                    ? 'В норме'
+                    : dev.rollup.waterStress.level === 'high'
+                      ? 'Высокий'
+                      : 'Умеренный'}
+                </b>
+              </div>
+            </div>
+
+            {dev.rollup.waterStress.level !== 'none' ? (
+              <div class="subcard muted" style={{ color: 'var(--ink)' }}>
+                {dev.rollup.waterStress.detail}
+              </div>
+            ) : null}
+
+            {!dev.rollup.bloom.isNonFlowering &&
+            (dev.rollup.bloom.expectedMonths.length > 0 || dev.rollup.bloom.byYear.length > 0) ? (
+              <div class="subcard stack">
+                <div class="today-head">
+                  <strong>Цветение по годам</strong>
+                  {dev.rollup.bloom.totalBloomObservations > 0 ? (
+                    <span class="pill bloom">
+                      Записей: {dev.rollup.bloom.totalBloomObservations}
+                    </span>
+                  ) : null}
+                </div>
+                {dev.rollup.bloom.expectedMonths.length > 0 ? (
+                  <div class="badges" style={{ alignItems: 'center' }}>
+                    <span class="muted">Ожидается:</span>
+                    {dev.rollup.bloom.expectedMonths.map((m) => (
+                      <span key={m} class="pill bloom">
+                        {MON_SHORT[m - 1]}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+                {dev.rollup.bloom.byYear.length > 0 ? (
+                  <div class="stack" style={{ gap: '4px' }}>
+                    {dev.rollup.bloom.byYear.map((yr) => (
+                      <div key={yr.year} class="badges" style={{ alignItems: 'center' }}>
+                        <span class="mono muted">{yr.year}:</span>
+                        {yr.observedMonths.map((m) => (
+                          <span key={m} class="pill leaf">
+                            {MON_SHORT[m - 1]}
+                          </span>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div class="muted">Отметок с тегом «цветение» пока нет.</div>
+                )}
+              </div>
+            ) : null}
+          </section>
+
+          <PhotoCompare
+            photos={dev.photos.allPhotos}
+            defaultBeforeId={dev.photos.before?.photoId ?? null}
+            defaultAfterId={dev.photos.after?.photoId ?? null}
+            photoVersion={photoVersion}
+            onZoomPhoto={onZoomPhoto}
+          />
+
+          {dev.issueArcs.length > 0 ? (
+            <section class="card">
+              <div class="today-head">
+                <h3>Проблемы и восстановление</h3>
+                <span class="muted">
+                  Открыто: {dev.openProblemCount} · Решено: {dev.resolvedProblemCount}
+                </span>
+              </div>
+              <div class="stack">
+                {dev.issueArcs.map((arc) => (
+                  <div key={arc.id} class="arc-card">
+                    <div class="today-head">
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+                        <span class={`pill ${ARC_STATUS_PILL[arc.status]}`}>
+                          {ARC_STATUS_LABEL[arc.status]}
+                        </span>
+                        <span class="mono muted">
+                          с {formatDateRu(arc.openedDate)} · {arc.daysOpen} дн.
+                        </span>
+                      </div>
+                      {arc.status !== 'resolved' ? (
+                        <button
+                          type="button"
+                          class="btn sm obs"
+                          onClick={() => onAddFollowUpObservation(plant.id, arc.id)}
+                        >
+                          + Обновление / восстановление
+                        </button>
+                      ) : null}
+                    </div>
+                    {arc.symptoms.length > 0 ? (
+                      <div class="badges">
+                        {arc.symptoms.map((s) => (
+                          <span key={s} class="pill">
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+                    <div class="arc-steps">
+                      {arc.entries.map((entry) => (
+                        <div key={entry.id} class="arc-step">
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+                            <span class="mono" style={{ fontWeight: 600 }}>
+                              {formatDateRu(entry.date)}
+                            </span>
+                            {entry.tags.map((t) => (
+                              <span key={t} class="pill obs">
+                                {t}
+                              </span>
+                            ))}
+                            {entry.healthStatus ? (
+                              <span class={`pill ${HEALTH_STATUS_PILL_CLASS[entry.healthStatus]}`}>
+                                {HEALTH_STATUS_LABELS_RU[entry.healthStatus]}
+                              </span>
+                            ) : null}
+                          </div>
+                          {entry.text ? <div class="muted">{entry.text}</div> : null}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          <section class="card">
+            <div class="today-head">
+              <h3>Хронология наблюдений</h3>
               <button type="button" class="btn sm obs" onClick={() => onAddObservation(plant.id)}>
                 + Добавить запись
               </button>
             </div>
-            {plantObs.length === 0 ? (
+            {dev.timeline.length > 0 ? (
+              <div class="chips-row">
+                <button
+                  type="button"
+                  class={`chip ${historyTagFilter === 'all' ? 'obs-active' : ''}`}
+                  onClick={() => setHistoryTagFilter('all')}
+                >
+                  Все ({dev.timeline.length})
+                </button>
+                {OBSERVATION_TAGS.map((tag) => {
+                  const count = dev.timeline.filter((o) => o.tags.includes(tag)).length;
+                  if (count === 0) return null;
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      class={`chip ${historyTagFilter === tag ? 'obs-active' : ''}`}
+                      onClick={() => setHistoryTagFilter(tag)}
+                    >
+                      {tag} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+            {filteredTimeline.length === 0 ? (
               <p class="muted" style={{ margin: 0 }}>
-                Наблюдений по этому растению пока нет.
+                {dev.timeline.length === 0
+                  ? 'Наблюдений по этому растению пока нет.'
+                  : 'По выбранному тегу наблюдений нет.'}
               </p>
             ) : (
               <div class="stack">
-                {plantObs.map((o) => (
+                {filteredTimeline.map((o) => (
                   <div key={o.id} class="subcard stack">
                     <div class="today-head">
                       <span class="mono" style={{ fontSize: '12.5px', fontWeight: 600 }}>
@@ -344,7 +618,21 @@ export function PlantDetailView({
                             {t}
                           </span>
                         ))}
-                        {o.healthStatus ? <span class="pill">{o.healthStatus}</span> : null}
+                        {o.healthStatus ? (
+                          <span class={`pill ${HEALTH_STATUS_PILL_CLASS[o.healthStatus]}`}>
+                            {HEALTH_STATUS_LABELS_RU[o.healthStatus]}
+                          </span>
+                        ) : null}
+                        {o.linkedObservationId ? (
+                          <span class="pill">в дуге проблемы</span>
+                        ) : null}
+                        <button
+                          type="button"
+                          class="btn sm"
+                          onClick={() => onEditObservation(o)}
+                        >
+                          Изменить
+                        </button>
                         <button
                           type="button"
                           class="btn sm danger"
@@ -421,7 +709,7 @@ export function PlantDetailView({
               )}
             </div>
             <div class="subcard muted">
-              Сравнение фото «Было → Стало», сводка развития и ИИ-диагностика (Gemini) будут добавлены на этапах 4–5.
+              ИИ-сводка развития и дифференциальная диагностика (Gemini, этап 5) подключаются напрямую к этой ленте, сводке ухода и 30-дневной истории погоды.
             </div>
           </section>
         </div>

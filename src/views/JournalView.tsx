@@ -1,15 +1,21 @@
 import { useState } from 'preact/hooks';
+import {
+  HEALTH_STATUS_LABELS_RU,
+  HEALTH_STATUS_PILL_CLASS,
+  OBSERVATION_TAGS
+} from '../core/development.js';
 import { formatDateRu } from '../core/ui-helpers.js';
 import type { Observation, Plant } from '../core/types.js';
 import { usePhotoUrl } from '../hooks/usePhotoUrl.js';
 
-const TAG_FILTERS = ['all', 'цветение', 'рост', 'проблема', 'пересадка', 'обрезка'] as const;
+const TAG_FILTERS = ['all', ...OBSERVATION_TAGS] as const;
 
 interface JournalViewProps {
   plants: readonly Plant[];
   observations: readonly Observation[];
   photoVersion: number;
   onAddObservation: (defaultPlantId?: string) => void;
+  onEditObservation: (obs: Observation) => void;
   onOpenPlant: (plantId: string) => void;
   onDeleteObservation: (obsId: string) => void;
   onZoomPhoto: (photoId: string, caption: string) => void;
@@ -38,6 +44,7 @@ export function JournalView({
   observations,
   photoVersion,
   onAddObservation,
+  onEditObservation,
   onOpenPlant,
   onDeleteObservation,
   onZoomPhoto
@@ -120,8 +127,15 @@ export function JournalView({
                   >
                     {plantName}
                   </button>
-                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
                     <span class="mono muted">{formatDateRu(o.date)}</span>
+                    <button
+                      type="button"
+                      class="btn sm"
+                      onClick={() => onEditObservation(o)}
+                    >
+                      Изменить
+                    </button>
                     <button
                       type="button"
                       class="btn sm danger"
@@ -143,7 +157,11 @@ export function JournalView({
                         {t}
                       </span>
                     ))}
-                    {o.healthStatus ? <span class="pill">{o.healthStatus}</span> : null}
+                    {o.healthStatus ? (
+                      <span class={`pill ${HEALTH_STATUS_PILL_CLASS[o.healthStatus]}`}>
+                        {HEALTH_STATUS_LABELS_RU[o.healthStatus]}
+                      </span>
+                    ) : null}
                   </div>
                 ) : null}
 

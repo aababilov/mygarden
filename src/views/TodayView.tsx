@@ -1,7 +1,9 @@
 import { DaylineSvg } from '../components/DaylineSvg.js';
 import { PlantThumb } from '../components/PlantThumb.js';
-import { formatDueLabel, getPlantCareStatus, hasActiveProblem } from '../core/care.js';
+import type { BotanicalSpecies } from '../core/botany.js';
+import { formatDueLabel, getPlantCareStatus } from '../core/care.js';
 import { hasLocation, season } from '../core/climate.js';
+import { evaluateGardenHealthAlerts } from '../core/development.js';
 import { formatDateRu, type YmdParts } from '../core/ui-helpers.js';
 import type { WeatherSummary } from '../core/weather.js';
 import type { GardenState, Observation, Plant } from '../core/types.js';
@@ -10,6 +12,7 @@ interface TodayViewProps {
   garden: GardenState;
   plants: readonly Plant[];
   observations: readonly Observation[];
+  botanicalDb: readonly BotanicalSpecies[];
   today: YmdParts;
   weather: WeatherSummary | null;
   photoVersion: number;
@@ -27,6 +30,7 @@ export function TodayView({
   garden,
   plants,
   observations,
+  botanicalDb,
   today,
   weather,
   photoVersion,
@@ -39,17 +43,9 @@ export function TodayView({
   onOpenSettings,
   onDetectLocation
 }: TodayViewProps) {
-  const obsByPlant = new Map<string, Observation[]>();
-  for (const o of observations) {
-    const list = obsByPlant.get(o.plantId) ?? [];
-    list.push(o);
-    obsByPlant.set(o.plantId, list);
-  }
-
   const statuses = plants.map((plant) => ({
     plant,
-    status: getPlantCareStatus(plant, garden, today, weather?.wxd ?? null),
-    activeProblem: hasActiveProblem(obsByPlant.get(plant.id) ?? [])
+    status: getPlantCareStatus(plant, garden, today, weather?.wxd ?? null)
   }));
 
   const dueItems = statuses.filter(
@@ -60,7 +56,14 @@ export function TodayView({
     .filter(({ status }) => status.isDue)
     .map(({ plant }) => plant.id);
 
-  const problemItems = statuses.filter(({ activeProblem }) => activeProblem);
+  const healthAlerts = evaluateGardenHealthAlerts(
+    garden,
+    plants,
+    observations,
+    today,
+    weather,
+    botanicalDb
+  );
   const seasonLabel = season(today.m, garden.settings.lat);
   const hemiLabel =
     garden.settings.lat !== null && garden.settings.lat >= 0
@@ -161,24 +164,33 @@ export function TodayView({
         </section>
       ) : null}
 
-      {problemItems.map(({ plant }) => (
-        <button
-          key={plant.id}
-          type="button"
-          class="alert-banner"
-          onClick={() => onOpenPlant(plant.id, 'history')}
-        >
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--alert)' }}>
-              Активная проблема · {plant.ru}
+      {healthAlerts.map((alert) => {
+        const isAlert = alert.severity === 'alert';
+        return (
+          <button
+            key={alert.id}
+            type="button"
+            class={isAlert ? 'alert-banner' : 'warn-banner'}
+            onClick={() => onOpenPlant(alert.plantId, 'history')}
+          >
+            <div style={{ minWidth: 0 }}>
+              <div
+                style={{
+                  fontSize: '13px',
+                  fontWeight: 700,
+                  color: isAlert ? 'var(--alert)' : 'var(--sun)'
+                }}
+              >
+                {alert.title} · {alert.plantName}
+              </div>
+              <div class="muted" style={{ color: 'var(--ink)' }}>
+                {alert.reason}
+              </div>
             </div>
-            <div class="muted" style={{ color: 'var(--ink)' }}>
-              Есть открытая заметка о проблеме без отметки восстановления. Открыть историю →
-            </div>
-          </div>
-          <span class="pill alert">Открыть</span>
-        </button>
-      ))}
+            <span class={`pill ${isAlert ? 'alert' : 'sun'}`}>Открыть</span>
+          </button>
+        );
+      })}
 
       {plants.length > 0 ? (
         <section class="card">

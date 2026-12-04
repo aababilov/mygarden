@@ -1,20 +1,14 @@
 import { useEffect, useState } from 'preact/hooks';
+import {
+  HEALTH_STATUS_LABELS_RU,
+  OBSERVATION_TAGS,
+  SYMPTOM_OPTIONS,
+  isProblemObservation
+} from '../core/development.js';
 import { compressImageFile, saveLocalPhoto } from '../core/photos.js';
-import { genId } from '../core/ui-helpers.js';
+import { formatDateRu, genId } from '../core/ui-helpers.js';
 import type { GardenState, HealthStatus, Observation, Plant } from '../core/types.js';
-
-const TAG_OPTIONS = ['цветение', 'рост', 'проблема', 'пересадка', 'обрезка'] as const;
-
-const SYMPTOM_OPTIONS = [
-  'желтеют листья',
-  'сухие кончики',
-  'белый налёт',
-  'липкие капли',
-  'вянет',
-  'ожог солнцем',
-  'новые побеги',
-  'бутоны'
-] as const;
+import { usePhotoUrl } from '../hooks/usePhotoUrl.js';
 
 interface PendingPhoto {
   file: File;
@@ -23,7 +17,10 @@ interface PendingPhoto {
 
 interface ObservationModalProps {
   plants: readonly Plant[];
+  allObservations: readonly Observation[];
   defaultPlantId: string | null;
+  defaultLinkedObsId?: string | null;
+  editingObs?: Observation | null;
   todayStr: string;
   onSave: (
     obs: Observation,
@@ -33,20 +30,52 @@ interface ObservationModalProps {
   onClose: () => void;
 }
 
+function ExistingPhotoThumb({
+  photoId,
+  onRemove
+}: {
+  photoId: string;
+  onRemove: () => void;
+}) {
+  const url = usePhotoUrl(photoId, 0);
+  if (!url) return null;
+  return (
+    <div class="obs-photo-btn">
+      <img
+        src={url}
+        alt="Прикреплённое фото"
+        onClick={onRemove}
+        title="Нажмите, чтобы убрать"
+      />
+    </div>
+  );
+}
+
 export function ObservationModal({
   plants,
+  allObservations,
   defaultPlantId,
+  defaultLinkedObsId = null,
+  editingObs = null,
   todayStr,
   onSave,
   onClose
 }: ObservationModalProps) {
-  const initialPlantId = defaultPlantId || plants[0]?.id || '';
+  const initialPlantId = editingObs?.plantId || defaultPlantId || plants[0]?.id || '';
   const [plantId, setPlantId] = useState(initialPlantId);
-  const [date, setDate] = useState(todayStr);
-  const [tags, setTags] = useState<string[]>([]);
-  const [healthStatus, setHealthStatus] = useState<HealthStatus | ''>('');
-  const [symptoms, setSymptoms] = useState<string[]>([]);
-  const [text, setText] = useState('');
+  const [date, setDate] = useState(editingObs?.date ?? todayStr);
+  const [tags, setTags] = useState<string[]>(() => editingObs?.tags.slice() ?? []);
+  const [healthStatus, setHealthStatus] = useState<HealthStatus | ''>(
+    editingObs?.healthStatus ?? ''
+  );
+  const [symptoms, setSymptoms] = useState<string[]>(() => editingObs?.symptoms?.slice() ?? []);
+  const [linkedObservationId, setLinkedObservationId] = useState<string>(
+    editingObs?.linkedObservationId ?? defaultLinkedObsId ?? ''
+  );
+  const [text, setText] = useState(editingObs?.text ?? '');
+  const [existingPhotoIds, setExistingPhotoIds] = useState<string[]>(
+    () => editingObs?.photoIds.slice() ?? []
+  );
   const [photos, setPhotos] = useState<PendingPhoto[]>([]);
   const [setMain, setSetMain] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -59,6 +88,22 @@ export function ObservationModal({
       }
     };
   }, [photos]);
+
+  const symptomChoices: string[] = [
+    ...SYMPTOM_OPTIONS,
+    ...symptoms.filter((s) => !(SYMPTOM_OPTIONS as readonly string[]).includes(s))
+  ];
+
+  const problemCandidates = allObservations
+    .filter(
+      (o) =>
+        !o.deleted &&
+        o.plantId === plantId &&
+        o.id !== editingObs?.id &&
+        (isProblemObservation(o) || o.id === linkedObservationId)
+    )
+    .slice()
+    .sort((a, b) => (a.date !== b.date ? (a.date > b.date ? -1 : 1) : 0));
 
   const toggleItem = (list: string[], setList: (next: string[]) => void, val: string) => {
     if (list.includes(val)) {
@@ -80,6 +125,16 @@ export function ObservationModal({
     }
   };
 
+  const handlePlantChange = (nextPid: string) => {
+    setPlantId(nextPid);
+    if (linkedObservationId) {
+      const stillValid = allObservations.some(
+        (o) => !o.deleted && o.id === linkedObservationId && o.plantId === nextPid
+      );
+      if (!stillValid) setLinkedObservationId('');
+    }
+  };
+
   const handleSubmit = async (e: Event) => {
     e.preventDefault();
     if (!plantId) {
@@ -91,14 +146,20 @@ export function ObservationModal({
     setError('');
     try {
       const nowIso = new Date().toISOString();
-      const obsId = genId('obs');
-      const photoIds: string[] = [];
+      const obsId = editingObs?.id ?? genId('obs');
+      const photoIds: string[] = existingPhotoIds.slice();
       const photoIndexPatch: GardenState['photoIndex'] = {};
+
+      let maxSuffix = 0;
+      for (const pid of existingPhotoIds) {
+        const tail = Number(pid.split('_').pop());
+        if (Number.isInteger(tail) && tail > maxSuffix) maxSuffix = tail;
+      }
 
       for (let i = 0; i < photos.length; i++) {
         const item = photos[i];
         if (!item) continue;
-        const pid = `${obsId}_${i + 1}`;
+        const pid = `${obsId}_${maxSuffix + i + 1}`;
         const compressed = await compressImageFile(item.file, 1280, 0.82);
         const saved = await saveLocalPhoto(pid, compressed, `${pid}.jpg`);
         photoIds.push(pid);
@@ -134,7 +195,8 @@ export function ObservationModal({
         photoIds,
         ...(healthStatus ? { healthStatus } : {}),
         ...(symptoms.length ? { symptoms } : {}),
-        createdAt: nowIso,
+        ...(linkedObservationId ? { linkedObservationId } : {}),
+        createdAt: editingObs?.createdAt ?? nowIso,
         updatedAt: nowIso,
         deleted: false
       };
@@ -154,11 +216,11 @@ export function ObservationModal({
         class="modal-panel"
         role="dialog"
         aria-modal="true"
-        aria-label="Новое наблюдение"
+        aria-label={editingObs ? 'Редактировать наблюдение' : 'Новое наблюдение'}
         onClick={(e) => e.stopPropagation()}
       >
         <div class="modal-head">
-          <h3>Новое наблюдение</h3>
+          <h3>{editingObs ? 'Редактировать наблюдение' : 'Новое наблюдение'}</h3>
           <button type="button" class="btn sm" onClick={onClose}>
             Закрыть
           </button>
@@ -171,7 +233,7 @@ export function ObservationModal({
               <select
                 value={plantId}
                 required
-                onChange={(e) => setPlantId((e.currentTarget as HTMLSelectElement).value)}
+                onChange={(e) => handlePlantChange((e.currentTarget as HTMLSelectElement).value)}
               >
                 {plants.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -194,7 +256,7 @@ export function ObservationModal({
           <div class="field">
             <span>Теги</span>
             <div class="month-grid">
-              {TAG_OPTIONS.map((tag) => (
+              {OBSERVATION_TAGS.map((tag) => (
                 <button
                   key={tag}
                   type="button"
@@ -207,27 +269,55 @@ export function ObservationModal({
             </div>
           </div>
 
-          <label class="field">
-            <span>Состояние (необязательно)</span>
-            <select
-              value={healthStatus}
-              onChange={(e) =>
-                setHealthStatus((e.currentTarget as HTMLSelectElement).value as HealthStatus | '')
-              }
-            >
-              <option value="">Не указано</option>
-              <option value="thriving">Отлично (thriving)</option>
-              <option value="stable">Стабильно (stable)</option>
-              <option value="recovering">Восстанавливается (recovering)</option>
-              <option value="stressed">Стресс (stressed)</option>
-              <option value="critical">Критическое (critical)</option>
-            </select>
-          </label>
+          <div class="form-grid two">
+            <label class="field">
+              <span>Состояние (необязательно)</span>
+              <select
+                value={healthStatus}
+                onChange={(e) =>
+                  setHealthStatus((e.currentTarget as HTMLSelectElement).value as HealthStatus | '')
+                }
+              >
+                <option value="">Не указано</option>
+                {(Object.keys(HEALTH_STATUS_LABELS_RU) as HealthStatus[]).map((key) => (
+                  <option key={key} value={key}>
+                    {HEALTH_STATUS_LABELS_RU[key]}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {problemCandidates.length > 0 || linkedObservationId ? (
+              <label class="field">
+                <span>Связать с проблемой (необязательно)</span>
+                <select
+                  value={linkedObservationId}
+                  onChange={(e) =>
+                    setLinkedObservationId((e.currentTarget as HTMLSelectElement).value)
+                  }
+                >
+                  <option value="">Не связывать</option>
+                  {problemCandidates.map((cand) => {
+                    const preview =
+                      cand.text.trim().slice(0, 36) ||
+                      cand.symptoms?.slice(0, 2).join(', ') ||
+                      cand.tags.join(', ');
+                    return (
+                      <option key={cand.id} value={cand.id}>
+                        {formatDateRu(cand.date)}
+                        {preview ? ` · ${preview}` : ''}
+                      </option>
+                    );
+                  })}
+                </select>
+              </label>
+            ) : null}
+          </div>
 
           <div class="field">
             <span>Симптомы / признаки</span>
             <div class="month-grid">
-              {SYMPTOM_OPTIONS.map((sym) => (
+              {symptomChoices.map((sym) => (
                 <button
                   key={sym}
                   type="button"
@@ -273,8 +363,17 @@ export function ObservationModal({
                 />
               </label>
             </div>
-            {photos.length > 0 ? (
+            {existingPhotoIds.length > 0 || photos.length > 0 ? (
               <div class="obs-photos">
+                {existingPhotoIds.map((pid) => (
+                  <ExistingPhotoThumb
+                    key={pid}
+                    photoId={pid}
+                    onRemove={() =>
+                      setExistingPhotoIds((prev) => prev.filter((id) => id !== pid))
+                    }
+                  />
+                ))}
                 {photos.map((p, idx) => (
                   <div key={p.previewUrl} class="obs-photo-btn">
                     <img
@@ -287,14 +386,16 @@ export function ObservationModal({
                 ))}
               </div>
             ) : null}
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px' }}>
-              <input
-                type="checkbox"
-                checked={setMain}
-                onChange={(e) => setSetMain((e.currentTarget as HTMLInputElement).checked)}
-              />
-              Также обновить «наше фото» растения
-            </label>
+            {photos.length > 0 ? (
+              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px' }}>
+                <input
+                  type="checkbox"
+                  checked={setMain}
+                  onChange={(e) => setSetMain((e.currentTarget as HTMLInputElement).checked)}
+                />
+                Также обновить «наше фото» растения
+              </label>
+            ) : null}
           </div>
 
           {error ? (

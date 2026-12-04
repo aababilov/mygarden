@@ -23,12 +23,23 @@ export interface WeatherSlot {
   skyLabel: string;
 }
 
+export interface WeatherDaySummary {
+  date: string;
+  tmaxC: number;
+  tminC: number;
+  rhDayAvg: number;
+  cloudDayAvg: number;
+  precipMm: number;
+  dryingFactor: number;
+}
+
 export interface WeatherSummary {
   slots: WeatherSlot[];
   dryingFactor: number | null;
   dryingPct: number;
   note: string;
   wxd: Record<string, number>;
+  daily: WeatherDaySummary[];
 }
 
 interface WeatherCacheEntry {
@@ -64,6 +75,50 @@ function setCache(key: string, val: WeatherCacheEntry): void {
   } catch {
     // ignore storage quota errors
   }
+}
+
+export function summarizeWeatherDays(
+  hourly: OpenMeteoHourly | null | undefined,
+  settings: Pick<GardenSettings, 'tmax' | 'lat' | 'lon'>,
+  wxd?: Record<string, number>
+): WeatherDaySummary[] {
+  if (!hourly || !Array.isArray(hourly.time)) return [];
+  const factors = wxd ?? weatherFactors(hourly, settings);
+  const byDay: Record<string, number[]> = {};
+  hourly.time.forEach((t, i) => {
+    const day = t.slice(0, 10);
+    const list = byDay[day] ?? [];
+    list.push(i);
+    byDay[day] = list;
+  });
+
+  const out: WeatherDaySummary[] = [];
+  for (const day of Object.keys(byDay).sort()) {
+    const ix = byDay[day];
+    if (!ix || ix.length < 24) continue;
+    const temps = ix.map((i) => hourly.temperature_2m[i] ?? 0);
+    const tmaxC = Math.round(Math.max(...temps) * 10) / 10;
+    const tminC = Math.round(Math.min(...temps) * 10) / 10;
+    const dayIx = ix.filter((i) => {
+      const hr = Number((hourly.time[i] ?? '').slice(11, 13));
+      return hr >= 8 && hr < 20;
+    });
+    const activeIx = dayIx.length > 0 ? dayIx : ix;
+    const rhDayAvg = Math.round(avg(activeIx.map((i) => hourly.relative_humidity_2m[i] ?? 60)));
+    const cloudDayAvg = Math.round(avg(activeIx.map((i) => hourly.cloud_cover[i] ?? 50)));
+    const precipMm =
+      Math.round(ix.reduce((s, i) => s + (hourly.precipitation?.[i] ?? 0), 0) * 10) / 10;
+    out.push({
+      date: day,
+      tmaxC,
+      tminC,
+      rhDayAvg,
+      cloudDayAvg,
+      precipMm,
+      dryingFactor: factors[day] ?? 1
+    });
+  }
+  return out;
 }
 
 export function summarizeWeather(
@@ -134,6 +189,7 @@ export function summarizeWeather(
   }
 
   const wxd = weatherFactors(hourly, settings);
+  const daily = summarizeWeatherDays(hourly, settings, wxd);
   const f = wxd[todayStr] ?? null;
   const pc = f === null ? 0 : Math.round((f - 1) * 100);
   const note =
@@ -150,7 +206,8 @@ export function summarizeWeather(
     dryingFactor: f,
     dryingPct: pc,
     note,
-    wxd
+    wxd,
+    daily
   };
 }
 

@@ -39,5 +39,17 @@ describe('weather summary', () => {
     expect(summary?.slots[1]?.tempC).toBe(31);
     expect((summary?.dryingPct ?? 0) > 0).toBe(true);
     expect(summary?.note).toContain('быстрее');
+    expect(summary?.daily).toHaveLength(2);
+    expect(summary?.daily[0]).toEqual({
+      date: '2026-12-05',
+      tmaxC: 31,
+      tminC: 21,
+      rhDayAvg: 45,
+      cloudDayAvg: 10,
+      precipMm: 0,
+      dryingFactor: summary?.wxd['2026-12-05']
+    });
+    expect(summary?.daily[1]?.date).toBe('2026-12-06');
+    expect(summary?.daily[1]?.dryingFactor).toBe(summary?.wxd['2026-12-06']);
   });
 });

@@ -104,7 +104,9 @@ export function App() {
   const [plantModalOpen, setPlantModalOpen] = useState(false);
   const [editingPlant, setEditingPlant] = useState<Plant | null>(null);
   const [obsModalOpen, setObsModalOpen] = useState(false);
+  const [editingObs, setEditingObs] = useState<Observation | null>(null);
   const [obsDefaultPlantId, setObsDefaultPlantId] = useState<string | null>(null);
+  const [obsDefaultLinkedId, setObsDefaultLinkedId] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<{ photoId: string; caption: string } | null>(null);
 
   const [ioProgress, setIoProgress] = useState('');
@@ -392,10 +394,15 @@ export function App() {
         )
       : garden.plants;
 
+    const exists = garden.observations.some((o) => o.id === obs.id);
+    const nextObservations = exists
+      ? garden.observations.map((o) => (o.id === obs.id ? obs : o))
+      : [obs, ...garden.observations];
+
     await persistGarden({
       ...garden,
       plants: nextPlants,
-      observations: [obs, ...garden.observations],
+      observations: nextObservations,
       photoIndex: { ...garden.photoIndex, ...photoIndexPatch }
     });
     setPhotoVersion((v) => v + 1);
@@ -599,8 +606,17 @@ export function App() {
     setPlantModalOpen(true);
   };
 
-  const openAddObs = (defaultPlantId?: string) => {
+  const openAddObs = (defaultPlantId?: string, linkedObsId: string | null = null) => {
+    setEditingObs(null);
     setObsDefaultPlantId(defaultPlantId ?? activeDetailPlant?.id ?? null);
+    setObsDefaultLinkedId(linkedObsId);
+    setObsModalOpen(true);
+  };
+
+  const openEditObs = (obs: Observation) => {
+    setEditingObs(obs);
+    setObsDefaultPlantId(obs.plantId);
+    setObsDefaultLinkedId(obs.linkedObservationId ?? null);
     setObsModalOpen(true);
   };
 
@@ -627,6 +643,8 @@ export function App() {
         setPlantModalOpen(true);
       }}
       onAddObservation={(pid) => openAddObs(pid)}
+      onAddFollowUpObservation={(pid, linkedObsId) => openAddObs(pid, linkedObsId)}
+      onEditObservation={openEditObs}
       onDeleteObservation={handleDeleteObservation}
       onUploadSlotPhoto={handleUploadSlotPhoto}
       onZoomPhoto={(photoId, caption) => setLightbox({ photoId, caption })}
@@ -704,6 +722,7 @@ export function App() {
             garden={garden}
             plants={plants}
             observations={observations}
+            botanicalDb={botanicalDb}
             today={today}
             weather={weather}
             photoVersion={photoVersion}
@@ -767,7 +786,8 @@ export function App() {
             plants={plants}
             observations={observations}
             photoVersion={photoVersion}
-            onAddObservation={openAddObs}
+            onAddObservation={(pid) => openAddObs(pid)}
+            onEditObservation={openEditObs}
             onOpenPlant={(pid) => {
               setDetailSubTab('overview');
               navigate('garden', pid);
@@ -866,10 +886,17 @@ export function App() {
       {obsModalOpen ? (
         <ObservationModal
           plants={plants}
+          allObservations={observations}
           defaultPlantId={obsDefaultPlantId}
+          defaultLinkedObsId={obsDefaultLinkedId}
+          editingObs={editingObs}
           todayStr={today.str}
           onSave={handleSaveObservation}
-          onClose={() => setObsModalOpen(false)}
+          onClose={() => {
+            setObsModalOpen(false);
+            setEditingObs(null);
+            setObsDefaultLinkedId(null);
+          }}
         />
       ) : null}
 
