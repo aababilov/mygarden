@@ -34,13 +34,14 @@ import {
 } from './core/botany.js';
 import { loadWeather, type WeatherSummary } from './core/weather.js';
 import { loadWorldMap, type WorldMapData } from './core/world-map.js';
-import type {
-  AiConfig,
-  GardenSettings,
-  GardenState,
-  Observation,
-  Plant,
-  PlantPhotos
+import {
+  DEFAULT_GEMINI_MODEL,
+  type AiConfig,
+  type GardenSettings,
+  type GardenState,
+  type Observation,
+  type Plant,
+  type PlantPhotos
 } from './core/types.js';
 import { useTheme } from './hooks/useTheme.js';
 import { GardenView } from './views/GardenView.js';
@@ -216,9 +217,10 @@ export function App() {
   const autoLinkableCount = plants.filter(
     (p) => !p.speciesId && matchPlantToSpecies(p, botanicalDb) !== null
   ).length;
-  const aiConfig: AiConfig = meta.aiConfig ?? {
-    apiKey: '',
-    model: 'gemini-2.5-flash'
+  const aiConfig: AiConfig = {
+    apiKey: meta.aiConfig?.apiKey ?? '',
+    model: meta.aiConfig?.model?.trim() || DEFAULT_GEMINI_MODEL,
+    enableSearchGrounding: Boolean(meta.aiConfig?.enableSearchGrounding)
   };
 
   const activeDetailPlant =
@@ -406,6 +408,24 @@ export function App() {
       photoIndex: { ...garden.photoIndex, ...photoIndexPatch }
     });
     setPhotoVersion((v) => v + 1);
+  };
+
+  const handleApplyScheduleProposal = async (
+    plantId: string,
+    summerDays: number,
+    winterDays: number
+  ) => {
+    const nowIso = new Date().toISOString();
+    const nextPlants = garden.plants.map((p) =>
+      p.id === plantId
+        ? {
+            ...p,
+            iv: [summerDays, winterDays] as [number, number],
+            updatedAt: nowIso
+          }
+        : p
+    );
+    await persistGarden({ ...garden, plants: nextPlants });
   };
 
   const handleDeleteObservation = async (obsId: string) => {
@@ -629,6 +649,7 @@ export function App() {
       weather={weather}
       mapData={mapData}
       botanicalDb={botanicalDb}
+      aiConfig={aiConfig}
       photoVersion={photoVersion}
       subTab={detailSubTab}
       showBackButton={showBackButton}
@@ -646,6 +667,11 @@ export function App() {
       onAddFollowUpObservation={(pid, linkedObsId) => openAddObs(pid, linkedObsId)}
       onEditObservation={openEditObs}
       onDeleteObservation={handleDeleteObservation}
+      onOpenSettings={() => {
+        setInsightsSubTab('settings');
+        navigate('insights', null);
+      }}
+      onApplyScheduleProposal={handleApplyScheduleProposal}
       onUploadSlotPhoto={handleUploadSlotPhoto}
       onZoomPhoto={(photoId, caption) => setLightbox({ photoId, caption })}
     />

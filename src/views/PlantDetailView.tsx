@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { AiAnalysisPanel } from '../components/AiAnalysisPanel.js';
 import { PhotoCompare } from '../components/PhotoCompare.js';
 import { PlantThumb } from '../components/PlantThumb.js';
 import { WorldMapSvg } from '../components/WorldMapSvg.js';
@@ -21,7 +22,7 @@ import { compressImageFile, saveLocalPhoto } from '../core/photos.js';
 import { MON_SHORT, formatDateRu, type YmdParts } from '../core/ui-helpers.js';
 import type { WorldMapData } from '../core/world-map.js';
 import type { WeatherSummary } from '../core/weather.js';
-import type { GardenState, Observation, Plant, PlantPhotos } from '../core/types.js';
+import type { AiConfig, GardenState, Observation, Plant, PlantPhotos } from '../core/types.js';
 import { usePhotoUrl } from '../hooks/usePhotoUrl.js';
 
 export type DetailSubTab = 'overview' | 'history' | 'botany';
@@ -46,6 +47,7 @@ interface PlantDetailViewProps {
   weather: WeatherSummary | null;
   mapData: WorldMapData | null;
   botanicalDb: readonly BotanicalSpecies[];
+  aiConfig: AiConfig;
   photoVersion: number;
   subTab: DetailSubTab;
   showBackButton: boolean;
@@ -60,6 +62,12 @@ interface PlantDetailViewProps {
   onAddFollowUpObservation: (plantId: string, linkedObsId: string) => void;
   onEditObservation: (obs: Observation) => void;
   onDeleteObservation: (obsId: string) => void;
+  onOpenSettings: () => void;
+  onApplyScheduleProposal: (
+    plantId: string,
+    summerDays: number,
+    winterDays: number
+  ) => Promise<void>;
   onUploadSlotPhoto: (
     plantId: string,
     kind: keyof PlantPhotos,
@@ -95,6 +103,7 @@ export function PlantDetailView({
   weather,
   mapData,
   botanicalDb,
+  aiConfig,
   photoVersion,
   subTab,
   showBackButton,
@@ -109,6 +118,8 @@ export function PlantDetailView({
   onAddFollowUpObservation,
   onEditObservation,
   onDeleteObservation,
+  onOpenSettings,
+  onApplyScheduleProposal,
   onUploadSlotPhoto,
   onZoomPhoto
 }: PlantDetailViewProps) {
@@ -708,10 +719,19 @@ export function PlantDetailView({
                 <div class="muted">Записей подкормки нет</div>
               )}
             </div>
-            <div class="subcard muted">
-              ИИ-сводка развития и дифференциальная диагностика (Gemini, этап 5) подключаются напрямую к этой ленте, сводке ухода и 30-дневной истории погоды.
-            </div>
           </section>
+
+          <AiAnalysisPanel
+            plant={plant}
+            garden={garden}
+            plantObservations={plantObs}
+            today={today}
+            weather={weather}
+            species={linkedSpecies ?? suggestedSpecies}
+            aiConfig={aiConfig}
+            onOpenSettings={onOpenSettings}
+            onApplyScheduleProposal={onApplyScheduleProposal}
+          />
         </div>
       ) : null}
 

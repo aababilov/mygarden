@@ -1,10 +1,12 @@
 import { createEmptyState, normalizeState } from './state.js';
-import type { AiConfig, GardenState } from './types.js';
+import type { AiCacheRecord, AiFeedback } from './ai/schema.js';
+import type { AiConfig, GardenState, GeminiModelId } from './types.js';
 
 export const DB_NAME = 'mygarden_db';
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 export const KV_STORE = 'kv';
 export const PHOTO_STORE = 'photos';
+export const AI_CACHE_STORE = 'ai_cache';
 
 export interface PhotoRecord {
   id: string;
@@ -40,6 +42,10 @@ function openDb(): Promise<IDBDatabase> {
       }
       if (!db.objectStoreNames.contains(PHOTO_STORE)) {
         db.createObjectStore(PHOTO_STORE, { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains(AI_CACHE_STORE)) {
+        const aiStore = db.createObjectStore(AI_CACHE_STORE, { keyPath: 'cacheKey' });
+        aiStore.createIndex('by_plant', 'plantId', { unique: false });
       }
     };
     req.onsuccess = () => resolve(req.result);
@@ -143,10 +149,74 @@ export async function requestPersistentStorage(): Promise<boolean> {
 export async function clearAllData(): Promise<void> {
   const db = await openDb();
   return new Promise<void>((resolve, reject) => {
-    const tx = db.transaction([KV_STORE, PHOTO_STORE], 'readwrite');
+    const tx = db.transaction([KV_STORE, PHOTO_STORE, AI_CACHE_STORE], 'readwrite');
     tx.objectStore(PHOTO_STORE).clear();
+    tx.objectStore(AI_CACHE_STORE).clear();
     tx.objectStore(KV_STORE).put(createEmptyState(), 'state');
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
+}
+
+export function makeAiCacheKey(
+  plantId: string,
+  contextHash: string,
+  model: GeminiModelId
+): string {
+  return `${plantId}::${contextHash}::${model}`;
+}
+
+export async function getAiCacheRecord(cacheKey: string): Promise<AiCacheRecord | null> {
+  if (!cacheKey) return null;
+  const db = await openDb();
+  return new Promise<AiCacheRecord | null>((resolve, reject) => {
+    const tx = db.transaction(AI_CACHE_STORE, 'readonly');
+    const req = tx.objectStore(AI_CACHE_STORE).get(cacheKey);
+    req.onsuccess = () => resolve((req.result as AiCacheRecord | undefined) ?? null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+export async function getLatestAiCacheForPlant(plantId: string): Promise<AiCacheRecord | null> {
+  if (!plantId) return null;
+  const db = await openDb();
+  return new Promise<AiCacheRecord | null>((resolve, reject) => {
+    const tx = db.transaction(AI_CACHE_STORE, 'readonly');
+    const store = tx.objectStore(AI_CACHE_STORE);
+    const req = store.index('by_plant').getAll(plantId);
+    req.onsuccess = () => {
+      const rows = (req.result as AiCacheRecord[] | undefined) ?? [];
+      if (rows.length === 0) {
+        resolve(null);
+        return;
+      }
+      rows.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      resolve(rows[0] ?? null);
+    };
+    req.onerror = () => reject(req.error);
+  });
+}
+
+export async function putAiCacheRecord(record: AiCacheRecord): Promise<void> {
+  const db = await openDb();
+  return new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(AI_CACHE_STORE, 'readwrite');
+    tx.objectStore(AI_CACHE_STORE).put(record);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+export async function updateAiCacheFeedback(
+  cacheKey: string,
+  feedback: AiFeedback | null
+): Promise<AiCacheRecord | null> {
+  const existing = await getAiCacheRecord(cacheKey);
+  if (!existing) return null;
+  const updated: AiCacheRecord = {
+    ...existing,
+    feedback
+  };
+  await putAiCacheRecord(updated);
+  return updated;
 }

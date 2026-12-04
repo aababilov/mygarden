@@ -194,7 +194,7 @@ Provide rich per-plant development summaries and careful, evidence-grounded diff
 
 #### Model Policy & Key Architecture
 - **Configurable Model Starting with Gemini Flash**:
-  - Start with **Gemini Flash** (`gemini-2.5-flash`) as the initial default for fast, low-cost experimentation, paired with a **1-click model selector in Settings** to switch to **Gemini Pro** (thinking/reasoning enabled) whenever deeper diagnostic accuracy is desired or if Flash fails eval thresholds.
+  - Start with **Gemini 4 Hydrogen** (`gemini-4-hydrogen`) as the initial default for fast, low-cost experimentation, paired with an **editable model field in Settings** to switch models whenever deeper reasoning is desired or if a model fails eval thresholds.
   - Because Flash is the initial default, **every anti-hallucination and plant-safety guardrail below is mandatory from day one** (not optional).
 - **API Key Handling**:
   - **BYOK (Bring Your Own API Key)** entered in Settings and stored locally on the device (`IndexedDB` / `localStorage`, excluded from `.zip` backups by default so shared backups never leak secrets).

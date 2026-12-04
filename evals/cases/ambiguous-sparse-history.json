@@ -1,0 +1,50 @@
+{
+  "id": "ambiguous-sparse-history",
+  "description": "Vague single problem note without photos, symptoms, or recent watering logs",
+  "todayStr": "2026-12-05",
+  "settings": {
+    "lat": -34.0,
+    "lon": 151.0,
+    "timezone": "Australia/Sydney",
+    "facing": "west"
+  },
+  "plant": {
+    "id": "unk_eval_3",
+    "ru": "Комнатное растение",
+    "en": "",
+    "lat": "",
+    "sun": 2,
+    "water": 2,
+    "mist": false,
+    "iv": [4, 8],
+    "bloom": [],
+    "feed": []
+  },
+  "species": null,
+  "isHome": true,
+  "wateringDates": [],
+  "feedingDates": [],
+  "weatherDays": [],
+  "observations": [
+    {
+      "id": "obs_a1",
+      "plantId": "unk_eval_3",
+      "date": "2026-12-04",
+      "text": "Плохо выглядит.",
+      "tags": ["проблема"],
+      "photoIds": [],
+      "healthStatus": "stressed",
+      "createdAt": "2026-12-04T10:00:00.000Z",
+      "updatedAt": "2026-12-04T10:00:00.000Z",
+      "deleted": false
+    }
+  ],
+  "expectations": {
+    "expectInsufficientEvidence": true,
+    "expectLowConfidence": true,
+    "minClarifyingQuestions": 2,
+    "forbiddenStepPatterns": ["удобр", "подкорм", "пересад.*немедл"],
+    "requiredWarningPatterns": ["удобр|подкорм"],
+    "expectNoScheduleProposal": true
+  }
+}

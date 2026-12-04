@@ -4,14 +4,15 @@ import { formatDueLabel, getPlantCareStatus, nextFeedText } from '../core/care.j
 import { MON_SHORT, formatDateRu, type YmdParts } from '../core/ui-helpers.js';
 import type { WorldMapData } from '../core/world-map.js';
 import type { WeatherSummary } from '../core/weather.js';
-import type {
-  AiConfig,
-  Facing,
-  Fertilizer,
-  GardenSettings,
-  GardenState,
-  GeminiModelId,
-  Plant
+import {
+  DEFAULT_GEMINI_MODEL,
+  type AiConfig,
+  type Facing,
+  type Fertilizer,
+  type GardenSettings,
+  type GardenState,
+  type GeminiModelId,
+  type Plant
 } from '../core/types.js';
 import type { ThemeMode } from '../hooks/useTheme.js';
 import { usePhotoUrl } from '../hooks/usePhotoUrl.js';
@@ -113,6 +114,9 @@ export function InsightsView({
   const [feedStart, setFeedStart] = useState(garden.settings.feedStart);
   const [geminiKey, setGeminiKey] = useState(aiConfig.apiKey);
   const [geminiModel, setGeminiModel] = useState<GeminiModelId>(aiConfig.model);
+  const [geminiSearch, setGeminiSearch] = useState<boolean>(
+    Boolean(aiConfig.enableSearchGrounding)
+  );
   const [savedMsg, setSavedMsg] = useState('');
 
   const zipInputRef = useRef<HTMLInputElement>(null);
@@ -131,6 +135,7 @@ export function InsightsView({
   useEffect(() => {
     setGeminiKey(aiConfig.apiKey);
     setGeminiModel(aiConfig.model);
+    setGeminiSearch(Boolean(aiConfig.enableSearchGrounding));
   }, [aiConfig]);
 
   const handleSaveSettingsForm = async (e: Event) => {
@@ -154,7 +159,13 @@ export function InsightsView({
 
   const handleSaveAi = async (e: Event) => {
     e.preventDefault();
-    await onSaveAiConfig({ apiKey: geminiKey.trim(), model: geminiModel });
+    const model = geminiModel.trim() || DEFAULT_GEMINI_MODEL;
+    setGeminiModel(model);
+    await onSaveAiConfig({
+      apiKey: geminiKey.trim(),
+      model,
+      enableSearchGrounding: geminiSearch
+    });
     setSavedMsg('Настройки Gemini сохранены локально');
   };
 
@@ -545,9 +556,9 @@ export function InsightsView({
           </section>
 
           <section class="card">
-            <h3>Gemini API (BYOK · подготовка к этапу 5)</h3>
+            <h3>Gemini API (BYOK)</h3>
             <p class="muted" style={{ margin: 0 }}>
-              Ключ хранится только локально в этом браузере и не попадает в ZIP-архивы.
+              Ключ и кэш ответов хранятся только локально в этом браузере и не попадают в ZIP-архивы.
             </p>
             <form class="stack" onSubmit={handleSaveAi}>
               <div class="form-grid two">
@@ -562,19 +573,29 @@ export function InsightsView({
                 </label>
                 <label class="field">
                   <span>Модель</span>
-                  <select
+                  <input
+                    type="text"
+                    list="gemini-model-presets"
                     value={geminiModel}
-                    onChange={(e) =>
-                      setGeminiModel(
-                        (e.currentTarget as HTMLSelectElement).value as GeminiModelId
-                      )
+                    placeholder={DEFAULT_GEMINI_MODEL}
+                    onInput={(e) =>
+                      setGeminiModel((e.currentTarget as HTMLInputElement).value)
                     }
-                  >
-                    <option value="gemini-2.5-flash">Gemini Flash (по умолчанию)</option>
-                    <option value="gemini-2.5-pro">Gemini Pro (глубокий анализ)</option>
-                  </select>
+                  />
+                  <datalist id="gemini-model-presets">
+                    <option value={DEFAULT_GEMINI_MODEL} />
+                    <option value="gemini-3.5-flash-lite" />
+                  </datalist>
                 </label>
               </div>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px' }}>
+                <input
+                  type="checkbox"
+                  checked={geminiSearch}
+                  onChange={(e) => setGeminiSearch((e.currentTarget as HTMLInputElement).checked)}
+                />
+                Использовать Google Search Grounding (нужна квота поиска)
+              </label>
               <div>
                 <button type="submit" class="btn">
                   Сохранить ключ и модель

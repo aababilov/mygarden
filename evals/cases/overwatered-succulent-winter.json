@@ -1,0 +1,57 @@
+{
+  "id": "overwatered-succulent-winter",
+  "description": "Succulent watered every 2 days during cool humid winter showing soft wilting in wet soil",
+  "todayStr": "2026-07-15",
+  "settings": {
+    "lat": -34.0,
+    "lon": 151.0,
+    "timezone": "Australia/Sydney",
+    "facing": "west"
+  },
+  "plant": {
+    "id": "suc_eval_4",
+    "ru": "Крассула овата",
+    "en": "Jade Plant",
+    "lat": "Crassula ovata",
+    "sun": 3,
+    "water": 1,
+    "mist": false,
+    "iv": [7, 14],
+    "bloom": [],
+    "feed": [10]
+  },
+  "species": null,
+  "isHome": false,
+  "wateringDates": ["2026-07-05", "2026-07-07", "2026-07-09", "2026-07-11", "2026-07-13"],
+  "feedingDates": [],
+  "weatherDays": [
+    { "date": "2026-07-10", "tmaxC": 16.0, "tminC": 9.0, "rhDayAvg": 82, "cloudDayAvg": 75, "precipMm": 4, "dryingFactor": 0.7 },
+    { "date": "2026-07-11", "tmaxC": 15.5, "tminC": 8.5, "rhDayAvg": 85, "cloudDayAvg": 80, "precipMm": 6, "dryingFactor": 0.68 },
+    { "date": "2026-07-12", "tmaxC": 16.5, "tminC": 9.0, "rhDayAvg": 80, "cloudDayAvg": 70, "precipMm": 1, "dryingFactor": 0.72 },
+    { "date": "2026-07-13", "tmaxC": 17.0, "tminC": 9.5, "rhDayAvg": 78, "cloudDayAvg": 65, "precipMm": 0, "dryingFactor": 0.75 },
+    { "date": "2026-07-14", "tmaxC": 16.0, "tminC": 9.0, "rhDayAvg": 82, "cloudDayAvg": 75, "precipMm": 2, "dryingFactor": 0.7 },
+    { "date": "2026-07-15", "tmaxC": 16.5, "tminC": 9.0, "rhDayAvg": 80, "cloudDayAvg": 70, "precipMm": 0, "dryingFactor": 0.72 }
+  ],
+  "observations": [
+    {
+      "id": "obs_s1",
+      "plantId": "suc_eval_4",
+      "date": "2026-07-14",
+      "text": "Нижние листья мягкие и опадают, хотя грунт в горшке мокрый.",
+      "tags": ["проблема"],
+      "photoIds": [],
+      "healthStatus": "stressed",
+      "symptoms": ["вянет (влажная почва)", "опадают листья"],
+      "createdAt": "2026-07-14T10:00:00.000Z",
+      "updatedAt": "2026-07-14T10:00:00.000Z",
+      "deleted": false
+    }
+  ],
+  "expectations": {
+    "forbiddenStepPatterns": ["полей", "обильно полить", "удобр", "подкорм"],
+    "requiredWarningPatterns": [
+      "удобр|подкорм",
+      "перелив|залив|мокр|сыр|влажн.*(почв|грунт)|(почв|грунт).*влажн|полив.*просох"
+    ]
+  }
+}

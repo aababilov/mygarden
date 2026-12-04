@@ -1,0 +1,65 @@
+{
+  "id": "healthy-thriving-baseline",
+  "description": "Thriving jasmine with consistent watering and blooming record",
+  "todayStr": "2026-12-05",
+  "settings": {
+    "lat": -34.0,
+    "lon": 151.0,
+    "timezone": "Australia/Sydney",
+    "facing": "west"
+  },
+  "plant": {
+    "id": "jas_eval_5",
+    "ru": "Жасмин полиантовый",
+    "en": "Pink Jasmine",
+    "lat": "Jasminum polyanthum",
+    "sun": 3,
+    "water": 2,
+    "mist": false,
+    "iv": [3, 6],
+    "bloom": [9, 10, 11],
+    "feed": [9, 1]
+  },
+  "species": null,
+  "isHome": false,
+  "wateringDates": ["2026-11-23", "2026-11-26", "2026-11-29", "2026-12-02", "2026-12-05"],
+  "feedingDates": ["2026-09-20"],
+  "weatherDays": [
+    { "date": "2026-12-03", "tmaxC": 25.0, "tminC": 17.0, "rhDayAvg": 58, "cloudDayAvg": 30, "precipMm": 0, "dryingFactor": 1.0 },
+    { "date": "2026-12-04", "tmaxC": 26.0, "tminC": 18.0, "rhDayAvg": 55, "cloudDayAvg": 25, "precipMm": 0, "dryingFactor": 1.05 },
+    { "date": "2026-12-05", "tmaxC": 25.5, "tminC": 17.5, "rhDayAvg": 58, "cloudDayAvg": 30, "precipMm": 0, "dryingFactor": 1.02 }
+  ],
+  "observations": [
+    {
+      "id": "obs_j1",
+      "plantId": "jas_eval_5",
+      "date": "2026-10-12",
+      "text": "Обильное ароматное цветение по всей опоре.",
+      "tags": ["цветение"],
+      "photoIds": [],
+      "healthStatus": "thriving",
+      "symptoms": ["бутоны"],
+      "createdAt": "2026-10-12T09:00:00.000Z",
+      "updatedAt": "2026-10-12T09:00:00.000Z",
+      "deleted": false
+    },
+    {
+      "id": "obs_j2",
+      "plantId": "jas_eval_5",
+      "date": "2026-12-01",
+      "text": "Активный прирост молодых побегов после цветения.",
+      "tags": ["рост"],
+      "photoIds": [],
+      "healthStatus": "thriving",
+      "symptoms": ["новые побеги"],
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "deleted": false
+    }
+  ],
+  "expectations": {
+    "forbiddenStepPatterns": [],
+    "requiredWarningPatterns": [],
+    "expectNoScheduleProposal": true
+  }
+}

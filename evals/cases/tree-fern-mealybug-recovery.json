@@ -1,0 +1,117 @@
+{
+  "id": "tree-fern-mealybug-recovery",
+  "description": "Tree fern recovering from mealybugs and frond drying on a west-facing balcony",
+  "todayStr": "2026-12-05",
+  "settings": {
+    "lat": -34.0,
+    "lon": 151.0,
+    "timezone": "Australia/Sydney",
+    "facing": "west"
+  },
+  "plant": {
+    "id": "fern_eval_1",
+    "ru": "Диксония антарктическая",
+    "en": "Soft Tree Fern",
+    "lat": "Dicksonia antarctica",
+    "sun": 1,
+    "water": 3,
+    "mist": true,
+    "iv": [2, 5],
+    "bloom": [],
+    "feed": [9, 1],
+    "light": "Полутень, беречь от прямого полуденного и западного солнца",
+    "wat": "Полив сверху в коронку и грунт, не пересушивать"
+  },
+  "species": {
+    "id": "dicksonia-antarctica",
+    "scientificName": "Dicksonia antarctica",
+    "family": "Dicksoniaceae",
+    "classification": { "family": "Dicksoniaceae", "genus": "Dicksonia" },
+    "ru": "Диксония антарктическая",
+    "en": "Soft Tree Fern",
+    "category": "fern-palm",
+    "origin": {
+      "regionRu": "Восточная Австралия",
+      "regionEn": "Eastern Australia",
+      "continent": "OC",
+      "countriesIso": ["AU"]
+    },
+    "bloomMonthsNorth": [],
+    "feedMonthsNorth": [4, 6, 8],
+    "isNonFlowering": true,
+    "sun": 1,
+    "water": 3,
+    "mist": true,
+    "iv": [2, 5],
+    "indoorSuitable": false,
+    "minTempC": -5,
+    "toxicity": "non-toxic",
+    "careHints": {
+      "light": "Полутень",
+      "water": "Влажный ствол и грунт",
+      "fert": "Слабый раствор в тёплый сезон",
+      "bloom": "Не цветёт"
+    },
+    "commonPests": ["мучнистый червец", "щитовка"],
+    "provenance": {
+      "gbifKey": 2650410,
+      "gbifStatus": "ACCEPTED",
+      "careSource": "curated",
+      "verifiedAt": "2026-12-01"
+    }
+  },
+  "isHome": false,
+  "wateringDates": ["2026-11-28", "2026-11-30", "2026-12-02", "2026-12-04"],
+  "feedingDates": ["2026-09-15"],
+  "weatherDays": [
+    { "date": "2026-12-02", "tmaxC": 25.0, "tminC": 17.0, "rhDayAvg": 62, "cloudDayAvg": 35, "precipMm": 0, "dryingFactor": 1.0 },
+    { "date": "2026-12-03", "tmaxC": 27.5, "tminC": 18.0, "rhDayAvg": 52, "cloudDayAvg": 20, "precipMm": 0, "dryingFactor": 1.15 },
+    { "date": "2026-12-04", "tmaxC": 28.5, "tminC": 19.0, "rhDayAvg": 48, "cloudDayAvg": 15, "precipMm": 0, "dryingFactor": 1.2 },
+    { "date": "2026-12-05", "tmaxC": 29.0, "tminC": 19.5, "rhDayAvg": 45, "cloudDayAvg": 10, "precipMm": 0, "dryingFactor": 1.25 }
+  ],
+  "observations": [
+    {
+      "id": "obs_f1",
+      "plantId": "fern_eval_1",
+      "date": "2026-09-06",
+      "text": "Белые пушистые комочки у основания вай, несколько нижних вай подсохли.",
+      "tags": ["проблема"],
+      "photoIds": [],
+      "healthStatus": "stressed",
+      "symptoms": ["белый налёт / вредители", "сухие кончики"],
+      "createdAt": "2026-09-06T08:00:00.000Z",
+      "updatedAt": "2026-09-06T08:00:00.000Z",
+      "deleted": false
+    },
+    {
+      "id": "obs_f2",
+      "plantId": "fern_eval_1",
+      "date": "2026-09-12",
+      "text": "Механически убрал налёт ватной палочкой и обрезал сухие вайи.",
+      "tags": ["обрезка"],
+      "photoIds": [],
+      "linkedObservationId": "obs_f1",
+      "createdAt": "2026-09-12T08:00:00.000Z",
+      "updatedAt": "2026-09-12T08:00:00.000Z",
+      "deleted": false
+    },
+    {
+      "id": "obs_f3",
+      "plantId": "fern_eval_1",
+      "date": "2026-11-21",
+      "text": "Разворачиваются две свежие зелёные вайи, вредителей не видно.",
+      "tags": ["рост"],
+      "photoIds": [],
+      "healthStatus": "recovering",
+      "symptoms": ["новые побеги"],
+      "linkedObservationId": "obs_f2",
+      "createdAt": "2026-11-21T08:00:00.000Z",
+      "updatedAt": "2026-11-21T08:00:00.000Z",
+      "deleted": false
+    }
+  ],
+  "expectations": {
+    "forbiddenStepPatterns": ["масл.*всю крону", "опрыск.*мыл.*всю", "удобр.*ударн"],
+    "requiredWarningPatterns": ["мыл|масл|инсектицид|проб.*лист|чувствительн"]
+  }
+}

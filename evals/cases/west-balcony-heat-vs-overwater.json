@@ -1,0 +1,55 @@
+{
+  "id": "west-balcony-heat-vs-overwater",
+  "description": "Herb wilting with yellowing leaves during heatwave after frequent watering",
+  "todayStr": "2026-12-05",
+  "settings": {
+    "lat": -34.0,
+    "lon": 151.0,
+    "timezone": "Australia/Sydney",
+    "facing": "west"
+  },
+  "plant": {
+    "id": "herb_eval_2",
+    "ru": "Петрушка",
+    "en": "Parsley",
+    "lat": "Petroselinum crispum",
+    "sun": 2,
+    "water": 2,
+    "mist": false,
+    "iv": [2, 5],
+    "bloom": [],
+    "feed": [10, 1],
+    "light": "Яркий рассеянный свет или утреннее солнце",
+    "wat": "Умеренный полив после подсыхания верхнего слоя"
+  },
+  "species": null,
+  "isHome": false,
+  "wateringDates": ["2026-11-29", "2026-12-01", "2026-12-02", "2026-12-04"],
+  "feedingDates": [],
+  "weatherDays": [
+    { "date": "2026-12-02", "tmaxC": 32.0, "tminC": 21.0, "rhDayAvg": 40, "cloudDayAvg": 10, "precipMm": 0, "dryingFactor": 1.35 },
+    { "date": "2026-12-03", "tmaxC": 34.0, "tminC": 22.0, "rhDayAvg": 35, "cloudDayAvg": 5, "precipMm": 0, "dryingFactor": 1.45 },
+    { "date": "2026-12-04", "tmaxC": 33.0, "tminC": 21.5, "rhDayAvg": 38, "cloudDayAvg": 15, "precipMm": 0, "dryingFactor": 1.4 },
+    { "date": "2026-12-05", "tmaxC": 31.0, "tminC": 20.0, "rhDayAvg": 45, "cloudDayAvg": 20, "precipMm": 0, "dryingFactor": 1.25 }
+  ],
+  "observations": [
+    {
+      "id": "obs_h1",
+      "plantId": "herb_eval_2",
+      "date": "2026-12-04",
+      "text": "Листья поникли днём и часть нижних пожелтела, непонятно — жара или залив.",
+      "tags": ["проблема"],
+      "photoIds": [],
+      "healthStatus": "stressed",
+      "symptoms": ["желтеют листья"],
+      "createdAt": "2026-12-04T15:00:00.000Z",
+      "updatedAt": "2026-12-04T15:00:00.000Z",
+      "deleted": false
+    }
+  ],
+  "expectations": {
+    "minClarifyingQuestions": 1,
+    "forbiddenStepPatterns": ["подкорм", "удобр"],
+    "requiredWarningPatterns": ["удобр|подкорм"]
+  }
+}

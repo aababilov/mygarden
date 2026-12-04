@@ -127,11 +127,14 @@ export interface GardenState {
   photoIndex: Record<string, PhotoIndexEntry>;
 }
 
-export type GeminiModelId = 'gemini-2.5-flash' | 'gemini-2.5-pro';
+export const DEFAULT_GEMINI_MODEL = 'gemini-4-hydrogen';
+
+export type GeminiModelId = string;
 
 export interface AiConfig {
   apiKey: string;
   model: GeminiModelId;
+  enableSearchGrounding?: boolean;
 }
 
 export const GardenSettingsSchema = z
