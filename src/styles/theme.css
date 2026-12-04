@@ -1,0 +1,190 @@
+:root {
+  --bg: #DFE5DA;
+  --surface: #FFFFFF;
+  --surface-2: #EAEFE6;
+  --ink: #1A241E;
+  --muted: #5A695F;
+  --line: #D6DED3;
+  --leaf: #2D6848;
+  --leaf-soft: #DCEBDF;
+  --sun: #C8701C;
+  --sun-soft: #F8E5CF;
+  --water: #2873A6;
+  --water-soft: #DAEAF5;
+  --alert: #B4412F;
+  --alert-soft: #F6DDD7;
+  --shade: #56627A;
+  --bloom: #A63E72;
+  --bloom-soft: #F5E1EB;
+  --obs: #5C5696;
+  --obs-soft: #ECEAF8;
+  --daylight: #F9E7A0;
+  --next: #86BDE6;
+  --month-alt: #F5FAF2;
+  --crimson: #D2246C;
+  --serif: "Alegreya", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0A0F0C;
+    --surface: #161F19;
+    --surface-2: #1E2A22;
+    --ink: #E2EAE3;
+    --muted: #97A79C;
+    --line: #29362D;
+    --leaf: #79BD95;
+    --leaf-soft: #1D3326;
+    --sun: #F0A24E;
+    --sun-soft: #3A2A17;
+    --water: #6BB3E3;
+    --water-soft: #17303F;
+    --alert: #EF8A76;
+    --alert-soft: #3D1F19;
+    --shade: #A5B0C8;
+    --bloom: #EA8DBA;
+    --bloom-soft: #35202B;
+    --obs: #B4ACEE;
+    --obs-soft: #26233D;
+    --daylight: #5A4E24;
+    --next: #3A7BAA;
+    --month-alt: #1A241D;
+    --crimson: #F2649E;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0A0F0C;
+  --surface: #161F19;
+  --surface-2: #1E2A22;
+  --ink: #E2EAE3;
+  --muted: #97A79C;
+  --line: #29362D;
+  --leaf: #79BD95;
+  --leaf-soft: #1D3326;
+  --sun: #F0A24E;
+  --sun-soft: #3A2A17;
+  --water: #6BB3E3;
+  --water-soft: #17303F;
+  --alert: #EF8A76;
+  --alert-soft: #3D1F19;
+  --shade: #A5B0C8;
+  --bloom: #EA8DBA;
+  --bloom-soft: #35202B;
+  --obs: #B4ACEE;
+  --obs-soft: #26233D;
+  --daylight: #5A4E24;
+  --next: #3A7BAA;
+  --month-alt: #1A241D;
+  --crimson: #F2649E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 var(--sans);
+}
+
+.boot-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  display: grid;
+  gap: 16px;
+}
+
+.boot-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.boot-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.boot-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.boot-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.boot-muted {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin: 0;
+}
+
+.boot-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.boot-stat {
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.boot-stat b {
+  display: block;
+  font: 600 18px/1.2 var(--mono);
+}
+
+.boot-stat span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.boot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.boot-btn {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: 500 13.5px var(--sans);
+  cursor: pointer;
+}
+
+.boot-btn.primary {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: var(--surface);
+}
+
+.boot-status {
+  font-size: 13px;
+  color: var(--leaf);
+  margin: 0;
+}
+
+.boot-status.error {
+  color: var(--alert);
+}

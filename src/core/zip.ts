@@ -3,7 +3,7 @@ const CRC_TABLE = (() => {
   for (let i = 0; i < 256; i++) {
     let c = i;
     for (let k = 0; k < 8; k++) {
-      c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
     }
     table[i] = c >>> 0;
   }
@@ -13,15 +13,30 @@ const CRC_TABLE = (() => {
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8');
 
-export function crc32(bytes) {
+export type ZipInputData = Uint8Array | ArrayBuffer | Blob | string;
+
+export interface ZipWriteEntry {
+  name: string;
+  data: ZipInputData;
+  date?: Date;
+}
+
+export interface ZipReadEntry {
+  name: string;
+  bytes: Uint8Array<ArrayBuffer>;
+}
+
+export function crc32(bytes: Uint8Array): number {
   let c = 0xffffffff;
   for (let i = 0; i < bytes.length; i++) {
-    c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    const b = bytes[i] ?? 0;
+    const t = CRC_TABLE[(c ^ b) & 0xff] ?? 0;
+    c = t ^ (c >>> 8);
   }
   return (c ^ 0xffffffff) >>> 0;
 }
 
-function dosDateTime(date = new Date()) {
+function dosDateTime(date = new Date()): { dosTime: number; dosDate: number } {
   const yr = Math.max(1980, date.getFullYear());
   const dosTime =
     ((date.getHours() & 0x1f) << 11) |
@@ -34,9 +49,9 @@ function dosDateTime(date = new Date()) {
   return { dosTime, dosDate };
 }
 
-async function toUint8Array(data) {
-  if (data instanceof Uint8Array) return data;
-  if (typeof data === 'string') return encoder.encode(data);
+async function toUint8Array(data: ZipInputData): Promise<Uint8Array<ArrayBuffer>> {
+  if (data instanceof Uint8Array) return new Uint8Array(data);
+  if (typeof data === 'string') return new Uint8Array(encoder.encode(data));
   if (data instanceof ArrayBuffer) return new Uint8Array(data);
   if (data && typeof data.arrayBuffer === 'function') {
     return new Uint8Array(await data.arrayBuffer());
@@ -44,14 +59,10 @@ async function toUint8Array(data) {
   throw new TypeError('Unsupported ZIP entry data type');
 }
 
-/**
- * Create a standard ZIP Blob (STORE / method 0, UTF-8 filenames).
- * @param {Array<{name: string, data: Uint8Array|Blob|string, date?: Date}>} entries
- * @returns {Promise<Blob>}
- */
-export async function createZipBlob(entries) {
-  const localParts = [];
-  const centralParts = [];
+/** Create a standard ZIP Blob (STORE / method 0, UTF-8 filenames). */
+export async function createZipBlob(entries: readonly ZipWriteEntry[]): Promise<Blob> {
+  const localParts: Uint8Array<ArrayBuffer>[] = [];
+  const centralParts: Uint8Array<ArrayBuffer>[] = [];
   let offset = 0;
   let count = 0;
 
@@ -71,9 +82,9 @@ export async function createZipBlob(entries) {
     const lfh = new Uint8Array(30 + nameBytes.length);
     const lv = new DataView(lfh.buffer);
     lv.setUint32(0, 0x04034b50, true);
-    lv.setUint16(4, 20, true); // version needed: 2.0
-    lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
-    lv.setUint16(8, 0, true); // STORE
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
     lv.setUint16(10, dosTime, true);
     lv.setUint16(12, dosDate, true);
     lv.setUint32(14, sum, true);
@@ -87,21 +98,21 @@ export async function createZipBlob(entries) {
     const cdh = new Uint8Array(46 + nameBytes.length);
     const cv = new DataView(cdh.buffer);
     cv.setUint32(0, 0x02014b50, true);
-    cv.setUint16(4, 20, true); // version made by
-    cv.setUint16(6, 20, true); // version needed
-    cv.setUint16(8, 0x0800, true); // UTF-8
-    cv.setUint16(10, 0, true); // STORE
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
     cv.setUint16(12, dosTime, true);
     cv.setUint16(14, dosDate, true);
     cv.setUint32(16, sum, true);
     cv.setUint32(20, size, true);
     cv.setUint32(24, size, true);
     cv.setUint16(28, nameBytes.length, true);
-    cv.setUint16(30, 0, true); // extra
-    cv.setUint16(32, 0, true); // comment
-    cv.setUint16(34, 0, true); // disk start
-    cv.setUint16(36, 0, true); // internal attrs
-    cv.setUint32(38, 0, true); // external attrs
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
     cv.setUint32(42, offset >>> 0, true);
     cdh.set(nameBytes, 46);
 
@@ -129,26 +140,23 @@ export async function createZipBlob(entries) {
   return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
 }
 
-async function inflateRaw(compBytes) {
+async function inflateRaw(compBytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array<ArrayBuffer>> {
   if (typeof DecompressionStream !== 'function') {
     throw new Error('Browser does not support DEFLATE decompression (DecompressionStream)');
   }
-  const stream = new Blob([compBytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  const stream = new Blob([compBytes])
+    .stream()
+    .pipeThrough(new DecompressionStream('deflate-raw'));
   const ab = await new Response(stream).arrayBuffer();
   return new Uint8Array(ab);
 }
 
-/**
- * Parse a ZIP archive Blob (supports STORE method 0 and DEFLATE method 8).
- * @param {Blob} blob
- * @returns {Promise<Array<{name: string, bytes: Uint8Array}>>}
- */
-export async function parseZipBlob(blob) {
+/** Parse a ZIP archive Blob (supports STORE method 0 and DEFLATE method 8). */
+export async function parseZipBlob(blob: Blob): Promise<ZipReadEntry[]> {
   const ab = await blob.arrayBuffer();
   const bytes = new Uint8Array(ab);
   const view = new DataView(ab);
 
-  // Locate End of Central Directory (EOCD) scanning backward (max comment 65535)
   const minOff = Math.max(0, bytes.length - 65557);
   let eocdOff = -1;
   for (let i = bytes.length - 22; i >= minOff; i--) {
@@ -177,7 +185,7 @@ export async function parseZipBlob(blob) {
     throw new Error('Corrupted ZIP central directory');
   }
 
-  const out = [];
+  const out: ZipReadEntry[] = [];
   let ptr = cdOffset;
 
   for (let i = 0; i < entryCount; i++) {
@@ -198,7 +206,6 @@ export async function parseZipBlob(blob) {
     const name = decoder.decode(nameBytes);
     ptr += 46 + nameLen + extraLen + commentLen;
 
-    // Reject path traversal
     const segments = name.split('/');
     if (name.startsWith('/') || name.includes('\\') || segments.includes('..')) {
       throw new Error(`Unsafe path in ZIP archive: ${name}`);
@@ -220,10 +227,10 @@ export async function parseZipBlob(blob) {
       throw new Error(`Unexpected end of ZIP archive (${name})`);
     }
 
-    const compBytes = bytes.subarray(dataStart, dataEnd);
-    let extracted;
+    const compBytes = new Uint8Array(bytes.subarray(dataStart, dataEnd));
+    let extracted: Uint8Array<ArrayBuffer>;
     if (method === 0) {
-      extracted = compBytes.slice();
+      extracted = compBytes;
     } else if (method === 8) {
       extracted = await inflateRaw(compBytes);
     } else {
