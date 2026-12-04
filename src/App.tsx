@@ -640,6 +640,12 @@ export function App() {
     setObsModalOpen(true);
   };
 
+  const openSettings = () => {
+    setInsightsSubTab('settings');
+    navigate('insights', null);
+  };
+  const isSettingsActive = route.tab === 'insights' && insightsSubTab === 'settings';
+
   const renderDetail = (showBackButton: boolean) => (
     <PlantDetailView
       plant={activeDetailPlant}
@@ -667,10 +673,7 @@ export function App() {
       onAddFollowUpObservation={(pid, linkedObsId) => openAddObs(pid, linkedObsId)}
       onEditObservation={openEditObs}
       onDeleteObservation={handleDeleteObservation}
-      onOpenSettings={() => {
-        setInsightsSubTab('settings');
-        navigate('insights', null);
-      }}
+      onOpenSettings={openSettings}
       onApplyScheduleProposal={handleApplyScheduleProposal}
       onUploadSlotPhoto={handleUploadSlotPhoto}
       onZoomPhoto={(photoId, caption) => setLightbox({ photoId, caption })}
@@ -691,17 +694,36 @@ export function App() {
           </div>
 
           <nav class="rail-nav" aria-label="Основная навигация">
-            {navItems.map(([id, label, icon]) => (
-              <button
-                key={id}
-                type="button"
-                class={`rail-item ${route.tab === id ? 'active' : ''}`}
-                onClick={() => navigate(id, null)}
-              >
-                <span>{icon}</span>
-                <span>{label}</span>
-              </button>
-            ))}
+            {navItems.map(([id, label, icon]) => {
+              const active =
+                id === 'insights'
+                  ? route.tab === 'insights' && !isSettingsActive
+                  : route.tab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  class={`rail-item ${active ? 'active' : ''}`}
+                  onClick={() => {
+                    if (id === 'insights' && isSettingsActive) {
+                      setInsightsSubTab('bloom');
+                    }
+                    navigate(id, null);
+                  }}
+                >
+                  <span>{icon}</span>
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              class={`rail-item ${isSettingsActive ? 'active' : ''}`}
+              onClick={openSettings}
+            >
+              <span aria-hidden="true">⚙️</span>
+              <span>Настройки</span>
+            </button>
           </nav>
         </div>
 
@@ -738,6 +760,15 @@ export function App() {
           <button type="button" class="btn sm primary" onClick={openAddPlant}>
             + Растение
           </button>
+          <button
+            type="button"
+            class={`btn sm icon-btn ${isSettingsActive ? 'primary' : ''}`}
+            aria-label="Настройки"
+            title="Настройки"
+            onClick={openSettings}
+          >
+            ⚙️
+          </button>
         </div>
       </header>
 
@@ -761,10 +792,7 @@ export function App() {
               navigate('garden', pid);
             }}
             onOpenAddPlant={openAddPlant}
-            onOpenSettings={() => {
-              setInsightsSubTab('settings');
-              navigate('insights', null);
-            }}
+            onOpenSettings={openSettings}
             onDetectLocation={handleDetectLocation}
           />
         ) : null}
