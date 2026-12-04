@@ -1,0 +1,39 @@
+# Exported personal watering/feeding history or backups
+balcony-watering-*.json
+mygarden-backup-*.json
+mygarden-backup-*.zip
+*.zip
+garden-seed.json
+garden.json
+
+# Local secrets / config overrides
+.env
+.env.*
+config.local.js
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python / Node / build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+.cache/
+
+# Logs & temporary backups
+*.log
+*.bak
+*.orig

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Мой Сад</title>
+  <meta name="description" content="Персональный офлайн-каталог растений, график полива и журнал наблюдений с резервными копиями в ZIP">
+  <meta name="theme-color" content="#2D6848">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="landShape" d=""/>
+    <linearGradient id="feedGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7BC98A" stop-opacity=".05"/><stop offset=".5" stop-color="#7BC98A" stop-opacity="1"/><stop offset="1" stop-color="#7BC98A" stop-opacity=".05"/></linearGradient>
+    <linearGradient id="nextGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--next);stop-opacity:.05"/><stop offset=".5" style="stop-color:var(--next);stop-opacity:1"/><stop offset="1" style="stop-color:var(--next);stop-opacity:.05"/></linearGradient>
+  </defs>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.8c-3.2 4.3-6.3 8-6.3 11.6A6.3 6.3 0 0 0 12 20.8a6.3 6.3 0 0 0 6.3-6.4C18.3 10.8 15.2 7.1 12 2.8z" fill="currentColor"/></symbol>
+  <symbol id="i-shade" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z" fill="currentColor"/><path d="M12 12v7.2a1.8 1.8 0 0 1-3.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mist" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="8" r="1.6"/><circle cx="12" cy="5.5" r="1.6"/><circle cx="18" cy="8" r="1.6"/><circle cx="8.5" cy="13" r="1.6"/><circle cx="15.5" cy="13" r="1.6"/><circle cx="12" cy="18.5" r="1.6"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M7 12.4l3.2 3.2L17.2 8.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wilt" viewBox="0 0 24 24"><path d="M4 3c3 1 4.5 4 4.5 8.5" fill="none" stroke="#7A6A4F" stroke-width="1.6" stroke-linecap="round"/><path d="M8.5 11.5C6 13.5 5.5 17 7.2 20.5c1.6 2.3 5.3 2.3 7.8.4 3-2.4 4.4-6.5 4.3-10.2-4.1-.8-8.2-.6-10.8.8z" fill="currentColor"/><path d="M9 13.5c1.8 2 4.6 3.4 8.2 3.7" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M11 18.2l1.3 1.6M15.2 15.5l1 1.8" stroke="#6B4A2A" stroke-width="1.1" stroke-linecap="round"/></symbol>
+  <symbol id="i-feed" viewBox="0 0 24 24"><path d="M5 22C5 13.5 11 8.5 21 8.5 21 17.5 15 22.5 5 22z" fill="currentColor"/><path d="M6.5 20.5C10 16.5 13.5 13.5 18 11" stroke="#fff" stroke-opacity=".7" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="9" cy="4.6" r="2.1" fill="#B08A5A"/><circle cx="15.2" cy="4" r="2.1" fill="#B08A5A"/><circle cx="6.4" cy="11" r="2.1" fill="#B08A5A"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="6" r="3.6"/><circle cx="17.7" cy="10.2" r="3.6"/><circle cx="15.5" cy="16.9" r="3.6"/><circle cx="8.5" cy="16.9" r="3.6"/><circle cx="6.3" cy="10.2" r="3.6"/></g><circle cx="12" cy="12" r="2.6" fill="#F6D24A"/></symbol>
+  <symbol id="i-can" viewBox="8 23 345 250"><path fill="currentColor" transform="translate(0 280) scale(.1 -.1)" d="M515 2525 c-38 -13 -79 -24 -89 -24 -21 -1 -106 -48 -106 -59 0 -4 -22 -22 -49 -40 -31 -21 -54 -47 -64 -70 -23 -53 -66 -160 -84 -207 -41 -107 -21 -375 38 -500 15 -33 33 -84 39 -113 8 -33 26 -72 51 -105 73 -97 74 -151 4 -226 -54 -57 -95 -146 -95 -203 0 -50 87 -145 162 -177 24 -10 62 -34 85 -54 24 -19 66 -43 93 -52 28 -9 71 -34 95 -55 25 -21 55 -42 67 -45 13 -4 46 -24 73 -45 28 -21 67 -43 87 -49 21 -7 63 -32 94 -56 31 -24 68 -47 83 -50 15 -3 49 -24 76 -46 27 -22 63 -46 80 -53 17 -8 47 -27 66 -44 38 -33 198 -112 228 -112 47 0 115 63 156 146 66 134 106 181 182 215 36 16 78 40 94 53 16 13 52 32 81 41 29 9 76 33 105 52 28 19 73 41 100 49 26 8 71 30 99 49 27 19 76 44 108 55 32 11 73 33 92 50 19 16 58 36 87 45 29 8 76 33 105 55 29 21 69 42 88 46 20 4 58 22 87 42 75 51 119 54 199 10 35 -20 81 -41 103 -48 22 -7 54 -21 71 -31 47 -28 90 -25 125 10 36 36 37 69 5 124 -14 23 -30 72 -36 110 -7 38 -22 83 -36 102 -39 57 -51 86 -64 150 -45 221 -146 303 -215 174 -16 -30 -40 -69 -52 -85 -12 -17 -31 -56 -43 -86 -32 -85 -89 -144 -158 -164 -31 -9 -88 -31 -127 -50 -38 -18 -101 -40 -140 -48 -38 -8 -105 -31 -148 -51 -80 -37 -216 -70 -248 -60 -31 10 -32 42 -3 93 83 145 117 210 135 256 12 28 32 66 46 84 27 36 113 206 113 224 0 52 -165 230 -243 263 -19 8 -48 26 -65 40 -17 15 -58 37 -91 50 -33 12 -77 37 -98 53 -21 17 -60 37 -86 44 -27 7 -65 27 -85 44 -21 17 -59 43 -87 57 -27 14 -67 38 -87 55 -21 16 -52 35 -70 42 -18 7 -55 31 -81 52 -92 77 -170 73 -235 -12 -66 -86 -84 -87 -190 -1 -59 47 -111 71 -158 71 -11 0 -47 9 -79 20 -72 25 -102 24 -190 -5z m210 -224 c60 -17 77 -27 122 -74 71 -74 74 -121 13 -192 -22 -26 -48 -61 -57 -78 -9 -18 -30 -50 -48 -72 -18 -22 -43 -60 -55 -85 -13 -25 -38 -62 -56 -82 -18 -20 -42 -54 -53 -75 -35 -70 -93 -126 -129 -126 -45 0 -54 12 -68 95 -7 40 -26 126 -43 192 -37 143 -38 162 -6 260 76 231 175 293 380 237z M3252 674 c-12 -8 -34 -39 -48 -67 -15 -29 -41 -73 -60 -98 -50 -68 -72 -211 -43 -286 57 -153 295 -174 377 -33 52 88 35 254 -34 346 -13 17 -31 50 -39 74 -28 79 -93 106 -153 64z"/></symbol>
+  <symbol id="i-noflower" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 9c-1.5-3-1.5-5 0-6.5C13.5 4 13.5 6 12 9zM15 12c3-1.5 5-1.5 6.5 0-1.5 1.5-3.5 1.5-6.5 0zM12 15c1.5 3 1.5 5 0 6.5-1.5-1.5-1.5-3.5 0-6.5zM9 12c-3 1.5-5 1.5-6.5 0C4 10.5 6 10.5 9 12z"/><path d="M4 20L20 4" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 7h3.5l1.6-2h5.8l1.6 2H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="13.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h10l4 4v14H5z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 12h8M8 16h6M15 3v4h4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 20h4l10.5-10.5a2 2 0 0 0-2.8-2.8L5.2 17.2 4 20z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 8h14v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10 13h4"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="top-brand">
+      <img class="top-logo" src="./icons/icon.svg" alt="" width="40" height="40">
+      <h1 id="gardenTitle">Мой Сад</h1>
+    </div>
+    <div class="top-actions">
+      <button class="btn primary" id="addPlantBtn" type="button"><svg><use href="#i-plus"/></svg>Растение</button>
+      <button class="btn" id="addObsBtn" type="button"><svg><use href="#i-camera"/></svg>Наблюдение</button>
+      <button class="btn" id="backupQuickBtn" type="button"><svg><use href="#i-archive"/></svg>Бэкап</button>
+      <button class="btn" id="openSettingsBtn" type="button">Настройки</button>
+    </div>
+  </header>
+
+  <section class="empty-banner" id="emptyBanner" hidden>
+    <h2>Сад пока пуст</h2>
+    <p>Добавьте своё первое растение кнопкой «+ Растение», или восстановите сад с фотографиями из ZIP-архива или JSON-файла в настройках.</p>
+    <div class="empty-actions">
+      <button class="btn primary" id="emptyAddPlantBtn" type="button">+ Добавить растение</button>
+      <button class="btn" id="emptyOpenImportBtn" type="button">Импорт / Восстановить ZIP</button>
+    </div>
+  </section>
+
+  <section class="today" aria-labelledby="when">
+    <div class="today-head">
+      <div class="when" id="when"></div>
+      <div class="sync">
+        <span class="sync-status" id="syncStatus" data-state="local">Только это устройство</span>
+        <span class="io-msg" id="ioMsg" role="status"></span>
+      </div>
+    </div>
+
+    <div class="loc-hint" id="locHint" hidden>
+      <span>Укажите координаты города в настройках, чтобы видеть точный солнечный график и прогноз погоды с поправкой полива.</span>
+      <button class="btn sm" id="locHintBtn" type="button">Настроить место</button>
+    </div>
+
+    <div class="facts" id="facts"></div>
+    <div class="dayline" id="daylineWrap">
+      <svg id="dayline" viewBox="0 0 640 70" role="img" aria-label="Световой день и часы прямого солнца"></svg>
+    </div>
+    <ul class="advice" id="advice"></ul>
+    <div class="controls">
+      <div class="month-pick">
+        <label for="month">Месяц:</label>
+        <input type="range" id="month" min="1" max="12" step="1">
+        <output id="monthOut" for="month"></output>
+      </div>
+      <button class="btn" id="resetMonth" type="button">Вернуть сегодня</button>
+    </div>
+    <div class="wx" id="wx" hidden></div>
+  </section>
+
+  <section class="cal" id="obsSection" aria-labelledby="obs-h">
+    <div class="cal-head">
+      <h2 id="obs-h"><button class="fold" id="obsFold" type="button" aria-controls="obsBody"><span class="chev" aria-hidden="true"></span>Журнал наблюдений</button></h2>
+      <div class="obs-toolbar">
+        <select class="obs-select" id="obsPlantFilter" aria-label="Фильтр наблюдений по растению">
+          <option value="">Все растения</option>
+        </select>
+        <select class="obs-select" id="obsTagFilter" aria-label="Фильтр наблюдений по тегу">
+          <option value="">Все теги</option>
+          <option value="цветение">цветение</option>
+          <option value="рост">рост</option>
+          <option value="проблема">проблема</option>
+          <option value="пересадка">пересадка</option>
+          <option value="обрезка">обрезка</option>
+        </select>
+        <button class="btn sm primary" id="obsQuickAdd" type="button">+ Запись</button>
+      </div>
+    </div>
+    <div id="obsBody">
+      <div class="obs-feed" id="obsFeedList"></div>
+    </div>
+  </section>
+
+  <section class="cal" id="calSection" aria-labelledby="cal-h">
+    <div class="cal-head"><h2 id="cal-h"><button class="fold" id="calFold" type="button" aria-controls="calBody"><span class="chev" aria-hidden="true"></span>Календарь цветения</button></h2></div>
+    <div id="calBody"><div class="cal-scroll"><div class="cal-grid" id="calGrid"></div></div><h3 class="fz-h3 cal-gh" id="calGalH"></h3><div class="cal-gal" id="calGal"></div></div>
+  </section>
+
+  <section class="cal wh" id="whSection" aria-labelledby="wh-h">
+    <div class="cal-head"><h2 id="wh-h"><button class="fold" id="whFold" type="button" aria-controls="whBody"><span class="chev" aria-hidden="true"></span>История поливов</button></h2><span class="wh-leg"><i class="lg-dot"></i> полив <i class="lg-bar"></i> время следующего полива</span></div>
+    <div id="whBody" hidden><div class="wh-grid"><div class="wh-names" id="whNames"></div><div class="wh-scroll" id="whScroll"></div></div></div>
+  </section>
+
+  <section class="cal rod" id="rodSection" aria-labelledby="rod-h">
+    <div class="cal-head"><h2 id="rod-h"><button class="fold" id="rodFold" type="button" aria-controls="rodBody"><span class="chev" aria-hidden="true"></span>Родина</button></h2></div>
+    <div id="rodBody" hidden>
+      <div class="rod-map" id="rodMap"></div>
+      <div class="rod-cap" id="rodCap"></div>
+      <div class="rod-lw"><ul class="rod-list" id="rodList"></ul><div class="rod-pop" id="rodPop" hidden></div></div>
+    </div>
+  </section>
+
+  <section class="cal fz" id="fzSection" aria-labelledby="fz-h">
+    <div class="cal-head"><h2 id="fz-h"><button class="fold" id="fzFold" type="button" aria-controls="fzBody"><span class="chev" aria-hidden="true"></span>Удобрения</button></h2></div>
+    <div id="fzBody" hidden>
+      <div class="fz-prods compact" id="fzProds"></div>
+      <h3 class="fz-plh">Растения по удобрениям</h3>
+      <div class="fz-plants" id="fzPlants"></div>
+    </div>
+  </section>
+
+  <nav class="bar" aria-label="Фильтр растений">
+    <div class="bar-row">
+      <button data-o="1" class="chip" data-f="all" aria-pressed="true" type="button">Все</button>
+      <span class="sep" data-o="2" aria-hidden="true"></span>
+      <button class="water-all" data-o="3" id="waterAll" type="button">Полил</button>
+      <button class="water-all feed-all" data-o="3" id="feedAll" type="button" title="Отметить подкормку всех показанных растений">Удобрил</button>
+      <button data-o="4" class="chip ic ci w" data-f="due" aria-pressed="false" type="button" title="Пора поливать" aria-label="Пора поливать"><svg><use href="#i-can"/></svg></button>
+      <button data-o="5" class="chip ic w" data-f="w3" aria-pressed="false" type="button" title="Обильно"><svg><use href="#i-drop"/></svg><svg><use href="#i-drop"/></svg><svg><use href="#i-drop"/></svg></button>
+      <button data-o="6" class="chip ic w" data-f="w2" aria-pressed="false" type="button" title="Умеренно"><svg><use href="#i-drop"/></svg><svg><use href="#i-drop"/></svg></button>
+      <button data-o="7" class="chip ic w" data-f="w1" aria-pressed="false" type="button" title="Мало"><svg><use href="#i-drop"/></svg></button>
+      <span class="sep" data-o="8" aria-hidden="true"></span>
+      <button data-o="14" class="chip ic ci" data-f="indoor" aria-pressed="false" type="button" title="Можно в квартире" aria-label="Можно в квартире"><svg class="c-leaf"><use href="#i-home"/></svg></button>
+    </div>
+    <div class="bar-row">
+      <button data-o="9" class="chip ic" data-f="sun3" aria-pressed="false" type="button" title="Прямое солнце"><svg><use href="#i-sun"/></svg><svg><use href="#i-sun"/></svg><svg><use href="#i-sun"/></svg></button>
+      <button data-o="10" class="chip ic" data-f="sun2" aria-pressed="false" type="button" title="Полутень, мягкое солнце"><svg><use href="#i-sun"/></svg><svg><use href="#i-sun"/></svg></button>
+      <button data-o="11" class="chip ic" data-f="sun1" aria-pressed="false" type="button" title="Рассеянный свет"><svg><use href="#i-sun"/></svg></button>
+      <button data-o="12" class="chip ic" data-f="sun0" aria-pressed="false" type="button" title="Тень"><svg class="shade"><use href="#i-shade"/></svg></button>
+      <span class="sep" data-o="13" aria-hidden="true"></span>
+      <button data-o="15" class="chip ic ci" data-f="bloom" aria-pressed="false" type="button" title="Цветут в этом месяце"><svg class="c-bloom"><use href="#i-flower"/></svg>сейчас</button>
+      <button data-o="16" class="chip ic ci" data-f="feed" aria-pressed="false" type="button" title="Подкормка в этом месяце"><svg class="c-leaf"><use href="#i-feed"/></svg>сейчас</button>
+      <button class="chip fold-all" data-o="17" id="foldAll" type="button" aria-expanded="true" aria-label="Свернуть все карточки" title="Свернуть / развернуть все карточки"><span class="chev" aria-hidden="true"></span></button>
+    </div>
+    <span class="count" id="count"></span>
+  </nav>
+
+  <main class="list" id="list"></main>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="Наверх" title="Наверх"><span class="chev" aria-hidden="true"></span></button>
+
+<!-- Hidden file inputs -->
+<input type="file" id="slotPhotoInput" accept="image/*" hidden>
+<input type="file" id="impZipFile" accept=".zip,application/zip" hidden>
+<input type="file" id="impFile" accept=".json,application/json" hidden>
+<input type="file" id="bulkPhotosFolder" webkitdirectory multiple accept="image/*" hidden>
+<input type="file" id="bulkPhotosFiles" multiple accept="image/*" hidden>
+
+<!-- Settings, ZIP Backup & Migration Modal -->
+<dialog class="modal" id="settingsModal" aria-labelledby="settingsTitle">
+  <div class="modal-head">
+    <h3 id="settingsTitle">Настройки и резервные копии</h3>
+    <button class="modal-close" type="button" data-close-modal="settingsModal" aria-label="Закрыть">&times;</button>
+  </div>
+  <div class="modal-body">
+    <div class="modal-section">
+      <h4>Резервная копия (ZIP с фото)</h4>
+      <p class="sp-note" style="margin:0">Все растения, заметки и фото хранятся локально на этом устройстве. Сохраняйте ZIP-архив на Google Диск через системное меню «Поделиться» или в загрузки.</p>
+      <div class="modal-actions" style="justify-content:flex-start">
+        <button class="btn primary" id="shareZipBtn" type="button">Поделиться / Сохранить ZIP</button>
+        <button class="btn" id="downloadZipBtn" type="button">Скачать ZIP</button>
+        <button class="btn" id="restoreZipBtn" type="button">Восстановить из ZIP</button>
+      </div>
+      <label class="check-inline"><input type="checkbox" id="zipReplaceCheck"> Заменить текущую базу при восстановлении из ZIP</label>
+      <div class="progress-txt" id="backupProgress"></div>
+    </div>
+
+    <div class="modal-section">
+      <h4>Параметры сада и климата</h4>
+      <div class="form-row">
+        <label for="cfgTitle">Название</label>
+        <input id="cfgTitle" type="text" placeholder="Мой Сад">
+      </div>
+      <div class="form-row two">
+        <div class="form-row">
+          <label for="cfgLocation">Город / место</label>
+          <input id="cfgLocation" type="text" placeholder="Например: Sydney">
+        </div>
+        <div class="form-row">
+          <label for="cfgFacing">Ориентация балкона</label>
+          <select id="cfgFacing">
+            <option value="west">Запад (солнце после полудня)</option>
+            <option value="east">Восток (утреннее солнце)</option>
+            <option value="south">Юг / открытое солнце</option>
+            <option value="north">Север / открытый свет</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row two">
+        <div class="form-row">
+          <label for="cfgLat">Широта (lat)</label>
+          <input id="cfgLat" class="mono" type="number" step="0.0001" placeholder="-33.85">
+        </div>
+        <div class="form-row">
+          <label for="cfgLon">Долгота (lon)</label>
+          <input id="cfgLon" class="mono" type="number" step="0.0001" placeholder="151.07">
+        </div>
+      </div>
+      <div class="form-row two">
+        <div class="form-row">
+          <label for="cfgTimezone">Часовой пояс (IANA)</label>
+          <input id="cfgTimezone" class="mono" type="text" placeholder="Australia/Sydney">
+        </div>
+        <div class="form-row">
+          <label for="cfgFeedStart">Начало учёта подкормок (ГГГГ-ММ)</label>
+          <input id="cfgFeedStart" class="mono" type="text" placeholder="2026-09">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn primary" id="saveSettingsBtn" type="button">Сохранить настройки</button>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h4>Дополнительно: JSON и отдельные фото</h4>
+      <div class="modal-actions" style="justify-content:flex-start">
+        <button class="btn" id="impJsonBtn" type="button">Импорт JSON (каталог / история)</button>
+        <button class="btn" id="impPhotosBtn" type="button">Загрузить фото (файлы)</button>
+        <button class="btn" id="impFolderBtn" type="button">Загрузить папку фото</button>
+      </div>
+      <div class="modal-actions" style="justify-content:flex-start">
+        <button class="btn" id="expFullBtn" type="button">Экспорт всего сада (JSON)</button>
+        <button class="btn" id="expHistBtn" type="button">Экспорт истории поливов</button>
+        <button class="btn danger" id="clearDbBtn" type="button">Очистить локальную базу</button>
+      </div>
+      <div class="progress-txt" id="importProgress"></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Add Observation Modal -->
+<dialog class="modal" id="obsModal" aria-labelledby="obsModalTitle">
+  <div class="modal-head">
+    <h3 id="obsModalTitle">Новое наблюдение</h3>
+    <button class="modal-close" type="button" data-close-modal="obsModal" aria-label="Закрыть">&times;</button>
+  </div>
+  <form class="modal-body" id="obsForm">
+    <div class="form-row two">
+      <div class="form-row">
+        <label for="obsPlant">Растение</label>
+        <select id="obsPlant" required></select>
+      </div>
+      <div class="form-row">
+        <label for="obsDate">Дата</label>
+        <input id="obsDate" type="date" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <label>Теги</label>
+      <div class="tag-picks" id="obsTags">
+        <button class="tag-pick" type="button" data-tag="цветение" aria-pressed="false">цветение</button>
+        <button class="tag-pick" type="button" data-tag="рост" aria-pressed="false">рост</button>
+        <button class="tag-pick" type="button" data-tag="проблема" aria-pressed="false">проблема</button>
+        <button class="tag-pick" type="button" data-tag="пересадка" aria-pressed="false">пересадка</button>
+        <button class="tag-pick" type="button" data-tag="обрезка" aria-pressed="false">обрезка</button>
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="obsText">Заметка</label>
+      <textarea id="obsText" placeholder="Что заметили: новые бутоны, состояние листьев, пересадка…"></textarea>
+    </div>
+    <div class="form-row">
+      <label>Фотографии</label>
+      <div class="modal-actions" style="justify-content:flex-start">
+        <label class="btn"><svg><use href="#i-camera"/></svg>Камера<input type="file" id="obsCamInput" accept="image/*" capture="environment" hidden></label>
+        <label class="btn">Из галереи<input type="file" id="obsGalInput" accept="image/*" multiple hidden></label>
+      </div>
+      <div class="preview-strip" id="obsPreview"></div>
+      <label class="check-inline"><input type="checkbox" id="obsSetMain"> Также обновить главное фото («наше фото») этого растения</label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" type="button" data-close-modal="obsModal">Отмена</button>
+      <button class="btn primary" type="submit">Сохранить наблюдение</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Add / Edit Plant Modal -->
+<dialog class="modal" id="plantModal" aria-labelledby="plantModalTitle">
+  <div class="modal-head">
+    <h3 id="plantModalTitle">Добавить растение</h3>
+    <button class="modal-close" type="button" data-close-modal="plantModal" aria-label="Закрыть">&times;</button>
+  </div>
+  <form class="modal-body" id="plantForm">
+    <input type="hidden" id="pfId">
+    <div class="form-row two">
+      <div class="form-row">
+        <label for="pfRu">Название (RU) *</label>
+        <input id="pfRu" type="text" required placeholder="Например: Монстера">
+      </div>
+      <div class="form-row">
+        <label for="pfEn">English name</label>
+        <input id="pfEn" type="text" placeholder="Swiss cheese plant">
+      </div>
+    </div>
+    <div class="form-row two">
+      <div class="form-row">
+        <label for="pfLat">Латинское название</label>
+        <input id="pfLat" type="text" placeholder="Monstera deliciosa">
+      </div>
+      <div class="form-row">
+        <label for="pfCont">Континент происхождения</label>
+        <select id="pfCont">
+          <option value="">Не указан</option>
+          <option value="AS">Азия</option>
+          <option value="AF">Африка</option>
+          <option value="EU">Европа</option>
+          <option value="NA">Северная и Центральная Америка</option>
+          <option value="SA">Южная Америка</option>
+          <option value="OC">Австралия и Океания</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row two">
+      <div class="form-row">
+        <label for="pfSun">Свет (0–3)</label>
+        <select id="pfSun">
+          <option value="3">3 — Прямое солнце</option>
+          <option value="2" selected>2 — Полутень / мягкое солнце</option>
+          <option value="1">1 — Рассеянный свет</option>
+          <option value="0">0 — Тень</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="pfWater">Полив (1–3)</label>
+        <select id="pfWater">
+          <option value="3">3 — Обильно</option>
+          <option value="2" selected>2 — Умеренно</option>
+          <option value="1">1 — Мало</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row two">
+      <div class="form-row">
+        <label for="pfIvSum">Интервал летом (дней)</label>
+        <input id="pfIvSum" type="number" min="0.5" max="60" step="0.5" value="3">
+      </div>
+      <div class="form-row">
+        <label for="pfIvWin">Интервал зимой (дней)</label>
+        <input id="pfIvWin" type="number" min="0.5" max="60" step="0.5" value="7">
+      </div>
+    </div>
+    <label class="check-inline"><input type="checkbox" id="pfMist"> Опрыскивание вместо обычного полива</label>
+    <div class="form-row">
+      <label>Месяцы цветения</label>
+      <div class="month-checks" id="pfBloomMonths"></div>
+    </div>
+    <div class="form-row">
+      <label>Месяцы подкормки</label>
+      <div class="month-checks" id="pfFeedMonths"></div>
+    </div>
+    <div class="form-row">
+      <label for="pfOriginT">Родина (описание)</label>
+      <input id="pfOriginT" type="text" placeholder="Южная Мексика и Центральная Америка">
+    </div>
+    <div class="form-row two">
+      <div class="form-row">
+        <label for="pfLight">Освещение (заметка)</label>
+        <textarea id="pfLight" placeholder="Яркий рассеянный свет..."></textarea>
+      </div>
+      <div class="form-row">
+        <label for="pfWat">Полив (заметка)</label>
+        <textarea id="pfWat" placeholder="После просыхания верхних 2–3 см..."></textarea>
+      </div>
+    </div>
+    <div class="form-row two">
+      <div class="form-row">
+        <label for="pfWest">Место на балконе</label>
+        <input id="pfWest" type="text" placeholder="У стены в полутени">
+      </div>
+      <div class="form-row">
+        <label for="pfIndoor">В квартире (если можно)</label>
+        <input id="pfIndoor" type="text" placeholder="Светлое окно без прямого солнца">
+      </div>
+    </div>
+    <div class="form-row two">
+      <div class="form-row">
+        <label for="pfFert">Подкормка (заметка)</label>
+        <input id="pfFert" type="text" placeholder="Весной и летом...">
+      </div>
+      <div class="form-row">
+        <label for="pfBlm">Цветение (заметка)</label>
+        <input id="pfBlm" type="text" placeholder="Весна–лето...">
+      </div>
+    </div>
+    <div class="modal-section">
+      <h4>Фотографии растения (сжимаются и сохраняются локально)</h4>
+      <div class="modal-actions" style="justify-content:flex-start">
+        <label class="btn sm">Наше фото<input type="file" id="pfOwnInput" accept="image/*" hidden></label>
+        <label class="btn sm">Эталонное фото<input type="file" id="pfRefInput" accept="image/*" hidden></label>
+        <label class="btn sm">Цветок<input type="file" id="pfFlwInput" accept="image/*" hidden></label>
+      </div>
+      <div class="progress-txt" id="pfPhotoStatus"></div>
+    </div>
+    <div class="modal-actions" style="justify-content:space-between">
+      <button class="btn danger" id="pfDeleteBtn" type="button" hidden>Удалить растение</button>
+      <div class="modal-actions">
+        <button class="btn" type="button" data-close-modal="plantModal">Отмена</button>
+        <button class="btn primary" type="submit">Сохранить</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
