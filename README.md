@@ -46,3 +46,21 @@ The Git repository contains **zero personal data**—only generic app code, worl
 1. Tap **Бэкап** in the top bar (or **Настройки → Поделиться / Сохранить ZIP**).
 2. In Android's share sheet, choose **Drive** (**Save to Drive**) to save `mygarden-backup-YYYY-MM-DD.zip`.
 3. To restore onto a new device, open **Настройки → Восстановить из ZIP** and select the `.zip` file.
+
+---
+
+## Data Sources & Attribution
+
+The bundled botanical reference data (`public/data/botanical-db.json`) and live weather integration use data from third-party open datasets under their respective licenses:
+
+- **GBIF Backbone Taxonomy** ([gbif.org](https://www.gbif.org/)) — licensed under CC BY 4.0 (taxonomic classification and species matching).
+- **World Checklist of Vascular Plants (WCVP / POWO)**, Royal Botanic Gardens, Kew ([powo.science.kew.org](https://powo.science.kew.org/)) — licensed under CC BY 3.0 (native distribution regions).
+- **Wikidata** ([wikidata.org](https://www.wikidata.org/)) — CC0 1.0 Public Domain (multilingual names and Wikipedia links).
+- **Open-Meteo** ([open-meteo.com](https://open-meteo.com/)) — licensed under CC BY 4.0 (runtime weather forecasts).
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see [LICENSE](./LICENSE) for details.
+
