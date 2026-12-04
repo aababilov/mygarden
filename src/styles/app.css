@@ -395,6 +395,25 @@ h1, h2, h3, h4 {
   display: block;
 }
 
+.dayline-wrap {
+  display: grid;
+  gap: 6px;
+}
+
+.dayline-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12.5px;
+}
+
+.dayline-sun {
+  color: var(--sun);
+  font-weight: 600;
+}
+
 .alert-banner {
   background: var(--alert-soft);
   border: 1px solid var(--alert);
